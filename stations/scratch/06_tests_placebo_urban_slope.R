@@ -50,10 +50,11 @@ for (pv in list(list("v1 enhanced", enh), list("v2", v2))) {
       V <- vcovCL(m, cluster = ~ feduid)
       for (q in intersect(c("q4", "q1"), if (spec == "joint") c("q4", "q1") else spec)) {
         x <- paste0("log_dist_cwb_", q, "_km"); ct <- coeftest(m, vcov = V)
-        u <- slope(m, V, x, paste0(x, ":urban_binary"))
+        xi <- intersect(c(paste0(x, ":urban_binary"), paste0("urban_binary:", x)), colnames(V))
+        u <- slope(m, V, x, xi)
         out[[length(out) + 1]] <- data.frame(file = pv[[1]], dv = dv, spec = spec, reserve = q, N = nobs(m),
-          rural_b = ct[x, 1], rural_p = ct[x, 4], int_b = ct[paste0(x, ":urban_binary"), 1],
-          int_p = ct[paste0(x, ":urban_binary"), 4], urban_slope = u[["est"]], urban_se = u[["se"]], urban_p = u[["p"]])
+          rural_b = ct[x, 1], rural_p = ct[x, 4], int_b = ct[xi, 1],
+          int_p = ct[xi, 4], urban_slope = u[["est"]], urban_se = u[["se"]], urban_p = u[["p"]])
       }
     }
   }
