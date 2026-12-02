@@ -36,3 +36,18 @@ cat(sprintf("\nCronbach's alpha: %.3f (standardized %.3f); ordinal alpha (polych
             a$total$raw_alpha, a$total$std.alpha, psych::alpha(pc)$total$raw_alpha))
 cat("Alpha if item dropped:\n"); print(round(a$alpha.drop[, "raw_alpha", drop = FALSE], 3))
 cat("Item-rest correlations:\n"); print(round(a$item.stats[, "r.drop", drop = FALSE], 3))
+
+# --- Decision (him, 2026-12-02): main outcome = 3-item scale (favors, deserve, colon), mean of the 3.
+# Mixing 4 items where asked and 3 elsewhere was checked and not kept: the discrimination split is random
+# (3-item mean .428 asked vs .432 not asked, p = .53), but the discrimination item sits lower (.363 vs .424),
+# so 4-item scores run ~.015 below 3-item ones for the same person: noise for a random subgroup, no gain in
+# reliability, and a scale whose content differs by respondent. The 4-item scale stays as a robustness check.
+cat("\n=== 3-item scale (main outcome), all respondents with the 3 items ===\n")
+c3 <- na.omit(it[, c("favors", "deserve", "colon")])
+e3 <- eigen(cor(c3))$values
+f3 <- fa(c3, nfactors = 1, fm = "ml")
+a3 <- psych::alpha(c3)
+cat(sprintf("N = %d; eigenvalues %s (first = %.0f%% of variance)\n", nrow(c3),
+            paste(round(e3, 2), collapse = " "), 100 * e3[1] / 3))
+cat("Loadings:", paste(names(c3), round(unclass(f3$loadings)[, 1], 3), collapse = ", "), "\n")
+cat(sprintf("Cronbach's alpha %.3f\n", a3$total$raw_alpha))
