@@ -1,0 +1,16 @@
+# Station 1 scratch: in-house facts used as hook material (read-only).
+.libPaths(c('/home/ral/R/library', .libPaths()))
+suppressMessages({library(dplyr); library(sf)})
+setwd("/home/ral/Projects/urban_proximity")
+ad <- readRDS("data-clean/analysis_dataset.rds")
+cat("CPS field dates:", format(range(as.Date(ad$cps21_StartDate), na.rm = TRUE)), "\n")
+cat("PES field dates:", format(range(as.Date(ad$pes21_StartDate), na.rm = TRUE)), "\n")
+r <- readRDS("data-clean/reserves_cwb.rds") %>% st_drop_geometry()
+cat("Reserves:", nrow(r), "| with CWB:", sum(!is.na(r$cwb_score)), "\n")
+r <- r %>% filter(!is.na(cwb_score)) %>% mutate(q = ntile(cwb_score, 4))
+print(r %>% group_by(q) %>% summarise(n = n(), cwb_min = min(cwb_score), cwb_max = max(cwb_score),
+      n_in_CMA = sum(urban_class == "urban_cma")))
+print(table(r$q, r$urban_class))
+cat("\nTop 12 CWB reserves:\n"); print(r %>% arrange(desc(cwb_score)) %>% select(CSDNAME, PRUID, pop_2021, cwb_score, urban_class, cma_name) %>% head(12))
+cat("\nBottom 8 CWB reserves:\n"); print(r %>% arrange(cwb_score) %>% select(CSDNAME, PRUID, pop_2021, cwb_score, urban_class, cma_name) %>% head(8))
+cat("\nMean CWB by urban class:\n"); print(r %>% group_by(urban_class) %>% summarise(n = n(), mean_cwb = round(mean(cwb_score), 1)))
