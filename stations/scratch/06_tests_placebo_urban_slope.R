@@ -34,8 +34,9 @@ build <- function(prox) {
 ctrl <- "age + female + educ + born_canada"
 ctrl <- "age + female + educ + born_canada"
 slope <- function(m, V, a, b) {   # urban slope = coef a + coef b, with clustered SE
-  g <- setNames(rep(0, length(coef(m))), names(coef(m))); g[c(a, b)] <- 1
-  est <- sum(g * coef(m), na.rm = TRUE); se <- sqrt(drop(t(g) %*% V %*% g))
+  stopifnot(all(c(a, b) %in% colnames(V)))
+  g <- setNames(rep(0, ncol(V)), colnames(V)); g[c(a, b)] <- 1
+  est <- sum(g * coef(m)[colnames(V)]); se <- sqrt(drop(t(g) %*% V %*% g))
   c(est = est, se = se, p = 2 * pnorm(-abs(est / se)))
 }
 out <- list()
