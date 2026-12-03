@@ -1,6 +1,6 @@
 # Station 1 · Story and question (v2, 2026-12-02)
 
-*Draft for his stamp. v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
+*Draft for his stamp (rules of 2026-12-02: measurement language, no causal claims, hypotheses only after the literature). v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
 v2 follows his framing of 2026-12-02: Richard Desjardins's* Le Peuple invisible *and the question
 "where does this ignorance come from?"*
 
@@ -21,33 +21,22 @@ Canadians can see are, overwhelmingly, the ones that are doing comparatively wel
 
 ## The question
 
-**Where does Canadians' blindness to Indigenous deprivation come from? Does it come from what they can
-see, the reserves near them, or from somewhere else?**
+**Is living near reserves, and near which reserves, associated with whether non-Indigenous Canadians
+recognise Indigenous disadvantage?**
 
-Outcome: whether people recognise Indigenous disadvantage or see Indigenous peoples as privileged: the
-3-item scale (Indigenous peoples should get ahead "without special favours"; they have "gotten less than
-they deserve"; colonialism and discrimination "created conditions" that hold them back), CES 2021,
-validated (one factor, alpha .84, N = 13,297; `stations/scratch/09`).
+What we measure: not knowledge of living conditions (the CES has no such item) but **recognition of
+Indigenous disadvantage**: the 3-item scale (rejecting that Indigenous peoples should get ahead "without
+special favours"; agreeing they have "gotten less than they deserve"; agreeing colonialism and
+discrimination "created conditions" that hold them back), CES 2021, one factor, alpha .84, N = 13,297
+(`stations/scratch/09`). The film motivates the question; the paper only claims what this scale measures.
 
-## Can our data answer it? What we already know
+What we can say: associations in one cross-section, with respondents located by riding. No causal
+language ("effect", "drives", "makes", "comes from"): "is associated with", "is higher among",
+"accounts for part of the difference".
 
-- **What people can see:** the CES places each respondent by riding; the Community Well-Being index
-  scores each reserve. We can measure the distance to the nearest best-off and worst-off reserve
-  (the figures above: weighted CES respondents, scored reserves only; 28 reserves not enumerated in
-  2021, such as Kahnawake, are left out of the quartiles).
-- **First answer, from the tests already run:** what people can see does **not** shape these beliefs
-  much. Living near a poor reserve does not make people recognise disadvantage more
-  (`rural_gap.md`, test 3); living near better-off, urban or commercial reserves makes people slightly
-  warmer, not more resentful (`commerce_reserves.md`, `reserve_market_access.md`).
-- **Where it does come from:** where people live and what they think. Rural and small-town Canadians
-  score 9 points higher (0–1 scale) than city dwellers; about half of that travels with left-right and
-  party, and most of the rest with how far people live from services (`rural_gap.md`,
-  `rural_gap_context.md`). The pattern is not specific to Indigenous peoples: it is part of a wider rural
-  pattern toward minorities and progressive spending.
-
-So the paper's arc: an invisible people (the hook) → is the blindness about exposure? (the question) →
-no: it is about place and ideology (the answer), which matters because it means showing Canadians the
-reserves near them would not, by itself, change what they believe.
+Hypotheses are **not** set here: they come after the literature review (station 3), derived from it.
+The analyses already run (`stations/notes/*.md`) are exploratory evidence for choosing the question; the
+paper's tests are specified at stations 3 and 4.
 
 ## Sources for the hook (opened 2026-12-02)
 
