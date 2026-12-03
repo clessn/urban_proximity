@@ -1,6 +1,6 @@
 # Station 1 · Story and question (v2, 2026-12-02)
 
-*Draft for his stamp (rules of 2026-12-02: measurement language, no causal claims, hypotheses only after the literature). v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
+*Stamped by him on 2026-12-02 (rules of 2026-12-02: measurement language, no causal claims, hypotheses only after the literature). v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
 v2 follows his framing of 2026-12-02: Richard Desjardins's* Le Peuple invisible *and the question
 "where does this ignorance come from?"*
 
