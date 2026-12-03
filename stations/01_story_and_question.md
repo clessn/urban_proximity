@@ -14,8 +14,8 @@ never see. Canadians are quick to judge the poverty of distant countries; the po
 borders barely registers.
 
 That invisibility has a geography. Most Canadians do live near a reserve, but not near the ones the
-film is about. Half of Canadians live within 63 km of a reserve in the best-off quarter of First Nations
-communities; the median distance to one in the worst-off quarter is 218 km. Forty-four percent live
+film is about. Half of Canadians live within 57 km of a reserve in the best-off quarter of First Nations
+communities; the median distance to one in the worst-off quarter is 229 km. Forty-five percent live
 within 50 km of a best-off reserve; seven percent live within 50 km of a worst-off one. The reserves
 Canadians can see are, overwhelmingly, the ones that are doing comparatively well.
 
