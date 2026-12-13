@@ -1,6 +1,6 @@
 # Station 4b · Data and methods (DRAFT, 2026-12-12)
 
-*DRAFT for his stamp. The section as it would appear in the paper, one sentence per line. Counts come from `stations/scratch/17_univariate.R` (descriptive only; no model of an outcome on any predictor), figures from `stations/figures/u01`–`u10`. Methods sources: only what was read in full text is cited for a claim (see "Notes for him" at the end). The dated analysis plan is `stations/04c_analysis_plan.md`.*
+*DRAFT for his stamp. The section as it would appear in the paper, one sentence per line. Counts come from `stations/scratch/17_univariate.R` (descriptive only; no model of an outcome on any predictor), figures from `stations/figures/u01`–`u12`. Methods sources: only what was read in full text is cited for a claim (see "Notes for him" at the end). The dated analysis plan is `stations/04c_analysis_plan.md`.*
 
 ---
 
@@ -46,9 +46,12 @@ The scale is the mean of the three (Figure U1; the items in Figure U2).
 The items correlate between .61 and .69, form a single factor (eigenvalues 2.29 and .40), and have a Cronbach's α of .85; the scale's mean is .43 (SD .30).
 
 The scale measures an attitude, the view that Indigenous peoples receive more than they are due; it does not measure what respondents know about their conditions, and a high score does not show a factual error.
-A fourth candidate item, perceived discrimination against Indigenous peoples, was asked in the other wave; it enters a four-item robustness scale.
-The French questionnaire, answered by about a quarter of respondents, words the third item differently: it says that social and economic conditions make it nearly impossible for most Indigenous peoples to escape poverty, and does not mention colonialism or discrimination.
-Both versions ask whether Indigenous peoples are held back by their conditions, but they are not the same question, so we also run the scale without that item and the main model separately by survey language.
+A fourth candidate item, perceived discrimination against Indigenous peoples, was asked in the other wave; it enters a four-item robustness scale (Figure U12).
+
+The French questionnaire, answered by 26% of the sample (Figure U11), asks a different third item: social and economic conditions make it "à peu près impossible" (nearly impossible) for most Indigenous peoples to escape poverty (codebook, 257).
+It is stronger ("nearly impossible", not "difficult") and names no cause, neither colonialism nor discrimination.
+Both versions ask whether Indigenous peoples' conditions hold them back; disagreeing with either denies that disadvantage and counts towards perceived privilege.
+We therefore also run the scale without that item, and the main model separately for English and French respondents.
 
 **Feelings towards Indigenous peoples (second outcome).**
 The CPS asks respondents to rate "Indigenous peoples" on a thermometer from 0 ("really dislike") to 100 ("really like") (codebook, 171).
@@ -107,7 +110,6 @@ If β₄ is significantly negative but its 90% interval still lies inside the ba
 Each test uses α = .05, two-sided.
 Full support for the extrapolation hypotheses requires H1a and H1b to clear this level each on its own.
 If one coefficient is significant and the other is not, we do not read that as a difference between them, since the difference between a significant and a non-significant estimate need not itself be significant (Gelman and Stern 2006, 329); the difference β₁ − β₄ is reported, with its own confidence interval, from the West model, where both are estimated together, and is not used as a test.
-A claim about one side alone (for instance, "the extrapolation hypothesis holds for well-off reserves") uses p-values adjusted for the two coefficients by Holm's (1979) procedure.
 The thermometer results are shown with 95% confidence intervals and are not tested.
 
 **Two conditions on every supported result.**
@@ -139,8 +141,9 @@ Each is reported whatever it shows, including the model with no controls, so tha
 (9) adding income and left-right self-placement;
 (10) each distance alone in the model;
 (11) the two distances and province fixed effects with no other control;
-(12) the scale without the third item, and the main model by survey language (English, French);
-(13) the interaction of urban residence with each distance, a secondary comparison with no predicted direction.
+(12) the scale without the third item;
+(13) the main model run separately for English and French respondents;
+(14) the interaction of urban residence with each distance, a secondary comparison with no predicted direction.
 
 **Table 1. Hypotheses, coefficients and decision rules (main model; α = .05; band ±.027).**
 
@@ -158,7 +161,7 @@ The analysis plan, with these models, samples and rules, was written and dated i
 
 ## Notes for him (not part of the section)
 
-**Word count.** About 2,414 words for the section, table included, notes excluded. Per-control missing counts (moved here from the text): gender 57, education 13, born in Canada 21, urban/rural 47 (138; some respondents miss more than one, so 136 are dropped). The 1,124 partial answerers score higher on the items they answered (.457 against .431).
+**Word count.** About 2,407 words for the section, table included, notes excluded (2,413 before his calls; left as is, to be trimmed at assembly). Per-control missing counts (moved here from the text): gender 57, education 13, born in Canada 21, urban/rural 47 (138; some respondents miss more than one, so 136 are dropped). The 1,124 partial answerers score higher on the items they answered (.457 against .431).
 
 **Methods sources: what was read (2026-12-12, three reader agents, full text unless noted).**
 
@@ -173,21 +176,21 @@ The analysis plan, with these models, samples and rules, was written and dated i
 | Solon, Haider & Wooldridge 2015 | yes | both consistent under exogenous sampling, unweighted "may be more precise", report both as a diagnostic | NBER WP 18859 (2013), via the Wayback Machine |
 | Winship & Radbill 1994 | **abstract only** (closed) | **not cited** (abstract: "Where sampling weights are solely a function of independent variables included in the model, unweighted OLS estimates are preferred"). For your library access; it is the cleanest statement of our case | Crossref abstract |
 | Gelman & Stern 2006 | yes | significant vs not significant is not a test of the difference (p. 329) | author version, journal pages |
-| Holm 1979 | **no** (record only) | the adjustment procedure | JSTOR stable URL https://www.jstor.org/stable/4615733 (from secondary indexes; Scand. J. Stat. 6: 65–70 confirmed in zbMATH). **No DOI exists** (10.2307/4615733 returns 404) |
+| Holm 1979 | **no** (record only) | **dropped** (his call, 2026-12-12: no multiplicity adjustment; each hypothesis rests on its own coefficient at .05, two-sided) | — |
 | Arceneaux & Nickerson 2009 | **no** (closed) | **dropped**: no longer cited. The multilevel row is described in one plain sentence without it. For your library if you want it back |
 | Hartman & Hidalgo 2018 | **no** (Wiley and MIT copies blocked by bot checks) | **dropped**: Rainey alone carries TOST. Open https://dspace.mit.edu/handle/1721.1/126115 in a browser if you want it back |
 | Ansolabehere et al. 2008, Steenbergen & Jones 2002, Stegmueller 2013, King et al. 2001, CGM 2011, Conley 1999 | not read | **dropped** (Option C gone; multilevel row needs no citation; imputation not discussed) |
 
 **The PES weight (the check 4a flagged).** CES 2021 Technical Report and Codebook v2 (Dataverse doi:10.7910/DVN/XBZHKC), printed p. 4: "Marginal values were successively weighted according to province, as well as gender, age group, and education level. All population data were taken from the 2016 Canadian census." Raking on one-way margins, no crossed cells, no trimming mentioned; the PES weight comes from the same raking, with no separate attrition adjustment described. **All four margins are in our model** (province FE, gender, age, education), so the premise of unweighted-main holds, approximately: our age and education codings need not match their (unpublished) categories, and urban/rural and distance are not raking margins, which is fine (they are regressors, not the reason for unequal selection). No change proposed.
 
-**New, needs your call: the French version of `pes21_ab_col` is a different item.** English: "Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class." French (codebook p. 257): "Les conditions sociales et économiques sont telles qu'il est à peu près impossible pour la plupart des peuples autochtones de sortir de la pauvreté." No colonialism, no discrimination. 3,770 of the 14,641 who answered it did so in French (`Q_Language` = FR-CA). The other two items are faithful translations. I did not change the stamped scale. I added two robustness rows (scale without the item; main model by language) and a sentence in the section. Options: (i) keep as is, with those rows (my pick: the two versions point the same way and the scale is stamped); (ii) make the two-item scale the main outcome; (iii) add a language control. Province FE already absorbs most of the language difference (Quebec), but not francophones outside Quebec or anglophone Quebecers.
+**His call on the French `pes21_ab_col` (2026-12-12), applied.** English: "Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class." French (codebook p. 257): "Les conditions sociales et économiques sont telles qu'il est à peu près impossible pour la plupart des peuples autochtones de sortir de la pauvreté." The stamped three-item scale stays the main outcome; two robustness rows are added: (12) the scale without `pes21_ab_col`, (13) the main model (M1) run separately on English and French respondents. No language control. In the main sample 3,350 of 12,990 (25.8%) answered in French: 3,208 in Quebec, 142 outside it; 670 Quebecers answered in English. Row (13) is run on M1 only: the West has 16 French respondents (3,239 English), too few for a separate M2.
 
 **Smaller things I decided mechanically from 4a and his calls (check them).**
 - Main N is **12,990** (with urban/rural as a control, his call 2), not 13,036; thermometer N **12,262**; West **3,255** in 90 ridings (SK 259, AB 1,581, BC 1,415). The brief's 13,036 and 12,293 are the counts before the urban item.
 - The West model keeps both distances and province FE, like the main model, and β₁ from it is the H1b/H2 test. The Montreal rule cannot bite there (no Montreal ridings in the West); for β₁ the Montreal condition applies to the national robustness row only.
 - Because β₄ and the H1b/H2 β₁ now come from different samples, the β₁ − β₄ contrast is reported from the West model only.
 - Province for the fixed effects is the riding's province (from the riding code), the same unit as the distances.
-- Holm is kept, as stamped in 4a §2.8, with the JSTOR record; the procedure itself was not read. If you prefer the plainer rule, drop the one sentence: each hypothesis then rests on its own coefficient at .05.
-- Added, pending your call: row (11), no controls (Lenz and Sahn); row (12), scale without `ab_col` and by survey language. Row (13) is 4a's urban × distance interaction.
-- Univariate graphs exist for every variable in the main and robustness models except survey language and `cps21_groupdiscrim_1` (four-item scale), added after the figures were made: to do.
+- Holm dropped (his call, 2026-12-12), a departure from 4a §2.8: the sentence and its citation are gone; each hypothesis rests on its own coefficient at α = .05, two-sided.
+- Row (11), no controls (Lenz and Sahn), is in (his call). Rows (12) and (13) are the French-item rows; row (14) is 4a's urban × distance interaction.
+- Univariate graphs now exist for every variable in the main and robustness models: U11 survey language, U12 `cps21_groupdiscrim_1` (asked of a CPS subsample: 3,324 of the 12,990 answered it). U02 and U08 fixed (caption cut off; overlapping labels and titles); all captions now wrap inside the figure.
 - Two-way reserve clustering and the wild bootstrap are gone everywhere (his rule).

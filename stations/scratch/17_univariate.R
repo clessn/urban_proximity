@@ -34,6 +34,9 @@ d <- ad %>% transmute(
   ideology = { x <- as.numeric(zap_labels(cps21_lr_scale_bef_1)); x[x < 0 | x > 10] <- NA; x },
   feduid = as.numeric(feduid),
   w_pes = pes21_weight_general_all,
+  lang = ifelse(Q_Language == "FR-CA", "French", ifelse(Q_Language == "EN", "English", NA)),
+  discrim_raw = { x <- zap_labels(cps21_groupdiscrim_1); x[x == 6] <- NA; x },   # 1 = a great deal ... 5 = none at all
+  discrim = (discrim_raw - 1) / 4,                                                  # as scratch/09: none at all = 1
   indig = zap_labels(cps21_vismin_4) == 1) %>% filter(!indig %in% TRUE)
 d$n_items <- rowSums(!is.na(d[, c("favors", "deserve", "colon")]))
 d$priv3 <- ifelse(d$n_items == 3, rowMeans(d[, c("favors", "deserve", "colon")]), NA)
@@ -85,6 +88,12 @@ cat("  West (SK, AB, BC):", nrow(west), " ridings:", n_distinct(west$feduid), " 
 cat("  without Montreal CMA:", sum(s4$montreal == 0), " (Montreal:", sum(s4$montreal == 1), "in", n_distinct(s4$feduid[s4$montreal == 1]), "ridings)\n")
 cat("  income known:", sum(!is.na(s4$income8)), " ideology known:", sum(!is.na(s4$ideology)), " both:", sum(complete.cases(s4[, c("income8", "ideology")])), "\n")
 cat("  PES weight present:", sum(!is.na(s4$w_pes)), "\n")
+cat("  survey language, main sample:"); print(table(s4$lang, useNA = "ifany"))
+cat("  French share, main sample:", round(mean(s4$lang == "French"), 3), "\n")
+cat("  French in the West:", sum(west$lang == "French"), " English in the West:", sum(west$lang == "English"), "\n")
+cat("  French outside Quebec:", sum(s4$lang == "French" & s4$prov != 24), " English in Quebec:", sum(s4$lang == "English" & s4$prov == 24),
+    " Quebec total:", sum(s4$prov == 24), "\n")
+cat("  discrimination item (4th) answered, main sample:", sum(!is.na(s4$discrim)), "\n")
 cat("CWB: scored communities", sum(!is.na(res$CWB)), "of", nrow(res), "; Q1 cut-off", quantile(res$CWB, .25, na.rm = TRUE),
     "; Q4 cut-off", quantile(res$CWB, .75, na.rm = TRUE), "; Q4 n", sum(res$CWB >= quantile(res$CWB, .75, na.rm = TRUE), na.rm = TRUE),
     "; Q1 n", sum(res$CWB <= quantile(res$CWB, .25, na.rm = TRUE), na.rm = TRUE), "\n")
@@ -103,13 +112,15 @@ ev <- eigen(cor(s4[, c("favors", "deserve", "colon")]))$values; cat("Eigenvalues
 
 # ---- 4. Figures -------------------------------------------------------------------------------------------
 theme_set(theme_classic(base_size = 10) + theme(strip.background = element_blank(), strip.text = element_text(face = "bold"),
-                                                plot.caption = element_text(hjust = 0, size = 8)))
+                                                plot.caption = element_text(hjust = 0, size = 8),
+                                                plot.caption.position = "plot", plot.title.position = "plot"))
+wrap <- function(x, w = 105) paste(strwrap(x, width = w), collapse = "\n")   # captions never run past the edge
 save <- function(p, name, w = 6.5, h = 3.6) {
   ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h)
   ggsave(file.path(out, paste0(name, ".png")), p, width = w, height = h, dpi = 300)
   cat("wrote", name, "\n") }
 N <- nrow(s4)
-cap <- function(extra = "") paste0("Non-Indigenous CES 2021 respondents in the main analysis sample (N = ", format(N, big.mark = ","), ")", extra, ". Unweighted.")
+cap <- function(extra = "", w = 105) wrap(paste0("Non-Indigenous CES 2021 respondents in the main analysis sample (N = ", format(N, big.mark = ","), ")", extra, ". Unweighted."), w)
 hist_g <- function(df, x, bw, xl, b = NULL) ggplot(df, aes({{ x }})) +
   geom_histogram(binwidth = bw, boundary = 0, fill = "grey60", colour = "white", linewidth = .2) +
   labs(x = xl, y = "Respondents") + (if (!is.null(b)) scale_x_continuous(breaks = b) else NULL)
@@ -134,7 +145,7 @@ save(p, "u02_privilege_items", h = 6)
 # U3. Thermometer (reversed)
 p <- hist_g(s5, therm_cold, .05, "Coldness towards Indigenous peoples (1 - thermometer/100; 0 = warmest, 1 = coldest)", seq(0, 1, .25)) +
   geom_vline(xintercept = mean(s5$therm_cold), linetype = "dashed") +
-  labs(caption = paste0("Main sample respondents who answered the thermometer (N = ", format(nrow(s5), big.mark = ","), "). Dashed line: mean. Unweighted."))
+  labs(caption = wrap(paste0("Main sample respondents who answered the thermometer (N = ", format(nrow(s5), big.mark = ","), "). Dashed line: mean. Unweighted.")))
 save(p, "u03_thermometer")
 
 # U4. The two main distances, log scale with km labels
@@ -174,12 +185,14 @@ el <- c("No schooling", "Some elementary", "Elementary", "Some secondary", "Seco
         "Some university", "Bachelor's", "Master's", "Prof./doctorate")
 pa <- hist_g(s4, age, 5, "Age (years)") + labs(title = "Age")
 pg <- ggplot(s4, aes(factor(female, 0:1, c("Man", "Woman")))) + geom_bar(fill = "grey60", width = .6) + labs(x = NULL, y = "Respondents", title = "Gender")
-pb <- ggplot(s4, aes(factor(born_canada, 1:0, c("Born in Canada", "Born elsewhere")))) + geom_bar(fill = "grey60", width = .6) +
+pb <- ggplot(s4, aes(factor(born_canada, 1:0, c("Born in\nCanada", "Born\nelsewhere")))) + geom_bar(fill = "grey60", width = .6) +
   labs(x = NULL, y = "Respondents", title = "Born in Canada")
 pe <- ggplot(s4, aes(factor(el[educ], levels = el))) + geom_bar(fill = "grey60", width = .7) + coord_flip() +
-  labs(x = NULL, y = "Respondents", title = "Education (highest completed; entered as 1-11)")
-pp <- ggplot(s4, aes(prov_ab)) + geom_bar(fill = "grey60", width = .7) + labs(x = NULL, y = "Respondents", title = "Province (fixed effects)")
-p <- (pa | pg | pb) / (pe | pp) + plot_annotation(caption = cap())
+  labs(x = NULL, y = "Respondents", title = "Education (entered 1-11)")
+pp <- ggplot(s4, aes(prov_ab)) + geom_bar(fill = "grey60", width = .7) + labs(x = NULL, y = "Respondents", title = "Province (fixed effects)") +
+  theme(axis.text.x = element_text(size = 7.5))
+p <- (pa | pg | pb) / ((pe | pp) + plot_layout(widths = c(1.4, 1))) +
+  plot_annotation(caption = cap(". Education: highest level completed"))
 save(p, "u08_controls", h = 6.5)
 
 # U9. Robustness-only controls: income, ideology; and the PES weight
@@ -195,5 +208,25 @@ save(p, "u09_robustness_controls", h = 6)
 
 # U10. Montreal flag (the Montreal rule)
 p <- ggplot(s4 %>% mutate(m = ifelse(montreal == 1, "Montreal CMA ridings", "All other ridings")), aes(m)) +
-  geom_bar(fill = "grey60", width = .5) + labs(x = NULL, y = "Respondents", caption = cap(". Montreal = riding more than half inside the Montreal CMA"))
+  geom_bar(fill = "grey60", width = .5) + labs(x = NULL, y = "Respondents", caption = cap(". Montreal = riding more than half inside the Montreal CMA", w = 70))
 save(p, "u10_montreal", w = 4.5, h = 3.2)
+
+# U11. Survey language (robustness: the main model by language; the French ab_col item differs)
+p <- ggplot(s4, aes(factor(lang, c("English", "French")))) + geom_bar(fill = "grey60", width = .5) +
+  labs(x = "Language in which the survey was answered", y = "Respondents",
+       caption = cap(paste0(". French: ", sprintf("%.1f", 100 * mean(s4$lang == "French")), "% of the sample, ",
+                            format(sum(s4$lang == "French" & s4$prov == 24), big.mark = ","), " of them in Quebec"), w = 70))
+save(p, "u11_survey_language", w = 4.5, h = 3.2)
+
+# U12. The fourth item (four-item robustness scale): perceived discrimination, CPS, asked of a subsample.
+# Raw answers in the direction scored (right = less discrimination perceived = more perceived privilege).
+dl <- c("A great\ndeal", "A lot", "A moderate\namount", "A little", "None\nat all")
+n12 <- sum(!is.na(s4$discrim_raw))
+p <- ggplot(s4 %>% filter(!is.na(discrim_raw)), aes(factor(dl[discrim_raw], levels = dl))) +
+  geom_bar(fill = "grey60", width = .7) +
+  labs(x = "Discrimination against Indigenous peoples in Canada\n(right = less discrimination perceived = more perceived privilege)",
+       y = "Respondents",
+       caption = wrap(paste0("Main sample respondents who were asked and answered the item (n = ", format(n12, big.mark = ","),
+                             " of ", format(N, big.mark = ","), "; the CPS asked it of a subsample only). ",
+                             "\"Don't know\" excluded. Raw answer categories. Unweighted.")))
+save(p, "u12_discrimination_item")
