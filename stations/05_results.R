@@ -5,7 +5,8 @@
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
 # Writes: stations/tables/ (CSV + Markdown + LaTeX) and stations/figures/u13-u15 (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
-suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest); library(nlme)})
+suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
+stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
 sf_use_s2(FALSE)
 setwd("/home/ral/Projects/urban_proximity")
 out <- "stations/figures"; tab <- "stations/tables"; dir.create(tab, showWarnings = FALSE)
@@ -216,15 +217,19 @@ both(0, "Main (M1 for b4, M2 for b1)", M1, main, M2, west)
 # 1. b1 in the national sample (M1)
 add(1, "b1 in the national sample (M1)", M1, main, "q1", "b1",
     "not the test: 79% of Q1-distance variance lies between provinces; within ON and QC a 200-500 km gradient")
-# 2. multilevel: riding random intercepts, province FE, same covariates. lme4 is not installed: nlme::lme (REML), same model.
-mlm <- function(dd) lme(as.formula(paste("priv3 ~", f_rhs(), "+ factor(prov)")), random = ~ 1 | feduid, data = dd, method = "REML")
-ml_row <- function(m, dd, term, cn) { tt <- summary(m)$tTable; ci <- intervals(m, which = "fixed", level = .95)$fixed
-  ci90 <- intervals(m, which = "fixed", level = .90)$fixed
-  rob[[length(rob) + 1]] <<- data.frame(term = cn, b = tt[term, 1], se = tt[term, 2], p = tt[term, 5], lo95 = ci[term, 1], hi95 = ci[term, 3],
-                                        lo90 = ci90[term, 1], hi90 = ci90[term, 3], N = nrow(dd), ridings = n_distinct(dd$feduid), row = 2,
-                                        spec = "Multilevel: riding random intercepts + province FE", note = "nlme::lme, REML; model-based SEs") }
+# 2. multilevel: riding random intercepts, province FE, same covariates: lme4::lmer (REML), as the plan names.
+#    lmer gives no p-values: Wald (normal) p and intervals from the model-based SEs (not clustered).
+mlm <- function(dd) lme4::lmer(as.formula(paste("priv3 ~", f_rhs(), "+ factor(prov) + (1 | feduid)")), data = dd, REML = TRUE)
+ml_row <- function(m, dd, term, cn) { cf <- summary(m)$coefficients; b <- cf[term, 1]; se <- cf[term, 2]
+  stopifnot(nobs(m) == nrow(dd))
+  rob[[length(rob) + 1]] <<- data.frame(term = cn, b = b, se = se, p = 2 * pnorm(-abs(b / se)),
+                                        lo95 = b - qnorm(.975) * se, hi95 = b + qnorm(.975) * se,
+                                        lo90 = b - qnorm(.95) * se, hi90 = b + qnorm(.95) * se, N = nrow(dd), ridings = n_distinct(dd$feduid), row = 2,
+                                        spec = "Multilevel: riding random intercepts + province FE", note = "lme4::lmer, REML; model-based SEs, Wald intervals") }
 ml1 <- mlm(main); ml2 <- mlm(west); ml_row(ml1, main, "q4", "b4"); ml_row(ml2, west, "q1", "b1")
-cat("Multilevel riding intercept SD / residual SD, national:", as.numeric(VarCorr(ml1)[, "StdDev"]), "\n")
+vc1 <- as.data.frame(lme4::VarCorr(ml1))
+cat("Multilevel (lmer) riding intercept SD / residual SD, national:", vc1$sdcor, "\n")
+cat("Multilevel (lmer) convergence messages, national / West:", length(ml1@optinfo$conv$lme4$messages), "/", length(ml2@optinfo$conv$lme4$messages), "\n")
 # 3. no province FE
 both(3, "No province fixed effects", fit("priv3", main, fe = FALSE), main, fit("priv3", west, fe = FALSE), west)
 # 4. adding log distance to the nearest reserve of any kind

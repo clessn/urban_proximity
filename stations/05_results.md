@@ -59,7 +59,7 @@ The fourteen rows of the plan are reported in order; each applies the same decis
 
 **Row 1.** In the national sample (M1), β₁ is .003 (95% CI −.013 to .018; p = .729), inconclusive by the H1b/H2 rule, the same as in the West.
 
-**Row 2.** In a multilevel model with riding random intercepts, β₄ is −.002 (95% CI −.012 to .008; 90% CI inside the band: H3) and β₁ is .006 (95% CI −.016 to .029: inconclusive).
+**Row 2.** In a multilevel model with riding random intercepts (`lme4::lmer`), β₄ is −.002 (95% CI −.012 to .008; 90% CI inside the band: H3) and β₁ is .006 (95% CI −.016 to .028: inconclusive).
 Same verdicts.
 
 **Row 3.** Without province fixed effects, β₄ is −.002 (95% CI −.015 to .012: H3) and β₁ is .001 (95% CI −.018 to .020: inconclusive).
@@ -99,10 +99,16 @@ The β₄ verdict differs among French respondents.
 **Row 14.** With urban × distance interactions, the rural slope of β₄ is .001 (95% CI −.020 to .021) and the urban–rural difference is −.018 (95% CI −.035 to −.002; p = .030); the urban slope is −.018 (SE .007; p = .017).
 In the West, the rural slope of β₁ is −.007 (95% CI −.032 to .018) and the urban–rural difference is .028 (95% CI −.001 to .058; p = .061); the urban slope is .021 (SE .013; p = .117).
 The rural slopes give the same verdicts as the main models.
+On the urban slopes, β₄ is −.018 (95% CI −.032 to −.003; 90% CI −.030 to −.006), which meets the H1a rule, and β₁ is .021 (95% CI −.005 to .048: inconclusive).
+Judged on the urban slope, the β₄ verdict differs.
 
-In 11 of the 14 rows every coefficient keeps the main verdict (rows 1–3, 5, 6, 8–12, 14), with row 14 read on the rural slopes; in rows 4, 7 and 13 the β₄ verdict differs.
-Read on the urban slopes instead, row 14 differs too: the urban slope of β₄ is −.018 (95% CI −.032 to −.003; 90% CI −.030 to −.006), which meets the H1a rule, and the count is 10 of 14.
-β₁ keeps its verdict (inconclusive) in every row.
+In 10 of the 14 rows every coefficient keeps the main verdict (rows 1–3, 5, 6 and 8–12), with row 14 judged on the urban slope.
+In four rows the β₄ verdict differs.
+In row 4, β₄ is −.023 (95% CI −.040 to −.005), which meets the H1a rule.
+In row 7, β₄ is −.020 (95% CI −.041 to .000; 90% CI −.037 to −.003), which is inconclusive.
+In row 13, among French respondents, β₄ is −.036 (95% CI −.050 to −.022), which meets the H1a rule.
+In row 14, the urban slope of β₄ is −.018 (95% CI −.032 to −.003; 90% CI −.030 to −.006), which meets the H1a rule.
+β₁ keeps its verdict (inconclusive) in every row, including the urban slope in row 14 (.021; 95% CI −.005 to .048).
 
 ---
 
@@ -114,20 +120,25 @@ Read on the urban slopes instead, row 14 differs too: the urban slope of β₄ i
 - **H1b:** not supported (inconclusive; β₁ = .007, 95% CI −.014 to .028).
 - **H2:** not supported (inconclusive; same coefficient).
 
-### Departures from the plan (for his call)
-1. **Row 2, multilevel model: `nlme::lme` instead of `lme4::lmer`.** `lme4` is not installed on this machine, and I did not install a package. `nlme::lme` (REML) fits the same model: riding random intercepts, province fixed effects, same covariates, same samples. Its SEs are model-based, not clustered. Installing `lme4` and swapping the call is a one-line change if he wants the named package.
-2. **Row 13, French N = 3,349, not 3,350.** `fixest` drops one fixed-effect singleton before estimating: Saskatchewan has a single French respondent (`table(fre$prov)` in the log). All other model Ns equal the sample Ns.
+### Departures from the plan
+1. **Row 13, French N = 3,349, not 3,350.** `fixest` drops one fixed-effect singleton before estimating: Saskatchewan has a single French respondent (`table(fre$prov)` in the log). All other model Ns equal the sample Ns.
 
-### Choices made where the plan is silent (his call whether they stand)
-- **Row 12** is run on the main sample (all three items answered), so only the scale changes; respondents who answered `favors` and `deserve` but not `col` are not added.
-- **Row 7** requires all four items (as `scratch/09`), hence the small N (3,324; West 806).
-- **Row 14** is counted on the rural slope (the main term): 11 of 14 rows keep the verdict. Judged on the urban slopes, the urban β₄ slope meets the H1a rule and the count is **10 of 14**. Both counts are printed by the script; which one goes in the paper is his call.
+### Choices made where the plan is silent
+- **Row 12** is run on the main sample (all three items answered), so only the scale changes; respondents who answered `favors` and `deserve` but not `col` are not added. His call, 2026-12-13.
+- **Row 7** requires all four items (as `scratch/09`), hence the small N (3,324; West 806). His call, 2026-12-13.
+- **Row 14** is judged on the urban slope, so the text gives the stricter count, **10 of 14**. Judged on the rural slope it would be 11 of 14; the script prints both. His call, 2026-12-13.
 - **National β₁ under scenario B** is +.029 (95% CI .019 to .038; p < .001), which would meet the H1b rule; it is not a verdict coefficient (the test is in the West, where B leaves β₁ at .007), and it is in `t02_condition_runs.csv`.
 - **Row 1** is compared with the M2 verdict for information; both are inconclusive.
 - **Confidence intervals** are `fixest`'s t-based intervals (df = ridings − 1), 95% and 90%.
 - **"Classification-sensitive"** is set by a change of sign *or* of significance at .05 under scenario A (β₄) or B (β₁), as §5 says. For β₄ only the sign changes (−.011 to +.006, neither significant).
-- **Figure u15**'s band is the 95% CI of the slope only, centred at the mean distance (province fixed effects are averaged, so there is no intercept uncertainty to add).
+- **Figure u15**'s band is the 95% CI of the slope only, centred at the mean distance (province fixed effects are averaged, so there is no intercept uncertainty to add). His call, 2026-12-13.
+- **Row 2** is fit with `lme4::lmer` (REML), as the plan names. `lmer` gives no p-values, so its p-values and intervals are Wald (normal) from the model-based SEs, which are not clustered. Both models converged without warnings. Its β₄ and β₁ equal the earlier `nlme::lme` estimates to five decimals; at three decimals only β₁'s p (.584 to .583) and upper 95% bound (.029 to .028) moved (the earlier values are in the log of commit 156e14a), and no verdict changed.
 
 ### Numbers he may want next to the text (from the log)
 - Mean privilege .432 (SD .299); Q4 distance interquartile range 28 to 87 km (log 3.38 to 4.47); West Q1 distance 10 to 336 km.
-- Multilevel model, national: riding intercept SD .043, residual SD .281.
+- Multilevel model (`lmer`), national: riding intercept SD .043, residual SD .281.
+
+### Decisions (his calls, 2026-12-13)
+1. **Row 2 uses `lme4::lmer`**, as the plan says (riding random intercepts, province fixed effects, same covariates). `lme4` was installed in the R user library on swamp; the whole script was rerun with the one command. The `nlme` departure is removed. No verdict changed, so the count stays 10 of 14.
+2. **Robustness count: the stricter count, 10 of 14**, with row 14 judged on the urban slope; the four rows that differ (4, 7, 13 French, 14 urban slope) are named with their coefficients.
+3. **Kept as they are:** row 12 on the main sample; row 7 requiring all four items; the u15 band showing the slope's uncertainty only.

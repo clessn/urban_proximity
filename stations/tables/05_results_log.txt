@@ -1,5 +1,3 @@
-Warning message:
-package ‘nlme’ was built under R version 4.6.2 
 Spherical geometry (s2) switched off
 
 ========== Check: v2 log distances = log(km + 1) of v2 km distances ==========
@@ -177,7 +175,8 @@ b1 (M2), H1b vs H2: inconclusive
    scenario B: inconclusive 
 
 ========== Robustness rows ==========
-Multilevel riding intercept SD / residual SD, national: 0.0432603 0.2807784 
+Multilevel (lmer) riding intercept SD / residual SD, national: 0.04326031 0.2807784 
+Multilevel (lmer) convergence messages, national / West: 0 / 0 
 Row 5: PES weight missing in main: 0  West: 0 
 Row 6: N with >= 1 item and complete controls: 14062  (main +  1072 ); West: 3531 
 NOTE: 9,666 observations removed because of NA values (LHS: 9,666).
@@ -258,7 +257,7 @@ Row 14 urban slope of Q1 in M2: 0.0213 0.0134 0.1167
  0.0107 5.27e-01  3255      90           inconclusive  TRUE
  0.0080 7.29e-01 12990     334           inconclusive    NA
  0.0051 7.42e-01 12990     334           H3 supported  TRUE
- 0.0113 5.84e-01  3255      90           inconclusive  TRUE
+ 0.0113 5.83e-01  3255      90           inconclusive  TRUE
  0.0069 8.20e-01 12990     334           H3 supported  TRUE
  0.0094 9.20e-01  3255      90           inconclusive  TRUE
  0.0089 1.15e-02 12990     334          H1a supported FALSE
@@ -348,22 +347,25 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] nlme_3.1-172  fixest_0.14.0 ggplot2_4.0.2 sf_1.1-0      haven_2.5.5  
-[6] tidyr_1.3.2   dplyr_1.2.0  
+[1] fixest_0.14.0 ggplot2_4.0.2 sf_1.1-0      haven_2.5.5   tidyr_1.3.2  
+[6] dplyr_1.2.0  
 
 loaded via a namespace (and not attached):
- [1] gtable_0.3.6        compiler_4.5.3      tidyselect_1.2.1   
- [4] Rcpp_1.1.1          textshaping_1.0.4   systemfonts_1.3.1  
- [7] scales_1.4.0        lattice_0.23-1      R6_2.6.1           
-[10] labeling_0.4.3      generics_0.1.4      classInt_0.4-11    
-[13] Formula_1.2-5       forcats_1.0.1       tibble_3.3.1       
-[16] units_0.8-5         DBI_1.2.3           pillar_1.11.1      
-[19] RColorBrewer_1.1-3  rlang_1.1.7         stringmagic_1.2.0  
-[22] S7_0.2.1            cli_3.6.5           withr_3.0.2        
-[25] magrittr_2.0.4      class_7.3-24        grid_4.5.3         
-[28] hms_1.1.4           sandwich_3.1-0      lifecycle_1.0.5    
-[31] vctrs_0.7.2         KernSmooth_2.23-27  proxy_0.4-29       
-[34] glue_1.8.0          numDeriv_2016.8-1.1 farver_2.1.2       
-[37] ragg_1.5.0          zoo_1.8-12          e1071_1.7-17       
-[40] dreamerr_1.5.0      purrr_1.2.1         tools_4.5.3        
-[43] pkgconfig_2.0.3    
+ [1] sandwich_3.1-0      generics_0.1.4      class_7.3-24       
+ [4] KernSmooth_2.23-27  dreamerr_1.5.0      lattice_0.23-1     
+ [7] lme4_2.1-0          hms_1.1.4           magrittr_2.0.4     
+[10] grid_4.5.3          RColorBrewer_1.1-3  Matrix_1.7-6       
+[13] e1071_1.7-17        DBI_1.2.3           Formula_1.2-5      
+[16] purrr_1.2.1         scales_1.4.0        stringmagic_1.2.0  
+[19] textshaping_1.0.4   numDeriv_2016.8-1.1 reformulas_0.4.4   
+[22] Rdpack_2.6          cli_3.6.5           rlang_1.1.7        
+[25] rbibutils_2.2.16    units_0.8-5         splines_4.5.3      
+[28] withr_3.0.2         tools_4.5.3         nloptr_2.2.1       
+[31] minqa_1.2.8         forcats_1.0.1       boot_1.3-32        
+[34] vctrs_0.7.2         R6_2.6.1            zoo_1.8-12         
+[37] proxy_0.4-29        lifecycle_1.0.5     classInt_0.4-11    
+[40] MASS_7.3-66         ragg_1.5.0          pkgconfig_2.0.3    
+[43] pillar_1.11.1       gtable_0.3.6        glue_1.8.0         
+[46] Rcpp_1.1.2          systemfonts_1.3.1   tibble_3.3.1       
+[49] tidyselect_1.2.1    farver_2.1.2        nlme_3.1-172       
+[52] labeling_0.4.3      compiler_4.5.3      S7_0.2.1           
