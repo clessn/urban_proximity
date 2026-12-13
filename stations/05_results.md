@@ -1,0 +1,133 @@
+# Station 5 · Results (DRAFT, 2026-12-13)
+
+*DRAFT for him to rewrite. AI-drafted; states results only, one sentence per line. Every number below is printed by the script and is in `stations/tables/05_results_log.txt` or the tables beside it.*
+
+**Rerun everything (from the project root):**
+`Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1`
+(about 15 seconds; writes `stations/tables/` and `stations/figures/u13`–`u15`).
+
+Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v2.
+Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t00_sample_check.csv`.
+Figures: `u13_main_coefficients`, `u14_robustness_coefficients`, `u15_predicted_privilege` (PDF + PNG).
+
+---
+
+## Samples
+
+Every sample count matches §3 of the plan: main sample 12,990 respondents in 334 ridings; thermometer 12,262; West 3,255 in 90 ridings; without Montreal 11,109 (the 34 Montreal ridings hold 1,881 respondents); English 9,640; French 3,350 (3,208 in Quebec, 142 elsewhere).
+The mean of the perceived-privilege scale is .432 (SD .299) in the main sample and .478 in the West.
+
+## Results (draft text)
+
+Table 1 reports the four main models, and Figure u13 shows the two distance coefficients from each.
+
+**H1a and H3 (well-off side, β₄ in M1).**
+In the national model, each additional log unit of distance to the nearest well-off reserve is associated with a perceived-privilege score lower by .011 (SE .008; 95% CI −.026 to .004; p = .166).
+The 95% interval includes zero.
+The 90% interval, −.023 to .002, lies entirely inside the band of ±.027 set in the plan.
+By the decision rule, H3 is supported and H1a is not.
+Without the 34 Montreal ridings, β₄ is −.004 (95% CI −.017 to .009; 90% CI −.014 to .007), inside the band, so the verdict holds without Montreal.
+Under scenario A, where the 12 unscored communities count as well-off, β₄ is +.006 (95% CI −.009 to .021; 90% CI −.006 to .018), still inside the band.
+Because the sign of β₄ changes under scenario A, the verdict carries the label "classification-sensitive".
+Under scenario B, β₄ is −.005 (95% CI −.016 to .006).
+
+**H1b and H2 (poor side, β₁ in M2, West).**
+In the Western model, each additional log unit of distance to the nearest poor reserve is associated with a perceived-privilege score higher by .007 (SE .011; 95% CI −.014 to .028; p = .527).
+The 95% interval includes zero, so neither H1b nor H2 is supported: the result is inconclusive.
+Under scenario B, where the 12 unscored communities count as poor, β₁ in the West is .007 (95% CI −.013 to .027), with the same verdict; sign and significance do not change, so no classification label applies.
+The West contains no Montreal riding, so the Montreal rule applies trivially.
+In the same Western model, β₄ is +.023 (SE .010; 95% CI .004 to .042; p = .020).
+The difference β₁ − β₄ in the Western model is −.016 (95% CI −.050 to .018; p = .348); it is reported, not used as a test.
+The correlation between the two log distances is .21 in the main sample and .33 in the West.
+
+**Extrapolation as a whole.**
+H1a is not supported and H1b is not supported, so the condition for full support of extrapolation (both supported) is not met.
+
+**Thermometer (second outcome, no hypothesis).**
+In the national model, β₄ on coldness is −.002 (95% CI −.009 to .005) and β₁ is −.002 (95% CI −.016 to .011).
+In the Western model, β₄ on coldness is −.001 (95% CI −.014 to .013) and β₁ is .002 (95% CI −.024 to .027).
+All four intervals include zero.
+Without Montreal, national β₄ on coldness is .003 (95% CI −.003 to .010); under scenario A it is .009 (95% CI .002 to .016); under scenario B, national β₁ on coldness is .016 (95% CI .008 to .023).
+
+**Predicted values.**
+Figure u15 shows predicted perceived privilege across the observed range of each distance, from M1 for the well-off side and M2 for the poor side, with other covariates at their means.
+
+## Robustness (Table 2, Figure u14)
+
+The fourteen rows of the plan are reported in order; each applies the same decision rule for information, and none changes a verdict.
+β₄ is from the national model and β₁ from the Western model unless stated.
+
+**Row 1.** In the national sample (M1), β₁ is .003 (95% CI −.013 to .018; p = .729), inconclusive by the H1b/H2 rule, the same as in the West.
+
+**Row 2.** In a multilevel model with riding random intercepts, β₄ is −.002 (95% CI −.012 to .008; 90% CI inside the band: H3) and β₁ is .006 (95% CI −.016 to .029: inconclusive).
+Same verdicts.
+
+**Row 3.** Without province fixed effects, β₄ is −.002 (95% CI −.015 to .012: H3) and β₁ is .001 (95% CI −.018 to .020: inconclusive).
+Same verdicts.
+
+**Row 4.** With the log distance to the nearest reserve of any kind added, β₄ is −.023 (95% CI −.040 to −.005; p = .012; 90% CI −.037 to −.008, not inside the band), which meets the H1a rule; β₁ is .011 (95% CI −.013 to .036: inconclusive).
+The β₄ verdict differs.
+
+**Row 5.** PES-weighted, β₄ is −.006 (95% CI −.021 to .009: H3) and β₁ is −.002 (95% CI −.024 to .021: inconclusive).
+Same verdicts.
+
+**Row 6.** Keeping respondents with one or two items (N = 14,062; West 3,531), β₄ is −.011 (95% CI −.025 to .003: H3) and β₁ is .009 (95% CI −.011 to .028: inconclusive).
+Same verdicts.
+
+**Row 7.** On the four-item scale (asked of a CPS subsample: N = 3,324 nationally, 806 in the West), β₄ is −.020 (95% CI −.041 to .000; p = .052; 90% CI −.037 to −.003, not inside the band: inconclusive) and β₁ is −.014 (95% CI −.058 to .030: inconclusive).
+The β₄ verdict differs.
+
+**Row 8.** Item by item, β₄ is −.008 (favours), −.012 (deserve) and −.011 (colonialism), each with a 90% interval inside the band (H3); β₁ is −.005, .013 and .012, each with a 95% interval that includes zero (inconclusive).
+Same verdicts.
+
+**Row 9.** With income and left-right self-placement added (N = 11,320; West 2,898), β₄ is −.010 (95% CI −.022 to .002: H3) and β₁ is .002 (95% CI −.014 to .019: inconclusive).
+Same verdicts.
+
+**Row 10.** With each distance alone in the model, β₄ is −.010 (95% CI −.026 to .005: H3) and β₁ is .017 (95% CI −.005 to .039; p = .121: inconclusive).
+Same verdicts.
+
+**Row 11.** With the two distances and province fixed effects and no other control, β₄ is −.004 (95% CI −.020 to .013: H3) and β₁ is .008 (95% CI −.012 to .028: inconclusive).
+Same verdicts.
+
+**Row 12.** On the two-item scale without `pes21_ab_col`, β₄ is −.010 (95% CI −.026 to .005: H3) and β₁ is .004 (95% CI −.017 to .025: inconclusive).
+Same verdicts.
+
+**Row 13.** Among English respondents (N = 9,640), β₄ is +.010 (95% CI −.002 to .022; 90% CI −.000 to .020, inside the band: H3); among French respondents (N = 3,349), β₄ is −.036 (95% CI −.050 to −.022; p < .001; 90% CI −.048 to −.024, not inside the band), which meets the H1a rule.
+National β₁ is −.004 (English) and .002 (French), both inconclusive.
+The β₄ verdict differs among French respondents.
+
+**Row 14.** With urban × distance interactions, the rural slope of β₄ is .001 (95% CI −.020 to .021) and the urban–rural difference is −.018 (95% CI −.035 to −.002; p = .030); the urban slope is −.018 (SE .007; p = .017).
+In the West, the rural slope of β₁ is −.007 (95% CI −.032 to .018) and the urban–rural difference is .028 (95% CI −.001 to .058; p = .061); the urban slope is .021 (SE .013; p = .117).
+The rural slopes give the same verdicts as the main models.
+
+In 11 of the 14 rows every coefficient keeps the main verdict (rows 1–3, 5, 6, 8–12, 14), with row 14 read on the rural slopes; in rows 4, 7 and 13 the β₄ verdict differs.
+Read on the urban slopes instead, row 14 differs too: the urban slope of β₄ is −.018 (95% CI −.032 to −.003; 90% CI −.030 to −.006), which meets the H1a rule, and the count is 10 of 14.
+β₁ keeps its verdict (inconclusive) in every row.
+
+---
+
+## Notes for him (not part of the section)
+
+### Verdicts, as the §5 rules give them
+- **H1a:** not supported (β₄ = −.011, 95% CI −.026 to .004).
+- **H3:** supported, **classification-sensitive** (90% CI −.023 to .002 inside ±.027; holds without Montreal; β₄ changes sign under scenario A, still inside the band there).
+- **H1b:** not supported (inconclusive; β₁ = .007, 95% CI −.014 to .028).
+- **H2:** not supported (inconclusive; same coefficient).
+
+### Departures from the plan (for his call)
+1. **Row 2, multilevel model: `nlme::lme` instead of `lme4::lmer`.** `lme4` is not installed on this machine, and I did not install a package. `nlme::lme` (REML) fits the same model: riding random intercepts, province fixed effects, same covariates, same samples. Its SEs are model-based, not clustered. Installing `lme4` and swapping the call is a one-line change if he wants the named package.
+2. **Row 13, French N = 3,349, not 3,350.** `fixest` drops one fixed-effect singleton before estimating: Saskatchewan has a single French respondent (`table(fre$prov)` in the log). All other model Ns equal the sample Ns.
+
+### Choices made where the plan is silent (his call whether they stand)
+- **Row 12** is run on the main sample (all three items answered), so only the scale changes; respondents who answered `favors` and `deserve` but not `col` are not added.
+- **Row 7** requires all four items (as `scratch/09`), hence the small N (3,324; West 806).
+- **Row 14** is counted on the rural slope (the main term): 11 of 14 rows keep the verdict. Judged on the urban slopes, the urban β₄ slope meets the H1a rule and the count is **10 of 14**. Both counts are printed by the script; which one goes in the paper is his call.
+- **National β₁ under scenario B** is +.029 (95% CI .019 to .038; p < .001), which would meet the H1b rule; it is not a verdict coefficient (the test is in the West, where B leaves β₁ at .007), and it is in `t02_condition_runs.csv`.
+- **Row 1** is compared with the M2 verdict for information; both are inconclusive.
+- **Confidence intervals** are `fixest`'s t-based intervals (df = ridings − 1), 95% and 90%.
+- **"Classification-sensitive"** is set by a change of sign *or* of significance at .05 under scenario A (β₄) or B (β₁), as §5 says. For β₄ only the sign changes (−.011 to +.006, neither significant).
+- **Figure u15**'s band is the 95% CI of the slope only, centred at the mean distance (province fixed effects are averaged, so there is no intercept uncertainty to add).
+
+### Numbers he may want next to the text (from the log)
+- Mean privilege .432 (SD .299); Q4 distance interquartile range 28 to 87 km (log 3.38 to 4.47); West Q1 distance 10 to 336 km.
+- Multilevel model, national: riding intercept SD .043, residual SD .281.
