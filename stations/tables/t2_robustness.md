@@ -39,5 +39,7 @@
 | 14 | Urban x distance | urban x b4 | -0.018 | 0.008 | .030 | [-0.035, -0.002] |  | 12,990 | 334 | (no rule: interaction) | M1; difference urban - rural |
 | 14 | Urban x distance | b1 | -0.007 | 0.013 | .593 | [-0.032, 0.018] |  |  3,255 |  90 | inconclusive | rural slope (urban = 0) |
 | 14 | Urban x distance | urban x b1 | 0.028 | 0.015 | .061 | [-0.001, 0.058] |  |  3,255 |  90 | (no rule: interaction) | M2; difference urban - rural |
+| 14 | Urban x distance | b4 urban slope | -0.018 | 0.007 | .017 | [-0.032, -0.003] | [-0.030, -0.005] | 12,990 | 334 | H1a supported | M1; urban slope (main term + interaction) |
+| 14 | Urban x distance | b1 urban slope | 0.021 | 0.013 | .117 | [-0.005, 0.048] |  |  3,255 |  90 | inconclusive | M2; urban slope (main term + interaction) |
 
 b4 from the national model (M1 version), b1 from the West model (M2 version), unless the row says otherwise. OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. Decision rules of 04c §5 shown for information; they do not change any verdict. Band for b4: ±.027 per log unit.

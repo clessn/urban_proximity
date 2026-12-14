@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX) and stations/figures/u13-u15 (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -301,8 +301,18 @@ cat("Row 14 urban slope of Q1 (M2): 95% CI", round(u1[1] + c(-1, 1) * qt(.975, d
 r14u <- (vu4 == v4) && (vu1 == v1)
 cat("ROWS 1-14 KEEPING THE MAIN VERDICT if row 14 is judged on the urban slopes:", sum(keep$all_same[keep$row != 14]) + r1same + r14u, "of 14\n")
 
+# Row 14 urban slopes as their own lines in Table 2 and u14 (his call, 2026-12-14), so the table and figure match the text.
+# Added AFTER the counts above, under their own term names, so no count changes.
+us_row <- function(u, df, m, data, cn, verdict, v_main) data.frame(term = cn, b = u[[1]], se = u[[2]], p = u[[3]],
+  lo95 = u[[1]] - qt(.975, df) * u[[2]], hi95 = u[[1]] + qt(.975, df) * u[[2]], lo90 = u[[1]] - qt(.95, df) * u[[2]],
+  hi90 = u[[1]] + qt(.95, df) * u[[2]], N = nobs(m), ridings = nrid(m, data), row = 14, spec = "Urban x distance",
+  note = paste0(if (grepl("b4", cn)) "M1" else "M2", "; urban slope (main term + interaction)"), verdict = verdict, same = verdict == v_main)
+rob <- bind_rows(rob, us_row(u4, dfi1, mi1, main, "b4 urban slope", vu4, v4), us_row(u1, dfi2, mi2, west, "b1 urban slope", vu1, v1))
+cat("Row 14 urban-slope lines added to Table 2:\n"); print(rob %>% filter(grepl("urban slope", term)) %>% select(term, b, se, p, lo95, hi95, lo90, hi90, verdict), row.names = FALSE)
+write.csv(rob, file.path(tab, "t04_robustness.csv"), row.names = FALSE)
+
 # robustness table, Markdown
-R <- rob %>% mutate(ci = paste0("[", fmt(lo95), ", ", fmt(hi95), "]"), ci90 = ifelse(term == "b4", paste0("[", fmt(lo90), ", ", fmt(hi90), "]"), ""),
+R <- rob %>% mutate(ci = paste0("[", fmt(lo95), ", ", fmt(hi95), "]"), ci90 = ifelse(grepl("^b4", term), paste0("[", fmt(lo90), ", ", fmt(hi90), "]"), ""),
                     Nf = format(N, big.mark = ","))
 RT <- as.matrix(R %>% transmute(Row = ifelse(row == 0, "Main", row), Specification = spec, Coefficient = term, Estimate = fmt(b), SE = fmt(se),
                                 p = fp(p), `95% CI` = ci, `90% CI` = ci90, N = Nf, Ridings = ridings, `Rule gives` = verdict, Note = note))
@@ -341,13 +351,14 @@ p <- ggplot(k13, aes(b, who)) +
 save(p, "u13_main_coefficients", h = 3.8)
 
 # U14. Robustness rows: does it hold up
-r14 <- rob %>% filter(term %in% c("b4", "b1"), !(row == 1)) %>%
-  mutate(side = factor(ifelse(term == "b4", "b4: well-off reserve (Q4), national", "b1: poor reserve (Q1), West"),
+r14 <- rob %>% filter(term %in% c("b4", "b1", "b4 urban slope", "b1 urban slope"), !(row == 1)) %>%
+  mutate(side = factor(ifelse(grepl("^b4", term), "b4: well-off reserve (Q4), national", "b1: poor reserve (Q1), West"),
                        c("b4: well-off reserve (Q4), national", "b1: poor reserve (Q1), West")),
          lab = ifelse(row == 0, "Main model", paste0(row, ". ", spec)))
 r14$lab[r14$row == 13] <- paste0("13. ", sub("M1, ", "", r14$spec[r14$row == 13]), " (national b1)")[seq_len(sum(r14$row == 13))]
 r14$lab[r14$row == 13 & r14$term == "b4"] <- paste0("13. ", sub("M1, ", "", r14$spec[r14$row == 13 & r14$term == "b4"]))
 r14$lab[r14$row == 14] <- "14. Urban x distance: rural slope"
+r14$lab[grepl("urban slope", r14$term)] <- "14. Urban x distance: urban slope"
 r14$lab[r14$row == 6] <- "6. Scale with 1-2 items kept"
 r14$lab[r14$row == 2] <- "2. Multilevel (riding intercepts)"
 r14$lab[r14$row == 4] <- "4. + distance to nearest reserve"
@@ -370,7 +381,7 @@ p <- ggplot(r14, aes(b, lab)) +
   facet_wrap(~side, ncol = 2, scales = "free_x") + scale_x_continuous(breaks = scales::breaks_pretty(n = 4)) +
   theme(panel.spacing = unit(1.5, "lines")) + labs(x = "Coefficient on log(km + 1), with 95% CI", y = NULL,
   caption = wrap(paste0("Each line is one robustness row of the analysis plan (04c §6); square: main model; dotted line: main estimate. ",
-    "Row 1 (b1 in the national sample) and the urban x distance interaction terms are in the robustness table, not here. ",
+    "Row 14: slopes for rural (urban = 0) and urban respondents; the interaction terms themselves are in the robustness table. Row 1 (b1 in the national sample) is in the table, not here. ",
     "Row 13 is estimated on the national model only, so its b1 is national. Shaded: the H3 band (±.027). Riding-clustered SEs except row 2.")))
 save(p, "u14_robustness_coefficients", h = 6.2)
 
@@ -398,4 +409,8 @@ hr("Descriptives quoted in the text")
 cat("Mean priv3 main:", mean(main$priv3), " SD:", sd(main$priv3), " West mean:", mean(west$priv3), "\n")
 cat("Q4 log distance IQR (main):", quantile(main$q4, c(.25, .75)), " km IQR:", quantile(main$km_q4, c(.25, .75)), "\n")
 cat("Q1 log distance range (West):", range(west$q1), " km:", range(west$km_q1), "\n")
+
+# ---- 11. Figures added under his figure rules (2026-12-14): scree, loadings, map, violins -> u16-u21 ----------
+source("stations/05b_figures.R", local = TRUE)
+
 sessionInfo()

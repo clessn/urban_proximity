@@ -4,7 +4,7 @@
 
 **Rerun everything (from the project root):**
 `Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1`
-(about 15 seconds; writes `stations/tables/` and `stations/figures/u13`–`u15`).
+(about 20 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`; u16–u21 come from `stations/05b_figures.R`, sourced at the end).
 
 Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v2.
 Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t00_sample_check.csv`.
@@ -110,6 +110,13 @@ In row 13, among French respondents, β₄ is −.036 (95% CI −.050 to −.022
 In row 14, the urban slope of β₄ is −.018 (95% CI −.032 to −.003; 90% CI −.030 to −.006), which meets the H1a rule.
 β₁ keeps its verdict (inconclusive) in every row, including the urban slope in row 14 (.021; 95% CI −.005 to .048).
 
+## Displays: body and appendix (his figure rules, 2026-12-14)
+
+- **Body:** u13 (main coefficients), u15 (predicted values), u18 (map of riding centroids and reserves), u19 (outcomes, violin).
+- **Appendix:** t1 (main regression table), t2 (robustness table, now with the row 14 urban-slope lines), u14 (robustness coefficient plot, now with the row 14 urban slope), u16 (scree, with parallel analysis), u17 (loadings: α .845, λ₁ 2.29, recomputed), u20 (distances, violin), u21 (age, violin).
+- **Replaced:** u19 replaces the u01 and u03 histograms; u20 replaces u04 and u06; u21 replaces the age panel of u08. Bars stay for categorical variables (u02, u07, the rest of u08, u10, u11). u05 is already a boxplot.
+- No interaction plot; row 14 is shown as rural and urban slopes in u14.
+
 ---
 
 ## Notes for him (not part of the section)
@@ -137,6 +144,10 @@ In row 14, the urban slope of β₄ is −.018 (95% CI −.032 to −.003; 90% C
 ### Numbers he may want next to the text (from the log)
 - Mean privilege .432 (SD .299); Q4 distance interquartile range 28 to 87 km (log 3.38 to 4.47); West Q1 distance 10 to 336 km.
 - Multilevel model (`lmer`), national: riding intercept SD .043, residual SD .281.
+
+### Decisions (his calls, 2026-12-14)
+- Row 14 urban slope added as its own lines to Table 2 and to u14, so they match the text (added after the counts, so the counts are unchanged).
+- Row 2 keeps Wald p-values (no `lmerTest`).
 
 ### Decisions (his calls, 2026-12-13)
 1. **Row 2 uses `lme4::lmer`**, as the plan says (riding random intercepts, province fixed effects, same covariates). `lme4` was installed in the R user library on swamp; the whole script was rerun with the one command. The `nlme` departure is removed. No verdict changed, so the count stays 10 of 14.
