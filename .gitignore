@@ -15,3 +15,6 @@ data-clean/
 
 # OS
 .DS_Store
+
+# Source texts (copyrighted; kept local, on swamp)
+docs/literature/
