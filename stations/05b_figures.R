@@ -114,10 +114,12 @@ dv <- bind_rows(tibble(v = "Nearest well-off reserve (Q4): main", km = main$km_q
                 tibble(v = "Nearest Q1, scenario B", km = kmB)) %>% mutate(v = factor(v, rev(unique(v))))
 kmb2 <- c(1, 5, 10, 25, 50, 100, 250, 500, 1000)
 p <- vb(dv, L(km), v) + scale_x_continuous(breaks = L(kmb2), labels = kmb2) +
-  labs(x = "Distance from the riding centroid, km (log scale: log(km + 1), the scale used in the models)",
+  labs(x = "Distance from the riding centroid, km (log scale)",
   caption = wrap(paste0("Respondents in the main analysis sample (N = ", Nm, "; West N = ", format(nrow(west), big.mark = ","),
-    "), each given the distance of their riding. Violin: distribution; box: quartiles and median; diamond: mean. Unweighted.")))
-save(p, "u20_distances_violin", h = 3.9)
+    "), each given the distance of their riding. Axis: log(km + 1), the scale used in the models, labelled in km. ",
+    "Violin: distribution; box: quartiles and median; diamond: mean. Unweighted."), 110)) +
+  theme(plot.margin = margin(5.5, 20, 5.5, 5.5))         # room for the "1000" tick on the right
+save(p, "u20_distances_violin", w = 7.5, h = 4)
 # U21: age
 p <- vb(main %>% mutate(v = "Age"), age, v, w = .6) + labs(x = "Age (years)",
   caption = wrap(paste0("Main analysis sample (N = ", Nm, "). Violin: distribution; box: quartiles and median; diamond: mean. Unweighted."))) +
