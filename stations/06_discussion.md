@@ -1,6 +1,6 @@
 # Station 6 · Discussion and limitations (DRAFT, 2026-12-14)
 
-*DRAFT for him to rewrite. AI-drafted, one sentence per line. Every number is from `stations/05_results.md` or `stations/tables/05_results_log.txt` (rerun 2026-12-14 after the centroid correction). Citations are the keys of `stations/02b_factions.md`; the only quotes are those 02b checked against the page. No new sources.*
+*DRAFT for him to rewrite. AI-drafted, one sentence per line. Numbers from `stations/05_results.md` and `stations/tables/05_results_log.txt` (rerun 2026-12-14, centroids corrected). Citations checked against `stations/02c_literature.md`; quotes verified in 02b. No new sources.*
 
 ---
 
@@ -18,18 +18,25 @@ On the thermometer, all four distance coefficients have intervals that include z
 
 ## What this means for each camp
 
-**The picture in the head (camp C).**
-We applied Thal's statement of this camp, that people perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" (Thal2017, p. 401), to the nearest reserve.
-At the scale of a riding and a reserve's well-being score, we find no such extrapolation.
-This does not contradict Thal2017 or Gilens1996, whose samples are neighbourhoods and the news; it says the nearest reserve, measured this way, is not a sample that moves this outcome detectably.
-**Group position (camp D).**
-A null on distance fits the claim that denying a group's disadvantage varies less with contact or information than affect does (Bobo1999; BoboHutchings1996), but does not confirm it: we did not measure group position.
-The subtyping argument (Denis2015; RothbartJohn1985; WeberCrocker1983) expects well-off members to be set aside as exceptions; our small well-off estimate fits that, but nothing here separates subtyping from no association.
-**Contact (camp A) and threat (camp B).**
-Distance is not contact, and we never claimed to measure interaction (PettigrewTropp2006).
-The strongest threat designs measure exposure at very short range (Enos2014; Hangartner2019; Christensen2024); a riding centroid is far coarser, so our nulls say little against camp B.
-**The place sceptics.**
-Our results fit their view that place-attitude associations in a cross-section are weak once who lives where is held constant (Maxwell2019; GoldmanHopkins2020).
+**The picture in the head (H1a, H1b).**
+Extrapolation rested on Thal's finding that the affluent perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" (Thal2017, p. 401), and on Mo and Conn's that disadvantage is recognised where its structures are visible (MoConn2018, p. 724).
+Measured by riding and well-being score, the well-off side shows no detectable extrapolation and the poor side is inconclusive.
+This does not contradict Thal2017 or Gilens1996, whose samples are neighbourhoods and the news.
+**Subtyping (H3).**
+The subtyping literature expects atypical members to be set apart from the category (RothbartJohn1985, p. 91; WeberCrocker1983, p. 976); our small well-off estimate fits that, but nothing here separates subtyping from no association.
+Denis's town shows both a picture drawn from nearby members and subtyping (Denis2015, pp. 229-230); our data cannot show either at work.
+**Threat and salience: convergence (H2).**
+Convergence expected a poor reserve nearby to sharpen the category, as "the boundaries of race converge with the boundaries of income" (Enos2017, p. 69); the inconclusive poor side neither supports nor rules it out.
+Nor are feelings detectably colder nearer a reserve, as salience expects (Enos2014, p. 3700).
+Distance is its kind of exposure, but far coarser than its strongest designs (Enos2014; Enos2016; Christensen2024), so our nulls say little against it.
+**Contact.**
+Distance is not contact (PettigrewTropp2006, p. 755; Enos2016, p. 139); we did not measure interaction.
+**Group position: not knowing, or not granting?**
+A null on distance cannot speak to the claim that denying disadvantage varies less with contact and information than feelings do (Blumer1958; Bobo1999; Denis2015): distance is neither, and the thermometer is null too.
+Our items are recognition items (Schaeffer2026, p. 11) and cannot by themselves tell an information gap (MoConn2018; BeauvaisWilliamson2026) from a position (Denis2015, p. 218; DixonDurrheimTredoux2005, p. 706).
+**The place sceptics: place, or the people in it?**
+Their objection, that "it is not the places which make the people but rather the people who make the places" (Maxwell2019, p. 457), applies to our nulls and patterns alike; selection can reverse a cross-sectional sign (Christensen2024, p. 1424).
+With no residential history, we cannot ask whether the place that matters is a past one (GoldmanHopkins2020, p. 535).
 
 ## Patterns outside the hypotheses (to examine, not findings)
 
@@ -51,7 +58,7 @@ A test would need a pre-stated urban hypothesis and finer exposure than the ridi
 ## Limitations, named first
 
 **A cross-section.**
-No association here has a direction, and a null cannot rule out effects that cancel out; our claim is descriptive, which a cross-section can support.
+No association here has a direction, and a null cannot rule out associations that cancel out; our claim is descriptive, which a cross-section can support.
 **Riding centroids, not homes.**
 Everyone in a riding gets one distance, from a point that can be tens of kilometres from home; the error biases nulls towards zero and is largest in large rural ridings.
 Two centroids that fell outside their riding (Halifax, pulled to sea by Sable Island, and Flamborough–Glanbrook) were moved inside before this section was stamped; no verdict changed.
@@ -79,7 +86,7 @@ With three items (α = .845; eigenvalues 2.29 and .40; parallel analysis retains
 
 **Reviewer 2, answered inside the section**
 
-- *"Distance is not contact."* Agreed; we do not claim contact (camp A paragraph).
+- *"Distance is not contact."* Agreed; we do not claim contact (contact paragraph).
 - *"Ecological exposure: riding is the wrong unit."* Agreed it is coarse; it biases towards zero, which is why the nulls are stated as nulls within the band, not as proof of no effect.
 - *"The French result is your real finding."* It is a pattern from one of fourteen rows, tied to a differently worded item and to Quebec; we state it and say what would test it.
 - *"Holm was dropped."* Each verdict rests on its own pre-named coefficient; the subgroup patterns are labelled as patterns for that reason.
@@ -88,5 +95,5 @@ With three items (α = .845; eigenvalues 2.29 and .40; parallel analysis retains
 **Other notes**
 
 1. **Centroids.** Checked and corrected 2026-12-14: `stations/notes/centroids_check.md`; before/after in `05_results.md`, Departures item 2. The urban slope moved from −.018 to −.017 (p .018); updated above.
-2. **Citations** are the keys from 02b; only the Thal and Bobo wording is quoted. Before submission, check the page numbers of the camp-level claims against the PDFs.
-3. **Word count**: 1,069 above the rule (1,016 for the section body without the title and header note), down from about 1,600; these notes and the reviewer list are not counted.
+2. **Citations** are the keys from 02b, checked against 02c on 2026-12-14. Three quotes (Thal2017 p. 401, Enos2017 p. 69, Maxwell2019 p. 457), each verified in 02b; every page number restates a passage 02b or 02c verified. Denis2015 is still not in `02a_corpus.bib`.
+3. **Word count**: 1,200 above the rule (1,159 for the section body without the title and header note), up from 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
