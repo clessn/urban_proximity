@@ -122,13 +122,23 @@ In row 14, the urban slope of β₄ is −.018 (95% CI −.032 to −.003; 90% C
 ## Notes for him (not part of the section)
 
 ### Verdicts, as the §5 rules give them
-- **H1a:** not supported (β₄ = −.011, 95% CI −.026 to .004).
+- **H1a:** not supported (β₄ = −.011, 95% CI −.026 to .005).
 - **H3:** supported, **classification-sensitive** (90% CI −.023 to .002 inside ±.027; holds without Montreal; β₄ changes sign under scenario A, still inside the band there).
 - **H1b:** not supported (inconclusive; β₁ = .007, 95% CI −.014 to .028).
 - **H2:** not supported (inconclusive; same coefficient).
 
 ### Departures from the plan
 1. **Row 13, French N = 3,349, not 3,350.** `fixest` drops one fixed-effect singleton before estimating: Saskatchewan has a single French respondent (`table(fre$prov)` in the log). All other model Ns equal the sample Ns.
+2. **Riding centroids corrected 2026-12-14, before the discussion was stamped.** The whole-riding centroid of Halifax (12005; Sable Island pulls it into the Atlantic) and of Flamborough–Glanbrook (35030; it wraps around Hamilton) lies outside the riding. Both are moved inside (`R/02e_centroids_fix.R`; diagnosis in `stations/notes/centroids_check.md`): Halifax's distance to the nearest well-off reserve goes from 36.8 to 16.3 km, Flamborough–Glanbrook's from 25.6 to 26.5 km. Scenario A/B distances use the same two points. Every other riding is unchanged. Before → after, rerun of `stations/05_results.R`:
+
+| Coefficient | Before: b [95% CI] | After: b [95% CI] | N |
+|---|---|---|---|
+| M1 β₄ (verdict, H1a/H3) | −.011 [−.026, .004] | −.011 [−.026, .005] | 12,990 |
+| M2 β₁ (verdict, H1b/H2) | .007 [−.014, .028] | .007 [−.014, .028] | 3,255 |
+| M3 β₄ (thermometer) | −.002 [−.009, .005] | −.002 [−.009, .005] | 12,262 |
+| M4 β₁ (thermometer, West) | .002 [−.024, .027] | .002 [−.024, .027] | 3,075 |
+
+At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.0106 (.0045); the 90% interval, −.0233 to .0020, becomes −.0233 to .0021, still inside the ±.027 band. Verdicts unchanged; robustness verdicts identical in all 39 rows (14 "H3 supported" before and after); sample Ns unchanged. The u18 map and the scenario A/B distances still use the Elections Canada (water-inclusive) centroids in the other ~85 coastal ridings: see the note.
 
 ### Choices made where the plan is silent
 - **Row 12** is run on the main sample (all three items answered), so only the scale changes; respondents who answered `favors` and `deserve` but not `col` are not added. His call, 2026-12-13.

@@ -53,6 +53,9 @@ fed <- st_read("data/dl_fed/shp/FED_CA_2_2_ENG.shp", quiet = TRUE) %>% st_transf
   group_by(FEDUID = as.numeric(FEDNUM)) %>% summarise(geometry = st_union(geometry), .groups = "drop") %>%
   filter(FEDUID < 60000)
 fc  <- suppressWarnings(st_centroid(fed))
+# 2026-12-14: the two ridings whose centroid falls outside the riding use the moved-inside points of R/02e (stations/notes/centroids_check.md)
+fx <- read.csv("data-clean/riding_centroid_fixes.csv"); ix <- match(fx$FEDUID, fc$FEDUID)
+st_geometry(fc)[ix] <- st_geometry(st_as_sf(fx, coords = c("x", "y"), crs = 3347))
 res <- readRDS("data-clean/reserves_expanded.rds") %>% st_transform(3347)
 rc  <- suppressWarnings(st_centroid(res))
 D   <- matrix(as.numeric(st_distance(fc, rc)), nrow(fc)) / 1000

@@ -7,7 +7,7 @@
 ## What we found, hypothesis by hypothesis
 
 H1a is not supported.
-Respondents in ridings closer to a well-off reserve do not report detectably more perceived Indigenous privilege (β₄ = −.011; 95% CI −.026 to .004).
+Respondents in ridings closer to a well-off reserve do not report detectably more perceived Indigenous privilege (β₄ = −.011; 95% CI −.026 to .005).
 H3 is supported, with the label "classification-sensitive".
 The 90% interval of β₄ lies inside the band of ±.027 we set in the plan, so any association with distance to a well-off reserve is smaller than the smallest one we said would matter.
 The verdict holds without Montreal, and the estimate stays inside the band when the 12 unscored communities are counted as well-off, but its sign changes there (+.006), hence the label.
