@@ -6,12 +6,11 @@
 
 ## Conclusion
 
-Forty-five percent of Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, seven percent within 50 km of one in the worst-off quarter.
+Weighted to the population, 45% of Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7% within 50 km of one in the worst-off quarter.
 We asked whether living near reserves, and near which reserves, is associated with whether non-Indigenous Canadians recognise Indigenous disadvantage.
 
-Extrapolation holds that people picture a group's conditions from the members they live near: a well-off reserve nearby should go with more perceived privilege (H1a), a poor one with less (H1b).
+Extrapolation holds that people picture a group's conditions from the members they live near: a well-off reserve nearby should go with higher perceived-privilege scores (H1a), a poor one with lower scores (H1b).
 Subtyping holds that well-off members are set apart as exceptions: distance to a well-off reserve should not be associated with perceived privilege (H3).
-Convergence (threat literature) holds that a poor out-group nearby goes with a sharper line between groups: a poor reserve nearby should go with more perceived privilege (H2).
 
 We used the 2021 Canadian Election Study: 12,990 non-Indigenous respondents in 334 federal ridings.
 The main outcome is an attitude, not knowledge: a three-item scale of perceived Indigenous privilege (special favours, getting less than deserved, colonialism; 0 to 1; α = .85), where a higher score means less recognition of disadvantage.
@@ -22,13 +21,13 @@ A negative coefficient on log distance means more perceived privilege closer to 
 Respondents in ridings closer to a well-off reserve do not report detectably more perceived privilege (β = −.011; 95% CI −.026 to .005): H1a is not supported.
 Its 90% interval (−.023 to .002) lies inside ±.027, the smallest association our plan, dated before the estimates, said would matter: H3 is supported, though a band of ±.023 would leave it inconclusive.
 The verdict holds without greater Montreal but is classification-sensitive: counting 12 communities with no well-being score, two next to Montreal, as well-off changes its sign (+.006), still inside the band.
-Four of fourteen robustness checks change the verdict: on the full sample, adding distance to the nearest reserve of any kind gives β = −.023 (95% CI −.040 to −.005), in H1a's direction and outside the band; a four-item subsample scale is inconclusive; the other two are subgroups: respondents who answered in French, and urban respondents.
+Four of fourteen robustness checks change the verdict: on the full sample, adding distance to the nearest reserve of any kind gives β = −.023 (95% CI −.040 to −.005), in H1a's direction and outside the band; a four-item subsample scale is inconclusive; the other two are the model run on respondents who answered in French, and the slope for urban respondents from an interaction of urban residence with distance.
 A supported H3 means the association is small, not that subtyping is at work.
-In the West (those three provinces), distance to a poor reserve is not detectably associated with perceived privilege (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): neither H1b nor H2 is supported; inconclusive, not evidence of no association.
+In the West (those three provinces), distance to a poor reserve is not detectably associated with perceived privilege (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): H1b is not supported; this is inconclusive, not evidence of no association.
 Feelings are not detectably colder or warmer closer to either kind of reserve: all four main intervals (two distances, two models) include zero, though two exclude it when unscored communities are reclassified.
 
 Worth remembering is the geography behind these tests.
-Only 6.4% of respondents live within 50 km of a poor reserve, against 42.5% for a well-off one, and 79% of the variance in distance to a poor reserve lies between provinces, so the poor side can be tested in three provinces only.
+In our sample, unweighted, only 6.4% of respondents live within 50 km of a poor reserve, against 42.5% for a well-off one, and 79% of the variance in distance to a poor reserve lies between provinces, so the poor side can be tested in three provinces only.
 The reserves most Canadians live near are the better-off ones, and nearness to them is not detectably associated with how much disadvantage people recognise.
 
 The data are one cross-section, explored before the plan was written, with no residential history: people may have chosen where to live by views they already held.
@@ -100,6 +99,15 @@ He said on 2026-12-15: "you're the master of that article, keep on the good work
 1. **"Worth remembering" item: the three-province geography** (the option not taken on 2026-12-14), not the Western pattern. The Western β₄ is the one of three post-hoc patterns that held, and it runs opposite to H1a; featuring it alone would read as cherry-picking. The geography is a fact about the design. Numbers: 6.4% / 42.5% within 50 km and 79% between-province variance, station 4b (lines 67-69).
 2. **English β₄ keeps its new "classification-sensitive" label** in `05_results.md` (p .102 → .043 under scenario A): the plan's rule counts any change of significance. Verdict unchanged (H3).
 3. **Western β₄ p .020 → .019** (script gives .0195): accepted.
+
+### Mechanical fixes (2026-12-15)
+
+`08_review_and_journal.md`, fixes 7 and 9, and his call to drop H2.
+- **H2 is out:** the convergence sentence is cut, and "neither H1b nor H2 is supported" is now "H1b is not supported". The notes above that mention H2 describe earlier versions.
+- **Shares labelled:** 45% and 7% are weighted population shares (all CES respondents, station 1); 6.4% and 42.5% are unweighted shares of the analysis sample (station 4b).
+- **Urban respondents** are described as an interaction, not a subgroup.
+- **Section body:** 684 words by `wc -w`, counted as before (689 before these fixes).
+- Not touched, because it waits for his calls: "change the verdict", "adds noise", H3.
 
 ### Other notes
 

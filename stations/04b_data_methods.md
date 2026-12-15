@@ -1,6 +1,6 @@
 # Station 4b · Data and methods (DRAFT, 2026-12-12)
 
-*DRAFT for his stamp. The section as it would appear in the paper, one sentence per line. Counts come from `stations/scratch/17_univariate.R` (descriptive only; no model of an outcome on any predictor), figures from `stations/figures/u01`–`u12`. Methods sources: only what was read in full text is cited for a claim (see "Notes for him" at the end). The dated analysis plan is `stations/04c_analysis_plan.md`.*
+*DRAFT for his stamp. The section as it would appear in the paper, one sentence per line. Counts come from `stations/scratch/17_univariate.R` (descriptive only; no model of an outcome on any predictor), figures from `stations/figures/` (the file behind each figure number is listed in the notes of `05_results.md`). Corrected 2026-12-15: CWB year, H2 dropped, numbering (see "Notes for him"). Methods sources: only what was read in full text is cited for a claim (see "Notes for him" at the end). The dated analysis plan is `stations/04c_analysis_plan.md`.*
 
 ---
 
@@ -13,12 +13,13 @@ It asks several items about Indigenous peoples' conditions, records each respond
 
 The second source describes reserves.
 Indigenous Services Canada's Community Well-Being (CWB) index scores First Nations communities from 0 to 100 on income, education, labour-force activity and housing, from census data.
-We use the 2021 score, filled with the 2016 and then the 2011 score where a community was not enumerated in 2021.
-Of 1,021 communities in our reserve file, 626 have a score.
+We use the 2016 score; where it is missing, we take the 2021 score, and then the 2011 one.
+Of 1,021 communities in our reserve file, 626 have a score: 586 from 2016, 32 from 2021 and 8 from 2011.
+Of the 395 without one, 383 have a census population below 65 (zero for 132 of them), and 12 have neither a score nor a census population; we return to these 12 below.
 We call a reserve *well-off* if its score is in the top quarter of these 626 (CWB ≥ 65; 175 communities) and *poor* if it is in the bottom quarter (CWB ≤ 50; 167 communities).
 The CWB measures a community's material conditions; it says nothing about how a community is governed, how it is seen, or what its neighbours know of it.
 
-Distances are measured from the centroid of each respondent's riding to the centroid of each reserve, in Statistics Canada's Lambert projection.
+Distances are measured from the centroid of each respondent's riding to the centroid of each reserve, in Statistics Canada's Lambert projection; Figure 1 maps both.
 Every respondent in a riding therefore gets the same distance.
 This is coarse, especially in large rural ridings, but the riding is the finest location the CES records for all respondents.
 
@@ -30,8 +31,8 @@ We keep only those who answered all three, so that every score rests on the same
 We then drop 171 respondents whose riding is in a territory or is coded as unknown, which leaves 13,126.
 Dropping the 136 missing on a control (most of them on gender, coded man or woman, or on the urban/rural item) leaves **12,990 respondents in 334 ridings**, the main analysis sample.
 Of these, 12,262 also answered the feelings thermometer.
-The poor-reserve hypotheses are tested on the 3,255 who live in Saskatchewan, Alberta and British Columbia (90 ridings).
-The 34 Montreal-area ridings hold 1,881 respondents (Figure U10).
+The poor-reserve hypothesis (H1b) is tested on the 3,255 who live in Saskatchewan, Alberta and British Columbia (90 ridings).
+The 34 Montreal-area ridings hold 1,881 respondents (Figure A1).
 
 ### Variables
 
@@ -42,44 +43,44 @@ Three PES items ask respondents how much they agree with a statement, on a five-
 and "Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class" (CES 2021 codebook, 255–257).
 We code each item from 0 to 1 so that higher values mean Indigenous peoples are seen as more privileged: agreeing with the first item, and disagreeing with the second and third.
 "Don't know" answers are treated as missing.
-The scale is the mean of the three (Figure U1; the items in Figure U2).
-The items correlate between .61 and .69, form a single factor (eigenvalues 2.29 and .40), and have a Cronbach's α of .85; the scale's mean is .43 (SD .30).
+The scale is the mean of the three (Figure 2; the items in Figure A2).
+The items correlate between .61 and .69, form a single factor (eigenvalues 2.29 and .40; Figures A3 and A4), and have a standardised Cronbach's α of .85; the scale's mean is .43 (SD .30).
 
 The scale measures an attitude, the view that Indigenous peoples receive more than they are due; it does not measure what respondents know about their conditions, and a high score does not show a factual error.
-A fourth candidate item, perceived discrimination against Indigenous peoples, was asked in the other wave; it enters a four-item robustness scale (Figure U12).
+A fourth candidate item, perceived discrimination against Indigenous peoples, was asked in the other wave; it enters a four-item robustness scale (Figure A5).
 
-The French questionnaire, answered by 26% of the sample (Figure U11), asks a different third item: social and economic conditions make it "à peu près impossible" (nearly impossible) for most Indigenous peoples to escape poverty (codebook, 257).
+The French questionnaire, answered by 26% of the sample (Figure A6), asks a different third item: social and economic conditions make it "à peu près impossible" (nearly impossible) for most Indigenous peoples to escape poverty (codebook, 257).
 It is stronger ("nearly impossible", not "difficult") and names no cause, neither colonialism nor discrimination.
 Both versions ask whether Indigenous peoples' conditions hold them back; disagreeing with either denies that disadvantage and counts towards perceived privilege.
 We therefore also run the scale without that item, and the main model separately for English and French respondents.
 
 **Feelings towards Indigenous peoples (second outcome).**
 The CPS asks respondents to rate "Indigenous peoples" on a thermometer from 0 ("really dislike") to 100 ("really like") (codebook, 171).
-We reverse it and divide by 100, so that higher means colder (Figure U3; mean .31, SD .24).
+We reverse it and divide by 100, so that higher means colder (Figure 2; mean .31, SD .24).
 It correlates .57 with the privilege scale.
 It separates seeing Indigenous peoples as privileged from disliking them, and has no hypothesis of its own.
 
 **Distance to the nearest well-off reserve and to the nearest poor reserve (the two measures of interest).**
-For each riding we take the distance in kilometres to the nearest reserve with CWB ≥ 65 and to the nearest with CWB ≤ 50, and use the natural log of distance plus one (Figure U4).
+For each riding we take the distance in kilometres to the nearest reserve with CWB ≥ 65 and to the nearest with CWB ≤ 50, and use the natural log of distance plus one (Figure A7).
 The median respondent is 62 km from a well-off reserve (interquartile range 28–87) and 218 km from a poor one (105–504).
 The two log distances correlate at .21 across respondents and .11 within provinces, so they can enter one model.
 
 Few Canadians live near a poor reserve: 6.4% of the sample is within 50 km of one, against 42.5% for a well-off reserve.
-And 79% of the variance in distance to a poor reserve lies between provinces (32% for well-off reserves); within Ontario and Quebec it is mostly a gradient of 200 to 500 km towards two Quebec reserves, Lac Simon and Manawan (Figure U5).
+And 79% of the variance in distance to a poor reserve lies between provinces (32% for well-off reserves); within Ontario and Quebec it is mostly a gradient of 200 to 500 km towards two Quebec reserves, Lac Simon and Manawan (Figure A8).
 Only in Saskatchewan, Alberta and British Columbia do people both live near poor reserves (medians 57–84 km) and differ much in how near.
 
 **Unscored reserves.**
 Twelve communities have neither a CWB score nor a census population, among them Kahnawake and Kanesatake, next to Montreal.
-They would be the nearest reserve for much of greater Montreal, so we build two alternative distances: one that counts all twelve as well-off (scenario A) and one that counts them as poor (scenario B) (Figure U6).
+They would be the nearest reserve for much of greater Montreal, so we build two alternative distances: one that counts all twelve as well-off (scenario A) and one that counts them as poor (scenario B) (Figure A7).
 
-**Distance to the nearest reserve of any kind** is used only in a robustness check (Figure U6).
+**Distance to the nearest reserve of any kind** is used only in a robustness check (Figure A7).
 
 **Controls.**
-We control for traits associated both with where people live and with views of Indigenous peoples: age, education (eleven categories, entered as a scale from 1 to 11), whether the respondent was born in Canada, and whether they live in a suburb or a large town or city (coded 1) or in a rural area, a small town or a middle-sized town (coded 0) (Figures U7 and U8).
+We control for traits associated both with where people live and with views of Indigenous peoples: age, education (eleven categories, entered as a scale from 1 to 11), whether the respondent was born in Canada, and whether they live in a suburb or a large town or city (coded 1) or in a rural area, a small town or a middle-sized town (coded 0) (Figures A9 and A10; age in Figure A11).
 Gender (man or woman) is kept to make the estimates more precise, and province fixed effects compare respondents within the same province.
 We do not control for household income, left-right self-placement or party, because where people live may shape them.
 Controlling for a variable that may itself be affected by the variable of interest can bias its estimate; Montgomery, Nyhan and Torres (2018) show this for experiments and argue that the problem is likely greater in observational research.
-Income and ideology enter one robustness check (Figure U9).
+Income and ideology enter one robustness check (Figure A12).
 
 ### Design
 
@@ -89,20 +90,21 @@ privilege = β₄ · log distance to well-off reserve + β₁ · log distance to
 
 Because distance is a property of the riding, the standard errors are clustered by riding.
 When a predictor takes the same value for everyone in a group, even weak correlation of errors within the group can make default standard errors several times too small (Cameron and Miller 2015).
-The CES sample is not drawn by riding, and the riding is the level at which distance is assigned, which is where Abadie et al. (2023) recommend clustering in that case.
+The CES sample is not drawn by riding, and the riding is the level at which distance is assigned, so that is where we cluster.^[Abadie et al. (2023) recommend clustering at the level of assignment when the sample is not drawn by cluster; we cite the arXiv version of their paper (v4, 2022).
+Their case is the effect of a treatment, so we use the rule by analogy, for a distance that varies by riding.]
 Cameron and Miller (2015) place the zone where cluster-robust standard errors become unreliable at fewer than 20 to 50 clusters, with no clear threshold and more needed when clusters are unequal in size; the 334 ridings are well above it, and the 90 Western ridings above it but less comfortably.
 
 A negative coefficient means more of the outcome closer to the reserve: β₄ is the difference in the privilege scale associated with a one-unit difference in log distance to the nearest well-off reserve, holding distance to the nearest poor reserve, the controls and the province constant; β₁ is read the same way.
 The model is linear on a bounded scale; with a mean of .43, this is a harmless simplification.
 
 **Where each hypothesis is tested (Table 1).**
-H1a against H3 is tested on β₄ in the national sample; H1b against H2 on β₁ in the same model estimated on the West, because elsewhere a difference in distance to a poor reserve is mostly one between 200 and 500 km, which says little about living near one.
+H1a against H3 is tested on β₄ in the national sample; H1b is tested on β₁ in the same model estimated on the West, because elsewhere a difference in distance to a poor reserve is mostly one between 200 and 500 km, which says little about living near one.
 The national β₁ is a robustness check.
 
 **H3, the absence of an association, needs its own test.**
 A coefficient that is not statistically significant does not show that there is no association; the data must also be shown to be inconsistent with associations large enough to matter (Rainey 2014, 1085).
 We therefore set, before running the model, the smallest association that would matter: .027 on the 0–1 scale per log unit of distance.
-This is .03 between a respondent at the first and one at the third quartile of distance to a well-off reserve (1.09 log units apart), which equals a tenth of the scale's standard deviation (.030) and a third of the gap between rural residents and city dwellers on the same scale (.031).
+This is .03 between a respondent at the first and one at the third quartile of distance to a well-off reserve (1.11 log units apart), which equals a tenth of the scale's standard deviation (.030) and a third of the gap between rural residents and city dwellers on the same scale (.031).
 H3 is supported if the 90% confidence interval of β₄ lies entirely inside −.027 to +.027, which is equivalent to two one-sided tests (TOST) at the .05 level (Rainey 2014, 1087).
 If β₄ is significantly negative but its 90% interval still lies inside the band, we read the result as H1a's direction, below the smallest association of interest: H3 is supported, and H1a is not supported as a substantive association.
 
@@ -149,19 +151,25 @@ Each is reported whatever it shows, including the model with no controls, so tha
 
 | Hypothesis | Coefficient, sample | Supported if | Rival |
 |---|---|---|---|
-| H1a: closer to a well-off reserve, more perceived privilege | β₄, national | β₄ < 0, 95% CI excludes 0, 90% CI not inside the band | H3 |
+| H1a: closer to a well-off reserve, higher perceived-privilege scores | β₄, national | β₄ < 0, 95% CI excludes 0, 90% CI not inside the band | H3 |
 | H3: no association with distance to a well-off reserve | β₄, national | 90% CI inside [−.027, +.027] | H1a |
-| H1b: closer to a poor reserve, less perceived privilege | β₁, West | β₁ > 0, 95% CI excludes 0 | H2 |
-| H2: closer to a poor reserve, more perceived privilege | β₁, West | β₁ < 0, 95% CI excludes 0 | H1b |
+| H1b: closer to a poor reserve, lower perceived-privilege scores | β₁, West | β₁ > 0, 95% CI excludes 0 | none |
 
-
-The analysis plan, with these models, samples and rules, was written and dated in the project repository on 12 December 2026, before any of the tests above was run; it is not a pre-registration, since the same data had been explored before (see the Disclosure in the hypotheses section).
+The analysis plan, with these models, samples and rules, was written and dated in the project repository on 12 December 2026, before any of the tests above was run; it is not a pre-registration, since the same data had been explored before.
+The plan also named a rival to H1b, which we dropped after the tests were run (see the Disclosure in the hypotheses section).
 
 ---
 
 ## Notes for him (not part of the section)
 
-**Word count.** About 2,407 words for the section, table included, notes excluded (2,413 before his calls; left as is, to be trimmed at assembly). Per-control missing counts (moved here from the text): gender 57, education 13, born in Canada 21, urban/rural 47 (138; some respondents miss more than one, so 136 are dropped). The 1,124 partial answerers score higher on the items they answered (.457 against .431).
+**Corrected 2026-12-15** (fixes 4, 5, 8, 9 and 25 of `08_review_and_journal.md`, and his call to drop H2).
+- **CWB year.** The text said 2021 first; the code takes 2016, then 2021, then 2011 (`R/02d_proximity_expanded.R` lines 112-117). Counted in `data-clean/reserves_expanded.rds`: 586, 32 and 8 of 626. The dated plan (`04c`, §2) has the old order and is not edited; it is listed under Departures in `05_results.md`.
+- **The 383.** From `notes/bounds_unscored.md`, checked in the same file: every one has a census population below 65, and 132 have zero. The text does not say this is *why* they have no score: 16 scored communities also have a population below 65 in our file, and no CWB rule was opened.
+- **α.** Raw α is .84495, which rounds to .84 (the .85 in this section came from rounding .845 again). The standardised α is .8457, so .85 is right for that one, and the text now says "standardised".
+- **1.11 log units.** Quartiles 3.360 and 4.473 (log file). The dated plan's 1.09 is not edited; the band does not move (.027 × 1.11 = .030).
+- **Retired figures replaced:** u01 and u03 by u19, u04 and u06 by u20, the age panel of u08 by u21 (u08 still shows it).
+
+**Word count.** 2,497 words between the rules on 2026-12-15 (`wc -w` style; 2,407 the same way before that day's fixes). Earlier count: about 2,407 words for the section, table included, notes excluded (2,413 before his calls; left as is, to be trimmed at assembly). Per-control missing counts (moved here from the text): gender 57, education 13, born in Canada 21, urban/rural 47 (138; some respondents miss more than one, so 136 are dropped). The 1,124 partial answerers score higher on the items they answered (.457 against .431).
 
 **Methods sources: what was read (2026-12-12, three reader agents, full text unless noted).**
 
@@ -187,8 +195,8 @@ The analysis plan, with these models, samples and rules, was written and dated i
 
 **Smaller things I decided mechanically from 4a and his calls (check them).**
 - Main N is **12,990** (with urban/rural as a control, his call 2), not 13,036; thermometer N **12,262**; West **3,255** in 90 ridings (SK 259, AB 1,581, BC 1,415). The brief's 13,036 and 12,293 are the counts before the urban item.
-- The West model keeps both distances and province FE, like the main model, and β₁ from it is the H1b/H2 test. The Montreal rule cannot bite there (no Montreal ridings in the West); for β₁ the Montreal condition applies to the national robustness row only.
-- Because β₄ and the H1b/H2 β₁ now come from different samples, the β₁ − β₄ contrast is reported from the West model only.
+- The West model keeps both distances and province FE, like the main model, and β₁ from it is the H1b test. The Montreal rule cannot bite there (no Montreal ridings in the West); for β₁ the Montreal condition applies to the national robustness row only.
+- Because β₄ and the H1b β₁ now come from different samples, the β₁ − β₄ contrast is reported from the West model only.
 - Province for the fixed effects is the riding's province (from the riding code), the same unit as the distances.
 - Holm dropped (his call, 2026-12-12), a departure from 4a §2.8: the sentence and its citation are gone; each hypothesis rests on its own coefficient at α = .05, two-sided.
 - Row (11), no controls (Lenz and Sahn), is in (his call). Rows (12) and (13) are the French-item rows; row (14) is 4a's urban × distance interaction.

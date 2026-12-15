@@ -171,7 +171,7 @@ Q4-Q1 log-distance correlation, main: 0.2013587  West: 0.328479
 ========== VERDICTS (04c §5) ==========
 b4 (M1), H1a vs H3: H3 supported [classification-sensitive] 
    without Montreal: H3 supported | scenario A: H3 supported 
-b1 (M2), H1b vs H2: inconclusive 
+b1 (M2), H1b: inconclusive 
    scenario B: inconclusive 
 
 ========== Robustness rows ==========
@@ -311,7 +311,7 @@ Rows 2-14 where every b4/b1 estimate keeps the main verdict: 10 of 13
 13    14 TRUE    
 b4 estimates keeping the M1 verdict: 13 of 16 
 b1 estimates keeping the M2 verdict: 16 of 16 
-Row 1 (national b1) under the H1b/H2 rule: inconclusive 
+Row 1 (national b1) under the H1b rule: inconclusive 
 ROWS 1-14 KEEPING THE MAIN VERDICT (row 14 on rural slopes, row 1 vs the M2 verdict): 11 of 14
 Row 14 urban slope of Q4 (M1): 95% CI -0.0318 -0.0029  90% CI -0.0294 -0.0053  rule: H1a supported 
 Row 14 urban slope of Q1 (M2): 95% CI -0.0054 0.0479  rule: inconclusive 
@@ -483,7 +483,7 @@ His conclusion rule (2026-12-15): French b4 keeps its sign and significance unde
     2                                     Quebec only, French respondents                                b4 -0.0364 0.0072 2.95e-06 -0.0508 -0.0220 -0.0484 -0.0244  3208      78     riding       78             H1a supported
     2                                     Quebec only, French respondents                                b1  0.0036 0.0150 8.13e-01 -0.0263  0.0335 -0.0214  0.0286  3208      78     riding       78              inconclusive
     2                                    Quebec only, English respondents                                b4 -0.0518 0.0244 3.76e-02 -0.1006 -0.0031 -0.0926 -0.0111   670      68     riding       68             H1a supported
-    2                                    Quebec only, English respondents                                b1 -0.0959 0.0310 2.89e-03 -0.1578 -0.0340 -0.1476 -0.0442   670      68     riding       68              H2 supported
+    2                                    Quebec only, English respondents                                b1 -0.0959 0.0310 2.89e-03 -0.1578 -0.0340 -0.1476 -0.0442   670      68     riding       68           opposite to H1b
     2                                         Quebec only, both languages                                b4 -0.0406 0.0069 8.48e-08 -0.0543 -0.0269 -0.0520 -0.0292  3878      78     riding       78             H1a supported
     2                              Quebec only, pooled: French x distance French - English difference in b4  0.0103 0.0281 7.16e-01 -0.0457  0.0662 -0.0365  0.0570  3878      78     riding       78                      <NA>
     3                     Between ridings, national, weighted by riding n                                b4 -0.0118 0.0076 1.19e-01 -0.0267  0.0031 -0.0243  0.0007   334     334 none (HC1)       NA              H3 supported
@@ -723,7 +723,7 @@ Q1 log distance range (West): 2.415549 5.819057  km: 10.19592 335.6543
 Parallel analysis suggests that the number of factors =  NA  and the number of components =  1 
 Eigenvalues (observed): 2.293 0.397 0.31  random-data means: 1.013 1.001 0.986  components retained: 1 
 wrote u16_privilege_scree 
-One-factor ML loadings: 0.758 0.851 0.804  alpha: 0.845  lambda1: 2.293  model df: 0 
+One-factor ML loadings: 0.758 0.851 0.804  alpha: 0.845  standardised alpha: 0.846  lambda1: 2.293  model df: 0 
 wrote u17_privilege_loadings 
 ridings off by > .5 km: Q4 84  Q1 92  any 86 ; of those in the main sample: Q4 83 
     FEDUID          e4         e1          eA

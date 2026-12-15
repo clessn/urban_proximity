@@ -119,7 +119,8 @@ rule_b4 <- function(lo95, hi95, lo90, hi90) {
   if (lo95 > 0) return("neither (opposite to H1a)")
   "inconclusive"
 }
-rule_b1 <- function(lo95, hi95) if (lo95 > 0) "H1b supported" else if (hi95 < 0) "H2 supported" else "inconclusive"
+# 2026-12-15: H2 dropped (his call), so a significantly negative b1 is labelled as opposite to H1b, like rule_b4 for H1a
+rule_b1 <- function(lo95, hi95) if (lo95 > 0) "H1b supported" else if (hi95 < 0) "opposite to H1b" else "inconclusive"
 fmt <- function(x, k = 3) formatC(x, format = "f", digits = k)
 fp  <- function(p) ifelse(p < .001, "<.001", sub("^0", "", formatC(p, format = "f", digits = 3)))
 
@@ -175,7 +176,7 @@ v1 <- with(g("M2", "Main", "b1"), rule_b1(lo95, hi95))
 v1_lab <- c(if (sig_sign(g("M2", "Main", "b1")) != sig_sign(g("M2", "(c) scenario B", "b1"))) "classification-sensitive")
 cat("b4 (M1), H1a vs H3:", v4, if (length(v4_lab)) paste0("[", paste(v4_lab, collapse = "; "), "]"), "\n")
 cat("   without Montreal:", v4_mtl, "| scenario A:", with(g("M1", "(b) scenario A", "b4"), rule_b4(lo95, hi95, lo90, hi90)), "\n")
-cat("b1 (M2), H1b vs H2:", v1, if (length(v1_lab)) paste0("[", paste(v1_lab, collapse = "; "), "]"), "\n")
+cat("b1 (M2), H1b:", v1, if (length(v1_lab)) paste0("[", paste(v1_lab, collapse = "; "), "]"), "\n")
 cat("   scenario B:", with(g("M2", "(c) scenario B", "b1"), rule_b1(lo95, hi95)), "\n")
 verdicts <- data.frame(coef = c("b4 (M1)", "b1 (M2)"), verdict = c(v4, v1),
                        labels = c(paste(v4_lab, collapse = "; "), paste(v1_lab, collapse = "; ")))
@@ -198,10 +199,10 @@ T1 <- do.call(rbind, rows); colnames(T1) <- c("", "M1 Privilege, national", "M2 
 md <- function(M, file, title, note) {
   con <- file(file, "w"); writeLines(c(paste0("**", title, "**"), "", paste("|", paste(colnames(M), collapse = " | "), "|"),
     paste("|", paste(rep("---", ncol(M)), collapse = " | "), "|"), apply(M, 1, function(r) paste("|", paste(r, collapse = " | "), "|")), "", note), con); close(con) }
-md(T1, file.path(tab, "t1_main_models.md"), "Table: Distance to well-off and poor reserves, perceived privilege and coldness (OLS)",
+md(T1, file.path(tab, "t1_main_models.md"), "Table A1. Distance to well-off and poor reserves, perceived privilege and coldness (OLS)",
    paste("OLS, unweighted. Standard errors clustered by riding (CR1) in parentheses. * p < .05, ** p < .01, *** p < .001 (two-sided).",
          "Outcomes 0-1: perceived privilege (higher = more privileged), coldness (1 - thermometer/100). Distances log(km + 1) from the riding centroid.",
-         "H1a/H3 rest on b4 in M1; H1b/H2 on b1 in M2. M3 and M4 are reported, not tested. West = SK, AB, BC."))
+         "H1a/H3 rest on b4 in M1; H1b on b1 in M2. M3 and M4 are reported, not tested. West = SK, AB, BC."))
 write.csv(T1, file.path(tab, "t1_main_models.csv"), row.names = FALSE)
 etable(M1, M2, M3, M4, tex = TRUE, file = file.path(tab, "t1_main_models.tex"), replace = TRUE, dict = lab,
        extralines = list("Ridings (clusters)" = unname(mapply(function(m, dd) nrid(m, dd), mods, dats))),
@@ -292,7 +293,7 @@ keep <- rob %>% filter(row %in% 2:14, term %in% c("b4", "b1")) %>% group_by(row)
 cat("Rows 2-14 where every b4/b1 estimate keeps the main verdict:", sum(keep$all_same), "of", nrow(keep), "\n"); print(keep)
 cat("b4 estimates keeping the M1 verdict:", sum(rob$same[rob$term == "b4" & rob$row %in% 2:14]), "of", sum(rob$term == "b4" & rob$row %in% 2:14), "\n")
 cat("b1 estimates keeping the M2 verdict:", sum(rob$same[rob$term == "b1" & rob$row %in% 2:14]), "of", sum(rob$term == "b1" & rob$row %in% 2:14), "\n")
-cat("Row 1 (national b1) under the H1b/H2 rule:", rob$verdict[rob$row == 1], "\n")
+cat("Row 1 (national b1) under the H1b rule:", rob$verdict[rob$row == 1], "\n")
 r1same <- rob$verdict[rob$row == 1] == v1
 cat("ROWS 1-14 KEEPING THE MAIN VERDICT (row 14 on rural slopes, row 1 vs the M2 verdict):", sum(keep$all_same) + r1same, "of 14\n")
 u4 <- uslope(mi1, "q4", "q4:urban"); u1 <- uslope(mi2, "q1", "q1:urban")
@@ -314,14 +315,18 @@ rob <- bind_rows(rob, us_row(u4, dfi1, mi1, main, "b4 urban slope", vu4, v4), us
 cat("Row 14 urban-slope lines added to Table 2:\n"); print(rob %>% filter(grepl("urban slope", term)) %>% select(term, b, se, p, lo95, hi95, lo90, hi90, verdict), row.names = FALSE)
 write.csv(rob, file.path(tab, "t04_robustness.csv"), row.names = FALSE)
 
-# robustness table, Markdown
+# robustness table, Markdown. Reader-facing labels are set here only, so rob and t04 keep the names the checks below match on.
+plain <- function(x) { for (k in names(plain_lab)) x <- sub(k, plain_lab[[k]], x, fixed = TRUE); x }
+plain_lab <- c("Item alone: pes21_ab_favors" = "Item 1 alone (special favours)", "Item alone: pes21_ab_deserve" = "Item 2 alone (less than deserved)",
+               "Item alone: pes21_ab_col" = "Item 3 alone (colonialism)", "Scale without pes21_ab_col (2 items)" = "Scale without the third item (2 items)",
+               "(na.rm mean)" = "(mean of the items answered)", "lme4::lmer, REML" = "REML")
 R <- rob %>% mutate(ci = paste0("[", fmt(lo95), ", ", fmt(hi95), "]"), ci90 = ifelse(grepl("^b4", term), paste0("[", fmt(lo90), ", ", fmt(hi90), "]"), ""),
                     Nf = format(N, big.mark = ","))
-RT <- as.matrix(R %>% transmute(Row = ifelse(row == 0, "Main", row), Specification = spec, Coefficient = term, Estimate = fmt(b), SE = fmt(se),
-                                p = fp(p), `95% CI` = ci, `90% CI` = ci90, N = Nf, Ridings = ridings, `Rule gives` = verdict, Note = note))
-md(RT, file.path(tab, "t2_robustness.md"), "Table: Robustness rows 1-14 (04c §6), privilege outcome",
+RT <- as.matrix(R %>% transmute(Row = ifelse(row == 0, "Main", row), Specification = plain(spec), Coefficient = term, Estimate = fmt(b), SE = fmt(se),
+                                p = fp(p), `95% CI` = ci, `90% CI` = ci90, N = Nf, Ridings = ridings, `Rule gives` = verdict, Note = plain(note)))
+md(RT, file.path(tab, "t2_robustness.md"), "Table A2. Robustness rows 1-14, perceived privilege",
    paste("b4 from the national model (M1 version), b1 from the West model (M2 version), unless the row says otherwise.",
-         "OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. Decision rules of 04c §5 shown for information; they do not change any verdict.",
+         "OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. The decision rules of Table 1 are shown for information; they do not change any verdict.",
          "Band for b4: ±.027 per log unit."))
 write.csv(RT, file.path(tab, "t2_robustness.csv"), row.names = FALSE)
 
@@ -693,7 +698,7 @@ p <- ggplot(k13, aes(b, who)) +
   geom_point(aes(shape = outcome), size = 2.2, fill = "white") + scale_shape_manual(values = c(16, 21), name = NULL) +
   facet_wrap(~side, ncol = 2) + labs(x = "Coefficient on log(km + 1) (outcome 0-1; negative = higher closer to the reserve)", y = NULL,
   caption = wrap(paste0("OLS with province fixed effects and controls; riding-clustered SEs. Thin bars: 95% CI; thick bars: 90% CI. ",
-    "Shaded: the H3 band (±.027). H1a/H3 rest on b4 in M1; H1b/H2 on b1 in M2; coldness models (M3, M4) are reported, not tested. ",
+    "Shaded: the H3 band (±.027). H1a/H3 rest on b4 in M1; H1b on b1 in M2; coldness models (M3, M4) are reported, not tested. ",
     "N: M1 ", format(nobs(M1), big.mark = ","), ", M2 ", format(nobs(M2), big.mark = ","), ", M3 ", format(nobs(M3), big.mark = ","),
     ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top")
 save(p, "u13_main_coefficients", h = 3.8)
@@ -712,7 +717,9 @@ r14$lab[r14$row == 2] <- "2. Multilevel (riding intercepts)"
 r14$lab[r14$row == 4] <- "4. + distance to nearest reserve"
 r14$lab[r14$row == 7] <- "7. Four-item scale"
 r14$lab[r14$row == 11] <- "11. No controls"
-r14$lab[r14$row == 12] <- "12. Without pes21_ab_col"
+r14$lab[r14$row == 12] <- "12. Without the third item"
+i8 <- c(pes21_ab_favors = "8. Item 1 alone: special favours", pes21_ab_deserve = "8. Item 2 alone: less than deserved", pes21_ab_col = "8. Item 3 alone: colonialism")
+r14$lab[r14$row == 8] <- unname(i8[sub("Item alone: ", "", r14$spec[r14$row == 8])]); stopifnot(!anyNA(r14$lab))
 r14$lab[r14$row == 9] <- "9. + income and left-right"
 r14$lab[r14$row == 13 & r14$term == "b1"] <- paste0(r14$lab[r14$row == 13 & r14$term == "b1"])
 r14 <- r14 %>% group_by(side) %>% mutate(ord = row_number()) %>% ungroup()
@@ -728,7 +735,7 @@ p <- ggplot(r14, aes(b, lab)) +
   geom_point(aes(shape = row == 0), size = 1.8) + scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 15), guide = "none") +
   facet_wrap(~side, ncol = 2, scales = "free_x") + scale_x_continuous(breaks = scales::breaks_pretty(n = 4)) +
   theme(panel.spacing = unit(1.5, "lines")) + labs(x = "Coefficient on log(km + 1), with 95% CI", y = NULL,
-  caption = wrap(paste0("Each line is one robustness row of the analysis plan (04c §6); square: main model; dotted line: main estimate. ",
+  caption = wrap(paste0("Each line is one robustness row of the analysis plan; square: main model; dotted line: main estimate. ",
     "Row 14: slopes for rural (urban = 0) and urban respondents; the interaction terms themselves are in the robustness table. Row 1 (b1 in the national sample) is in the table, not here. ",
     "Row 13 is estimated on the national model only, so its b1 is national. Shaded: the H3 band (±.027). Riding-clustered SEs except row 2.")))
 save(p, "u14_robustness_coefficients", h = 6.2)

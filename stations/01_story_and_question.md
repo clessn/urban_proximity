@@ -24,11 +24,13 @@ Canadians can see are, overwhelmingly, the ones that are doing comparatively wel
 **Is living near reserves, and near which reserves, associated with whether non-Indigenous Canadians
 recognise Indigenous disadvantage?**
 
-What we measure: not knowledge of living conditions (the CES has no such item) but **recognition of
-Indigenous disadvantage**: the 3-item scale (rejecting that Indigenous peoples should get ahead "without
-special favours"; agreeing they have "gotten less than they deserve"; agreeing colonialism and
-discrimination "created conditions" that hold them back), CES 2021, one factor, alpha .84, N = 13,297
-(`stations/scratch/09`). The film motivates the question; the paper only claims what this scale measures.
+We do not measure knowledge of living conditions: the 2021 Canadian Election Study has no such item.
+We measure **recognition of Indigenous disadvantage**, with a three-item scale: rejecting that Indigenous peoples should get ahead "without special favours"; agreeing they have "gotten less than they deserve"; and agreeing colonialism and discrimination "created conditions" that hold them back (one factor; α = .85; N = 12,990).
+The film motivates the question; the paper only claims what this scale measures.
+
+---
+
+## Notes for him (not part of the text)
 
 What we can say: associations in one cross-section, with respondents located by riding. No causal
 language ("effect", "drives", "makes", "comes from"): "is associated with", "is higher among",
@@ -38,7 +40,10 @@ Hypotheses are **not** set here: they come after the literature review (station 
 The analyses already run (`stations/notes/*.md`) are exploratory evidence for choosing the question; the
 paper's tests are specified at stations 3 and 4.
 
-## Sources for the hook (opened 2026-12-02)
+α: the standardised Cronbach's α on the main analysis sample (2026-12-15; `05b_figures.R`), the one number used in every station.
+Before, this file gave .84, computed on the 13,297 who answered all three items (`stations/scratch/09`).
+
+### Sources for the hook (opened 2026-12-02)
 
 - NFB / ONF film page, *Le Peuple invisible* (2007, Richard Desjardins and Robert Monderie):
   https://www.onf.ca/film/peuple_invisible ; English title *The Invisible Nation*:

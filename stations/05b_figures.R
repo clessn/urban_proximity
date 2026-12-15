@@ -21,28 +21,28 @@ p <- ggplot(scree, aes(component, eigenvalue, linetype = line)) + geom_hline(yin
   geom_line(linewidth = .7) + geom_point(data = filter(scree, line == "Observed"), size = 2.2) +
   scale_linetype_manual(values = c("Observed" = "solid", "Random data (parallel analysis)" = "dashed"), name = NULL) +
   scale_x_continuous(breaks = 1:3) + labs(x = "Component", y = "Eigenvalue",
-  caption = wrap(paste0("Eigenvalues of the correlation matrix of the three perceived-privilege items (pes21_ab_favors, pes21_ab_deserve, ",
-    "pes21_ab_col), main analysis sample (N = ", Nm, "). Dashed line: mean eigenvalues of 100 random data sets of the same size ",
-    "(parallel analysis, psych::fa.parallel). Grey line: eigenvalue of 1. Unweighted."), 90)) + theme(legend.position = "top")
+  caption = wrap(paste0("Eigenvalues of the correlation matrix of the three perceived-privilege items ",
+    "(special favours, less than deserved, colonialism), main analysis sample (N = ", Nm, "). Dashed line: mean eigenvalues of 100 random data sets of the same size ",
+    "(parallel analysis). Grey line: eigenvalue of 1. Unweighted."), 90)) + theme(legend.position = "top")
 save(p, "u16_privilege_scree", w = 5, h = 3.6)
 
 # ---- U17. Loadings of the one-factor model, with alpha and the first eigenvalue (model: C2T fig_facanal_dumbell_12vars.R) -
 fa1 <- psych::fa(items, nfactors = 1, fm = "ml")
-alp <- psych::alpha(items)$total$raw_alpha
+alp <- psych::alpha(items)$total$raw_alpha; alps <- psych::alpha(items)$total$std.alpha   # raw .84495, standardised .8457: the text gives the standardised one, .85
 lam1 <- fa1$e.values[1]
-cat("One-factor ML loadings:", round(fa1$loadings[, 1], 3), " alpha:", round(alp, 3), " lambda1:", round(lam1, 3), " model df:", fa1$dof, "\n")
-ld <- tibble(item = c("Overcome prejudice without special favours\n(pes21_ab_favors; agree = privilege)",
-                      "Have gotten less than they deserve\n(pes21_ab_deserve; disagree = privilege)",
-                      "Colonialism created conditions\n(pes21_ab_col; disagree = privilege)"),
+cat("One-factor ML loadings:", round(fa1$loadings[, 1], 3), " alpha:", round(alp, 3), " standardised alpha:", round(alps, 3), " lambda1:", round(lam1, 3), " model df:", fa1$dof, "\n")
+ld <- tibble(item = c("Overcome prejudice without special favours\n(agree = privilege)",
+                      "Have gotten less than they deserve\n(disagree = privilege)",
+                      "Colonialism created conditions\n(disagree = privilege)"),
              loading = as.numeric(fa1$loadings[, 1])) %>% mutate(item = factor(item, rev(item)))
-ttl <- paste0("Perceived-privilege scale\nα = ", formatC(alp, format = "f", digits = 3), " | λ₁ = ", formatC(lam1, format = "f", digits = 2))
+ttl <- paste0("Perceived-privilege scale\nα = ", formatC(alps, format = "f", digits = 2), " | λ₁ = ", formatC(lam1, format = "f", digits = 2))
 p <- ggplot(ld, aes(loading, item)) + geom_vline(xintercept = .3, linetype = "dotted", linewidth = .6) +
   geom_vline(xintercept = 0, colour = "grey70", linetype = "dashed", linewidth = .3) +
   geom_point(size = 2.5) + geom_text(aes(label = sprintf("%.2f", loading)), hjust = -.6, size = 2.9) +
   scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, .25)) + facet_wrap(~"x", labeller = as_labeller(c(x = ttl))) +
-  labs(x = "Factor loading", y = NULL, caption = wrap(paste0("One-factor model (maximum likelihood, psych::fa), main analysis sample (N = ", Nm,
+  labs(x = "Factor loading", y = NULL, caption = wrap(paste0("One-factor model (maximum likelihood), main analysis sample (N = ", Nm,
     "); items scored so that higher = more perceived privilege. With three items the one-factor model is just-identified (0 df), so it has no fit test. ",
-    "α: Cronbach's alpha; λ₁: first eigenvalue of the item correlation matrix. Dotted line: loading of 0.3."), 95)) +
+    "α: standardised Cronbach's alpha; λ₁: first eigenvalue of the item correlation matrix. Dotted line: loading of 0.3."), 95)) +
   theme(strip.text = element_text(face = "bold", lineheight = 1.1))
 save(p, "u17_privilege_loadings", w = 6.5, h = 3.4)
 
@@ -86,9 +86,9 @@ pC <- mp(NULL, "A. Ten provinces") + annotate("rect", xmin = bS["xmin"], xmax = 
   annotate("rect", xmin = bW["xmin"], xmax = bW["xmax"], ymin = bW["ymin"], ymax = bW["ymax"], fill = NA, colour = "black", linetype = "dashed", linewidth = .3)
 p <- (pC / (mp(bW, "B. South-west: Vancouver to Calgary") | mp(bS, "C. Windsor to Quebec City"))) +
   plot_layout(heights = c(1.25, 1), guides = "collect") +
-  plot_annotation(caption = wrap(paste0("Grey dots: centroids of the 334 provincial ridings (2013 representation order) from which distances are measured; outlines: ridings. ",
-    "Reserves (community centroids) by 2016 Community Well-Being index: well-off = top quartile (CWB ≥ ", round(q75), "), poor = bottom quartile (CWB ≤ ", round(q25), "); ",
-    "the 12 unscored communities count as well-off in scenario A and as poor in scenario B; the other ", sum(is.na(grp)), " census subdivisions without a CWB score are not shown. Riding centroids here are of the unioned riding polygons. Dashed boxes in A: panels B and C. Territories excluded."), 110)) &
+  plot_annotation(caption = wrap(paste0("Grey dots: centroids of the ", nrow(inr), " federal ridings in the ten provinces (2013 representation order; ", sum(inr$in_sample), " hold the main sample); outlines: ridings. ",
+    "Reserves (community centroids) by Community Well-Being index (2016 score; where missing, 2021, then 2011): well-off = top quartile (CWB ≥ ", round(q75), "), poor = bottom quartile (CWB ≤ ", round(q25), "); ",
+    "the 12 communities with neither a score nor a census population count as well-off in scenario A and as poor in scenario B; the other ", sum(is.na(grp)), " without a score (census population below 65) are not shown. Riding centroids here are from Elections Canada boundaries. Dashed boxes in A: panels B and C. Territories excluded."), 110)) &
   theme(legend.position = "bottom", plot.caption = element_text(hjust = 0, size = 7.5))
 save(p, "u18_map_ridings_reserves", w = 7, h = 8.2)
 

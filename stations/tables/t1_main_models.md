@@ -1,4 +1,4 @@
-**Table: Distance to well-off and poor reserves, perceived privilege and coldness (OLS)**
+**Table A1. Distance to well-off and poor reserves, perceived privilege and coldness (OLS)**
 
 |  | M1 Privilege, national | M2 Privilege, West | M3 Coldness, national | M4 Coldness, West |
 | --- | --- | --- | --- | --- |
@@ -22,4 +22,4 @@
 | R² | 0.096 | 0.082 | 0.038 | 0.025 |
 | Within R² | 0.076 | 0.076 | 0.027 | 0.024 |
 
-OLS, unweighted. Standard errors clustered by riding (CR1) in parentheses. * p < .05, ** p < .01, *** p < .001 (two-sided). Outcomes 0-1: perceived privilege (higher = more privileged), coldness (1 - thermometer/100). Distances log(km + 1) from the riding centroid. H1a/H3 rest on b4 in M1; H1b/H2 on b1 in M2. M3 and M4 are reported, not tested. West = SK, AB, BC.
+OLS, unweighted. Standard errors clustered by riding (CR1) in parentheses. * p < .05, ** p < .01, *** p < .001 (two-sided). Outcomes 0-1: perceived privilege (higher = more privileged), coldness (1 - thermometer/100). Distances log(km + 1) from the riding centroid. H1a/H3 rest on b4 in M1; H1b on b1 in M2. M3 and M4 are reported, not tested. West = SK, AB, BC.
