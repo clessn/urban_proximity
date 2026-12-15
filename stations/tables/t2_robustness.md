@@ -1,4 +1,4 @@
-**Table A2. Robustness rows 1-14, perceived privilege**
+**Table A2. Robustness rows 1-14, Indigenous resentment**
 
 | Row | Specification | Coefficient | Estimate | SE | p | 95% CI | 90% CI | N | Ridings | Rule gives | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,4 +42,4 @@
 | 14 | Urban x distance | b4 urban slope | -0.017 | 0.007 | .018 | [-0.032, -0.003] | [-0.029, -0.005] | 12,990 | 334 | H1a supported | M1; urban slope (main term + interaction) |
 | 14 | Urban x distance | b1 urban slope | 0.021 | 0.013 | .117 | [-0.005, 0.048] |  |  3,255 |  90 | inconclusive | M2; urban slope (main term + interaction) |
 
-b4 from the national model (M1 version), b1 from the West model (M2 version), unless the row says otherwise. OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. The decision rules of Table 1 are shown for information; they do not change any verdict. Band for b4: ±.027 per log unit.
+b4 from the national model (M1 version), b1 from the West model (M2 version), unless the row says otherwise. OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. The band and interval rules of Table 1 are applied to each row with that row's SEs, for information; robustness rows do not override the main verdicts. The H3 verdict in the text (inconclusive) rests on SEs clustered by nearest well-off reserve, not on the riding-clustered SEs shown here. Band for b4: ±.027 per log unit.

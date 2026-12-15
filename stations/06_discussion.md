@@ -1,88 +1,105 @@
-# Station 6 · Discussion and limitations (DRAFT, 2026-12-14)
+# Station 6 · Discussion and limitations (DRAFT, 2026-12-14; rewritten 2026-12-15)
 
-*DRAFT for him to rewrite. AI-drafted, one sentence per line. Numbers from `stations/05_results.md` and `stations/tables/05_results_log.txt` (rerun 2026-12-14, centroids corrected). Citations checked against `stations/02c_literature.md`; quotes verified in 02b. No new sources.*
+*DRAFT for him to rewrite. AI-drafted, one sentence per line. Numbers from `stations/05_results.md` and `stations/tables/05_results_log.txt` (rerun 2026-12-15). Citations checked against `stations/02c_literature.md`; quotes verified in 02b. No new sources.*
 
 ---
 
 ## What we found, hypothesis by hypothesis
 
 H1a is not supported.
-Respondents in ridings closer to a well-off reserve do not report detectably more perceived Indigenous privilege (β₄ = −.011; 95% CI −.026 to .005).
-H3 is supported, with the label "classification-sensitive".
-The 90% interval of β₄ (−.023 to .002) lies inside the ±.027 band set before the tests were run, so any association is smaller than the smallest one we said would matter.
-The verdict holds without Montreal; when the 12 unscored communities count as well-off, the estimate stays inside the band but changes sign (+.006), hence the label.
-H1b is not supported: in the West, distance to a poor reserve is not detectably associated with perceived privilege (β₁ = .007; 95% CI −.014 to .028).
-This is inconclusive, not evidence of no association: the interval allows small associations of either sign.
+Respondents in ridings closer to a well-off reserve do not report detectably more Indigenous resentment (β₄ = −.011; 95% CI −.026 to .005).
+H3, that there is no association larger than the smallest one of interest (±.027), is inconclusive.
+With standard errors clustered by riding, as our plan had it, the 90% interval (−.023 to .002) lies inside that band, and H3 would be supported.
+But the 334 ridings share only 86 nearest well-off reserves, and with standard errors clustered by those reserves the interval is −.030 to .009: it leaves the band on H1a's side, so we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.
+The national slope also pools regional slopes that are not equal, and leaving out one province at a time changes the reading in three of ten runs.
+Clustering by reserve is a departure from the plan, made after the tests; here it can only weaken our claim.
+The estimate is also classification-sensitive: it changes sign when 12 communities without a well-being score count as well-off (+.006).
+H1b is not supported: in the West, distance to a poor reserve is not detectably associated with resentment (β₁ = .007; 95% CI −.014 to .028).
+This is an underpowered test, not evidence of no association: the smallest slope it could detect at 80% power is .030, above the .027 we set as the smallest of interest.
+On the well-off side that figure is .022 with riding clusters, below the band, but .034 with reserve clusters, above it.
 Extrapolation, which needed both H1a and H1b, is not supported.
 On the thermometer, all four distance coefficients have intervals that include zero.
+
+## Which reserve?
+
+We cannot say whether the kind of reserve matters, as against any reserve.
+For 60% of respondents the nearest reserve of any kind is a well-off one, and the two log distances correlate at .73.
+With both in the model, the two point in opposite directions (Table A2, row 4; Table A5).
+Closer to a well-off reserve, resentment is higher (β₄ = −.023; 95% CI −.040 to −.005), which by itself would meet the rule for H1a; closer to a reserve of any kind, it is lower (+.019; 95% CI .004 to .033).
+Robustness rows do not override the main verdicts, and we do not read this one as support for H1a.
+A placebo does not settle the matter: distance to the nearest reserve in the middle half of the index, in place of the well-off one, has the same sign and about two-thirds of the size (−.007; 95% CI −.018 to .004), so the design cannot separate well-off reserves from middling ones.
+Distance bins show no gradient near a well-off reserve: against respondents 100 km or more away, resentment is flat within 50 km (+.001 at 0–25 km, −.003 at 25–50 km) and lower only at 50–100 km (−.031; 95% CI −.059 to −.004).
+Between ridings, β₄ is −.012 when ridings are weighted by their number of respondents (95% CI −.027 to .003) and +.001 when they count equally (95% CI −.010 to .012), so the small national slope rests on the ridings with the most respondents.
+
+## A regional split (a pattern to examine, not a finding)
+
+The clearest pattern in the data is regional.
+No hypothesis named it, and we looked for it after the tests.
+Estimated by region in one model, β₄ is −.041 in Quebec (95% CI −.054 to −.028) and +.033 in British Columbia (95% CI .014 to .052); in the Atlantic provinces, Ontario and the Prairies the intervals include zero.
+Closer to a well-off reserve, then, resentment is higher in Quebec and lower in British Columbia.
+Equal slopes are rejected (F(4, 333) = 10.98, p < .001), and after a Holm adjustment over the five slopes the p-values are below .001 for Quebec and .003 for British Columbia.
+The two halves are not equally solid.
+If the 12 unscored communities, two of them next to Montreal, count as well-off, Quebec's slope disappears (+.0005; 95% CI −.028 to .029), while British Columbia's does not move (+.033; 95% CI .014 to .052) and equal slopes are still rejected (p = .029).
+Without the Montreal ridings both slopes remain (−.029 and +.036).
+Testing the split would take a regional hypothesis stated in advance, another sample, and a well-being score for those 12 communities.
+
+**Three narrower patterns.**
+Three subgroup patterns, also found after the fact, are reported in the appendix (Tables A1 to A4): β₄ runs in H1a's direction among French-language respondents and among urban ones, and against it in the West.
+All three stay below .05 after a Holm adjustment over the three, but the French and urban ones are classification-sensitive, and the urban one also depends on the Montreal ridings.
+Two of them largely restate the regional split: nearly all French-language respondents live in Quebec, where the slope does not differ detectably by language, and the West includes British Columbia.
+The French version of the third item also asks a different question (CES codebook, p. 257).
 
 ## What this means for each camp
 
 **The picture in the head (H1a, H1b).**
 Extrapolation rested on Thal's finding that the affluent perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" (Thal2017, p. 401), and on Mo and Conn's that disadvantage is recognised where its structures are visible (MoConn2018, p. 724).
-Measured by riding and well-being score, the well-off side shows no detectable extrapolation and the poor side is inconclusive.
+Measured by riding and well-being score, the well-off side shows no detectable extrapolation and the poor side is too imprecise to tell.
 This does not contradict Thal2017 or Gilens1996, whose samples are neighbourhoods and the news.
 **Subtyping (H3).**
-The subtyping literature expects atypical members to be set apart from the category (RothbartJohn1985, p. 91; WeberCrocker1983, p. 976); our small well-off estimate fits that, but nothing here separates subtyping from no association.
+The subtyping literature expects atypical members to be set apart from the category (RothbartJohn1985, p. 91; WeberCrocker1983, p. 976).
+A small association would fit that, but we cannot show that the association is small, and a small one would not separate subtyping from no association at all.
 Denis's town shows both a picture drawn from nearby members and subtyping (Denis2015, pp. 229-230); our data cannot show either at work.
 **Threat and salience.**
 Salience expects colder feelings nearer a reserve (Enos2014, p. 3700), and convergence reads them as a sharper category near a poor one, where "the boundaries of race converge with the boundaries of income" (Enos2017, p. 69).
 Feelings are not detectably colder nearer either kind of reserve.
-Distance is this literature's kind of exposure, but far coarser than its strongest designs (Enos2014; Enos2016), so our nulls say little against it.
+Distance is this literature's kind of exposure, but far coarser than its strongest designs (Enos2014; Enos2016), so our results say little against it.
 **Contact.**
 Distance is not contact (PettigrewTropp2006, p. 755; Enos2016, p. 139); we did not measure interaction.
 **Group position: not knowing, or not granting?**
-A null on distance cannot speak to the claim that denying disadvantage varies less with contact and information than feelings do (Blumer1958; Bobo1999; Denis2015): distance is neither, and the thermometer is null too.
-Our items are recognition items (Schaeffer2026, p. 11) and cannot by themselves tell an information gap (MoConn2018; BeauvaisWilliamson2026) from a position (Denis2015, p. 218; DixonDurrheimTredoux2005, p. 706).
+Our results cannot speak to the claim that denying disadvantage varies less with contact and information than feelings do (Blumer1958; Bobo1999; Denis2015): distance is neither.
+The resentment scale records an attitude, not knowledge, and cannot by itself tell an information gap (MoConn2018; BeauvaisWilliamson2026) from a position (Denis2015, p. 218; DixonDurrheimTredoux2005, p. 706).
 **The place sceptics: place, or the people in it?**
-Their objection, that "it is not the places which make the people but rather the people who make the places" (Maxwell2019, p. 457), applies to our nulls and patterns alike.
+Their objection, that "it is not the places which make the people but rather the people who make the places" (Maxwell2019, p. 457), applies to our verdicts and patterns alike.
 Their own design shows the risk: following the same people over time, Christensen and colleagues find the opposite sign to the one across people, which they attribute to self-selection (Christensen2024, p. 1424).
 With no residential history, we cannot ask whether the place that matters is a past one (GoldmanHopkins2020, p. 535).
-
-## Patterns outside the hypotheses (to examine, not findings)
-
-**French-speaking respondents.**
-Among French respondents, β₄ is −.036 (95% CI −.050 to −.022), outside the band; among English respondents it is +.010, inside it.
-The French estimate holds without Montreal (−.027; 95% CI −.045 to −.010) but is classification-sensitive: with the unscored communities counted as well-off it is −.011 (95% CI −.038 to .016).
-Three things stop us from reading this as a finding.
-The French wording of the third item (colonialism) asks a different question (CES codebook, p. 257), and on the two-item scale without it β₄ is −.010 nationally, inside the band (Table A2, row 12).
-Of the 3,350 French respondents, 3,208 live in Quebec, so language and Quebec's reserve geography cannot be told apart.
-The split was one of fourteen robustness rows, with no correction for multiple comparisons.
-A test would need the split on the two-item scale, a Quebec-only model by language, and ideally an item worded the same in both languages.
-**The Western β₄.**
-In the Western model, β₄ is +.023 (95% CI .004 to .042): Western respondents closer to a well-off reserve report *less* perceived privilege, the opposite of H1a.
-With the unscored communities counted as well-off it keeps its sign and significance (+.023; 95% CI .006 to .040), and the West has no Montreal riding.
-It is an untested coefficient in a model built for β₁; it needs a second Western sample, or the 2019 or 2025 CES, before it means anything.
-**The urban slope.**
-Among urban respondents, β₄ is −.017 (95% CI −.032 to −.003), in H1a's direction; among rural respondents it is .001.
-The urban–rural difference is −.018 (p = .031), from a secondary comparison with no predicted direction.
-The urban slope depends on the Montreal ridings and is classification-sensitive: without them it is −.008 (95% CI −.020 to .005), and with the unscored communities counted as well-off it is +.003 (95% CI −.013 to .019).
-A test would need a pre-stated urban hypothesis and finer exposure than the riding.
 
 ## Limitations, named first
 
 **A cross-section.**
 No association here has a direction, and a null cannot rule out associations that cancel out; our claim is descriptive, which a cross-section can support.
+**Few distinct exposures.**
+The 334 ridings share 86 nearest well-off reserves, and the 90 Western ridings 30 nearest poor ones, so the data hold less information about reserves than the number of respondents suggests.
 **Riding centroids, not homes.**
-Everyone in a riding gets one distance, from a point that can be tens of kilometres from home; this adds noise and widens the intervals, and the error is largest in large rural ridings.
-Two centroids that fell outside their riding (Halifax, pulled to sea by Sable Island, and Flamborough–Glanbrook) were moved inside it; no verdict changed.
+Everyone in a riding gets one distance, from a point that can be tens of kilometres from home.
+This is measurement error, largest in large rural ridings, and its direction is not known.
+Two centroids that fell outside their riding (Halifax, pulled to sea by Sable Island, and Flamborough–Glanbrook) were moved inside it; no reading changed.
 The map and the scenario A and B distances use Elections Canada boundaries, which include water and place the centroid differently from the main distances in about 85 ridings, mostly coastal.
 **How reserves are classified.**
 The groups are quartiles of the CWB (the 2016 score, or the 2021 and then the 2011 one where it is missing), and 12 communities have neither a score nor a census population; we report both bounds (scenarios A and B), hence the "classification-sensitive" label.
 **The French item.**
-One item differs by language; without it (row 12) the national verdicts hold.
+One item differs by language; without it (row 12) the readings of the main models are the same.
 **The poor side rests on the West.**
-79% of the variation in distance to a poor reserve lies between provinces, so the test is in Saskatchewan, Alberta and British Columbia (N = 3,255, 90 ridings); the inconclusive verdict is partly a power statement.
-Without province fixed effects (row 3) the verdict is the same.
+79% of the variation in distance to a poor reserve lies between provinces, so the test is in Saskatchewan, Alberta and British Columbia (N = 3,255, 90 ridings), which is why it is underpowered.
 **An opt-in online sample, unweighted models.**
-The CES panel is not a probability sample; PES-weighted models (row 5) give the same verdicts.
+The CES panel is not a probability sample; weighted models (row 5) give the same readings.
 **The band is ours.**
-H3 rests on the ±.027 band, chosen before the main estimates; a reader with a smaller band would call the well-off side inconclusive, and both intervals are printed so anyone can apply their own.
+H3 is judged against a band of ±.027, chosen before the main estimates; both intervals are printed so that anyone can apply their own.
 **Exploratory runs before the plan.**
 Earlier versions of the project modelled these data before the analysis plan fixed the hypotheses, models and rules (see the Disclosure); every departure is listed.
-**The thermometer is one item,** a second outcome with no hypothesis; all its intervals include zero.
+**The thermometer is one item,** a second outcome with no hypothesis; all its main intervals include zero.
 **A three-item scale.**
-With three items (α = .85; eigenvalues 2.29 and .40; parallel analysis retains one), the one-factor model is just-identified and has no fit test; the four-item version (row 7) and each item alone (row 8) give the same or an inconclusive verdict.
+With three items (α = .84; eigenvalues 2.29 and .40; parallel analysis retains one), the one-factor model is just-identified and has no fit test.
+None of the three asks directly about discrimination; on the four-item version that does (row 7), β₄ is −.020 (95% CI −.041 to .001), inconclusive.
 
 ---
 
@@ -91,16 +108,37 @@ With three items (α = .85; eigenvalues 2.29 and .40; parallel analysis retains 
 **Reviewer 2, answered inside the section**
 
 - *"Distance is not contact."* Agreed; we do not claim contact (contact paragraph).
-- *"Ecological exposure: riding is the wrong unit."* Agreed it is coarse; one distance per riding adds noise and widens the intervals, which is why the results are stated as estimates inside the band or as inconclusive, not as proof of no effect.
-- *"The French result is your real finding."* It is a pattern from one of fourteen rows, tied to a differently worded item and to Quebec; we state it and say what would test it.
-- *"Holm was dropped."* Each verdict rests on its own pre-named coefficient; the subgroup patterns are labelled as patterns for that reason.
-- *"Power on the poor side."* Said explicitly; the verdict is "inconclusive", never "no effect".
+- *"Ecological exposure: riding is the wrong unit."* Agreed it is coarse; one distance per riding is measurement error whose direction is not known, and H3 and H1b are stated as inconclusive, not as proof of no association.
+- *"The French result is your real finding."* It is a pattern from one of fourteen rows, tied to a differently worded item and to Quebec; it is now one line of the three-pattern paragraph, and the regional split is the lead pattern.
+- *"Holm was dropped."* Each verdict rests on its own pre-named coefficient; the patterns are labelled as patterns, and their Holm-adjusted p-values are now given for information (over the three subgroup patterns, and over the five regional slopes).
+- *"Power on the poor side."* Said explicitly, with the minimum detectable slope (.030, above the band); the verdict is "inconclusive", never "no effect".
+- *"H3 cannot be told from no association"; "one slope or several"; "86 exposures".* Conceded: H3 is inconclusive, for those reasons.
+
+**Appendix list: the numbers behind the three-pattern paragraph** (moved out of the text, 2026-12-15)
+
+| Pattern | Main | Without Montreal | Scenario A | p, then Holm over the three | Where |
+|---|---|---|---|---|---|
+| French-language respondents, β₄ | −.036 (95% CI −.050 to −.022) | −.027 (−.045 to −.010) | −.011 (−.038 to .016) | <.001, <.001 | Table A2, row 13; Table A3 |
+| Urban slope, β₄ | −.017 (−.032 to −.003) | −.008 (−.020 to .005) | +.003 (−.013 to .019) | .018, .037 | Table A2, row 14; Table A4 |
+| West, β₄ | +.023 (.004 to .042) | same (no Montreal riding) | +.023 (.006 to .040) | .019, .037 | Table A1, M2; Table A3 |
+
+The slope by language within Quebec: −.036 French, −.052 English, difference +.010 (p = .716), Table A5.
+
+**Calls of 2026-12-15 (second batch) and what changed**
+
+- **Outcome renamed Indigenous resentment; H3 "inconclusive"** (it read "supported, classification-sensitive"), with the plan's reading reported beside it and the clustering disclosed as a departure.
+- **New section "Which reserve?"** (row 4, the placebo, the bins, the between-riding result).
+- **The regional split is the lead pattern**, with Holm p-values, and labelled not a finding. **To check in his reading:** its Quebec half does not survive scenario A (−.041 to +.0005), which nobody had run before this batch; British Columbia's half does. The text says so. It also does not hold in every form: in the West's between-riding regression β₄ is +.013 (p = .307), in 05, not here.
+- **Three patterns in one paragraph**, numbers in the list above. This reverses his earlier call that each keeps its own paragraph here.
+- **Minimum detectable effects:** .022 for β₄ is with riding clusters only. With the reserve clusters that the H3 verdict rests on it is .034, above the band; giving .022 alone would mislead, so both are in the text.
+- **Measurement error:** "its direction is not known" replaces "adds noise and widens the intervals".
+- **Group position:** the sentence "our items are recognition items (Schaeffer2026, p. 11)" is cut, because the scale is no longer named for recognition. 02c still has it.
 
 **Other notes**
 
 1. **Centroids.** Checked and corrected 2026-12-14: `stations/notes/centroids_check.md`; before/after in `05_results.md`, Departures item 2. The urban slope moved from −.018 to −.017 (p .018); updated above.
 2. **Citations** are the keys from 02b, checked against 02c on 2026-12-14. Three quotes (Thal2017 p. 401, Enos2017 p. 69, Maxwell2019 p. 457), each verified in 02b; every page number restates a passage 02b or 02c verified. Denis2015 is in `02a_corpus.bib` (from Crossref; re-resolved 2026-12-15).
-3. **Word count**: 1,287 between the rules on 2026-12-15 after the fixes of note 6 (1,253 the same way before them). Earlier counts: 1,293 above the rule by `wc -w` on 2026-12-15, up 56 with the two check sentences of note 5 (the same command gives 1,237 for the 2026-12-14 version); before that, 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
+3. **Word count**: 1,674 words between the rules after the second batch of 2026-12-15 (two new sections; to be cut at assembly). Before it, 1,287 between the rules on 2026-12-15 after the fixes of note 6 (1,253 the same way before them). Earlier counts: 1,293 above the rule by `wc -w` on 2026-12-15, up 56 with the two check sentences of note 5 (the same command gives 1,237 for the 2026-12-14 version); before that, 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
 4. **Brought into line with station 7, his calls of 2026-12-14.** Line 14 now says "not detectably associated" (it said "not associated … in either direction", more than an inconclusive interval allows). The centroid limitation and reviewer item 2 now say one distance per riding "adds noise and widens the intervals" (they said it "biases nulls towards zero", which is not checked; reviewer 2 of station 7 argues it is Berkson-type error). Row 14 was run under scenario A and without Montreal (`05_results.md`, under row 14): the urban slope is −.008 (p .249) without Montreal and +.003 (p .705) under A, so the urban-slope paragraph now says it depends on the Montreal ridings and is classification-sensitive.
 5. **The French and Western patterns under the same checks, his call of 2026-12-15** (`05_results.md`, under row 13 and in the H1b paragraph; `stations/tables/t06_patterns_conditions.csv`). French β₄: −.027 (p .002) without Montreal, −.011 (p .419) under A, so classification-sensitive; one sentence added to the French paragraph. Western β₄: +.023 (p .010) under A, no Montreal riding in the West; one sentence added to the Western paragraph. The three pattern paragraphs now each give their check result, as 05 and 07 do.
-6. **Mechanical fixes, 2026-12-15** (`08_review_and_journal.md`, fixes 4, 7, 9 and 25, and his call to drop H2). H2 is out as a verdict; convergence stays as a reading of the thermometer. Christensen2024 moved from the salience camp's designs to the sceptics', as in 02c. Project language, variable names and the CWB year corrected. Not touched, because they wait for his calls: the measurement-error wording, the "2019 or 2025 CES" sentence, and the tests the French paragraph asks for, some of which now exist in `05_results.md`.
+6. **Mechanical fixes, 2026-12-15** (`08_review_and_journal.md`, fixes 4, 7, 9 and 25, and his call to drop H2). H2 is out as a verdict; convergence stays as a reading of the thermometer. Christensen2024 moved from the salience camp's designs to the sceptics', as in 02c. Project language, variable names and the CWB year corrected. What then waited for his calls (the measurement-error wording, the "2019 or 2025 CES" sentence, the tests the French paragraph asked for) is settled or cut by the second batch above.

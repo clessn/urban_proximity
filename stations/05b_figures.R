@@ -2,7 +2,7 @@
 # NOT run on its own: sourced at the end of stations/05_results.R, which builds `d`, `main`, `therm`, `west`, `fed`, `fc`,
 # `res`, `rc`, `D`, `v2`, `tr_idx`, `L`, `save`, `wrap` (same samples and geometry as the models). One command reruns everything:
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
-# Writes stations/figures/u16-u21 (PDF + PNG). Grayscale, no heatmap, no fill by value. Read-only on data/ and data-clean/.
+# Writes stations/figures/u02, u12 and u16-u21 (PDF + PNG). Grayscale, no heatmap, no fill by value. Read-only on data/ and data-clean/.
 suppressMessages({library(psych); library(patchwork)})
 save <- function(p, name, w = 6.5, h = 3.6) {             # cairo PDF so that the Greek letters print
   ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h, device = cairo_pdf)
@@ -10,7 +10,7 @@ save <- function(p, name, w = 6.5, h = 3.6) {             # cairo PDF so that th
 hr("05b figures")
 Nm <- format(nrow(main), big.mark = ",")
 
-# ---- U16. Scree plot of the three privilege items, with parallel analysis (model: C2T fig_scree_by_scale.R) ----------
+# ---- U16. Scree plot of the three resentment items, with parallel analysis (model: C2T fig_scree_by_scale.R) ----------
 set.seed(2025); options(mc.cores = 1)
 items <- main[, c("favors", "deserve", "colon")]
 pa <- psych::fa.parallel(items, fa = "pc", n.iter = 100, plot = FALSE)
@@ -21,28 +21,28 @@ p <- ggplot(scree, aes(component, eigenvalue, linetype = line)) + geom_hline(yin
   geom_line(linewidth = .7) + geom_point(data = filter(scree, line == "Observed"), size = 2.2) +
   scale_linetype_manual(values = c("Observed" = "solid", "Random data (parallel analysis)" = "dashed"), name = NULL) +
   scale_x_continuous(breaks = 1:3) + labs(x = "Component", y = "Eigenvalue",
-  caption = wrap(paste0("Eigenvalues of the correlation matrix of the three perceived-privilege items ",
+  caption = wrap(paste0("Eigenvalues of the correlation matrix of the three Indigenous-resentment items ",
     "(special favours, less than deserved, colonialism), main analysis sample (N = ", Nm, "). Dashed line: mean eigenvalues of 100 random data sets of the same size ",
     "(parallel analysis). Grey line: eigenvalue of 1. Unweighted."), 90)) + theme(legend.position = "top")
 save(p, "u16_privilege_scree", w = 5, h = 3.6)
 
 # ---- U17. Loadings of the one-factor model, with alpha and the first eigenvalue (model: C2T fig_facanal_dumbell_12vars.R) -
 fa1 <- psych::fa(items, nfactors = 1, fm = "ml")
-alp <- psych::alpha(items)$total$raw_alpha; alps <- psych::alpha(items)$total$std.alpha   # raw .84495, standardised .8457: the text gives the standardised one, .85
+alp <- psych::alpha(items)$total$raw_alpha   # raw Cronbach's alpha, .84495: every station gives it as .84
 lam1 <- fa1$e.values[1]
-cat("One-factor ML loadings:", round(fa1$loadings[, 1], 3), " alpha:", round(alp, 3), " standardised alpha:", round(alps, 3), " lambda1:", round(lam1, 3), " model df:", fa1$dof, "\n")
-ld <- tibble(item = c("Overcome prejudice without special favours\n(agree = privilege)",
-                      "Have gotten less than they deserve\n(disagree = privilege)",
-                      "Colonialism created conditions\n(disagree = privilege)"),
+cat("One-factor ML loadings:", round(fa1$loadings[, 1], 3), " alpha (raw):", round(alp, 5), " lambda1:", round(lam1, 3), " model df:", fa1$dof, "\n")
+ld <- tibble(item = c("Overcome prejudice without special favours\n(agree = more resentment)",
+                      "Have gotten less than they deserve\n(disagree = more resentment)",
+                      "Colonialism created conditions\n(disagree = more resentment)"),
              loading = as.numeric(fa1$loadings[, 1])) %>% mutate(item = factor(item, rev(item)))
-ttl <- paste0("Perceived-privilege scale\nα = ", formatC(alps, format = "f", digits = 2), " | λ₁ = ", formatC(lam1, format = "f", digits = 2))
+ttl <- paste0("Indigenous-resentment scale\nα = ", formatC(alp, format = "f", digits = 2), " | λ₁ = ", formatC(lam1, format = "f", digits = 2))
 p <- ggplot(ld, aes(loading, item)) + geom_vline(xintercept = .3, linetype = "dotted", linewidth = .6) +
   geom_vline(xintercept = 0, colour = "grey70", linetype = "dashed", linewidth = .3) +
   geom_point(size = 2.5) + geom_text(aes(label = sprintf("%.2f", loading)), hjust = -.6, size = 2.9) +
   scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, .25)) + facet_wrap(~"x", labeller = as_labeller(c(x = ttl))) +
   labs(x = "Factor loading", y = NULL, caption = wrap(paste0("One-factor model (maximum likelihood), main analysis sample (N = ", Nm,
-    "); items scored so that higher = more perceived privilege. With three items the one-factor model is just-identified (0 df), so it has no fit test. ",
-    "α: standardised Cronbach's alpha; λ₁: first eigenvalue of the item correlation matrix. Dotted line: loading of 0.3."), 95)) +
+    "); items scored so that higher = more Indigenous resentment. With three items the one-factor model is just-identified (0 df), so it has no fit test. ",
+    "α: Cronbach's alpha; λ₁: first eigenvalue of the item correlation matrix. Dotted line: loading of 0.3."), 95)) +
   theme(strip.text = element_text(face = "bold", lineheight = 1.1))
 save(p, "u17_privilege_loadings", w = 6.5, h = 3.4)
 
@@ -97,10 +97,10 @@ vb <- function(df, x, lab, w = .8) ggplot(df, aes({{ x }}, {{ lab }})) + geom_vi
   geom_boxplot(width = .12, outlier.shape = NA, fill = "white", linewidth = .3) +
   stat_summary(fun = mean, geom = "point", shape = 23, size = 2, fill = "black") + labs(y = NULL)
 # U19: the scale and the thermometer, on the same 0-1 axis
-o <- bind_rows(tibble(v = "Perceived privilege (three-item scale)", x = main$priv3),
+o <- bind_rows(tibble(v = "Indigenous resentment (three-item scale)", x = main$priv3),
                tibble(v = "Coldness (1 - thermometer/100)", x = therm$therm_cold)) %>% mutate(v = factor(v, rev(unique(v))))
-p <- vb(o, x, v) + scale_x_continuous(breaks = seq(0, 1, .25)) + labs(x = "Score (0-1; higher = more perceived privilege / colder)",
-  caption = wrap(paste0("Main analysis sample: perceived privilege N = ", Nm, "; coldness N = ", format(nrow(therm), big.mark = ","),
+p <- vb(o, x, v) + scale_x_continuous(breaks = seq(0, 1, .25)) + labs(x = "Score (0-1; higher = more Indigenous resentment / colder)",
+  caption = wrap(paste0("Main analysis sample: Indigenous resentment N = ", Nm, "; coldness N = ", format(nrow(therm), big.mark = ","),
     " (respondents who answered the thermometer). Violin: distribution; box: quartiles and median; diamond: mean. Unweighted.")))
 save(p, "u19_outcomes_violin", h = 2.8)
 # U20: the distances, log(km + 1) axis with km labels (main measures and robustness measures)
@@ -125,3 +125,26 @@ p <- vb(main %>% mutate(v = "Age"), age, v, w = .6) + labs(x = "Age (years)",
   caption = wrap(paste0("Main analysis sample (N = ", Nm, "). Violin: distribution; box: quartiles and median; diamond: mean. Unweighted."))) +
   theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
 save(p, "u21_age_violin", h = 2.2)
+
+# ---- U02 and U12. Moved here from stations/scratch/17_univariate.R (2026-12-15) so that their labels carry the outcome's name ----
+# Same data, geometry and device as there; only the labels change. Do not rerun scratch/17 for these two: it has the old labels.
+save0 <- function(p, name, w = 6.5, h = 3.6) {
+  ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h)
+  ggsave(file.path(out, paste0(name, ".png")), p, width = w, height = h, dpi = 300); cat("wrote", name, "\n") }
+lv <- c("Strongly\ndisagree", "Somewhat\ndisagree", "Neither", "Somewhat\nagree", "Strongly\nagree")
+it <- bind_rows(
+  tibble(item = "Without special favours (agree = more resentment)", a = main$favors_raw),
+  tibble(item = "Gotten less than deserve (disagree = more resentment)", a = main$deserve_raw),
+  tibble(item = "Colonialism created conditions (disagree = more resentment)", a = main$colon_raw)) %>%
+  mutate(a = factor(lv[a], levels = lv), item = factor(item, levels = unique(item)))
+p <- ggplot(it, aes(a)) + geom_bar(fill = "grey60", width = .7) + facet_wrap(~item, ncol = 1) +
+  labs(x = NULL, y = "Respondents", caption = wrap(paste0("Non-Indigenous CES 2021 respondents in the main analysis sample (N = ", Nm, "). Raw answer categories. Unweighted."))) +
+  theme(axis.text.x = element_text(size = 8))
+save0(p, "u02_privilege_items", h = 6)
+# U12: the fourth item (four-item robustness scale), raw answers in the direction scored
+dl <- c("A great\ndeal", "A lot", "A moderate\namount", "A little", "None\nat all"); n12 <- sum(!is.na(main$discrim_raw))
+p <- ggplot(main %>% filter(!is.na(discrim_raw)), aes(factor(dl[discrim_raw], levels = dl))) + geom_bar(fill = "grey60", width = .7) +
+  labs(x = "Discrimination against Indigenous peoples in Canada\n(right = less discrimination perceived = more Indigenous resentment)", y = "Respondents",
+       caption = wrap(paste0("Main sample respondents who were asked and answered the item (n = ", format(n12, big.mark = ","), " of ", Nm,
+                             "; the CPS asked it of a subsample only). ", "\"Don't know\" excluded. Raw answer categories. Unweighted.")))
+save0(p, "u12_discrimination_item")

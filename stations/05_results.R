@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8) and stations/figures/u13-u15, plus u02, u12 and u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -132,7 +132,7 @@ for (k in names(mods)) { cat("\n--", k, "--\n"); print(coeftable(mods[[k]])) ; c
 
 key <- bind_rows(lapply(names(mods), function(k) bind_rows(
   row_of(mods[[k]], dats[[k]], "q4", "b4 (Q4, well-off)"), row_of(mods[[k]], dats[[k]], "q1", "b1 (Q1, poor)")) %>% mutate(model = k)))
-key$outcome <- ifelse(key$model %in% c("M1", "M2"), "Perceived privilege", "Coldness (thermometer)")
+key$outcome <- ifelse(key$model %in% c("M1", "M2"), "Indigenous resentment", "Coldness (thermometer)")
 key$sample <- ifelse(key$model %in% c("M1", "M3"), "National", "West")
 print(key %>% mutate(across(c(b, se, lo95, hi95, lo90, hi90), ~round(.x, 4)), p = signif(p, 3)), row.names = FALSE)
 write.csv(key, file.path(tab, "t01_key_coefficients.csv"), row.names = FALSE)
@@ -195,18 +195,18 @@ rows[[length(rows) + 1]] <- c("Respondents (N)", sapply(mods, function(m) format
 rows[[length(rows) + 1]] <- c("Ridings (clusters)", mapply(function(m, dd) nrid(m, dd), mods, dats))
 rows[[length(rows) + 1]] <- c("R²", sapply(mods, function(m) fmt(r2(m, "r2"))))
 rows[[length(rows) + 1]] <- c("Within R²", sapply(mods, function(m) fmt(r2(m, "wr2"))))
-T1 <- do.call(rbind, rows); colnames(T1) <- c("", "M1 Privilege, national", "M2 Privilege, West", "M3 Coldness, national", "M4 Coldness, West")
+T1 <- do.call(rbind, rows); colnames(T1) <- c("", "M1 Resentment, national", "M2 Resentment, West", "M3 Coldness, national", "M4 Coldness, West")
 md <- function(M, file, title, note) {
   con <- file(file, "w"); writeLines(c(paste0("**", title, "**"), "", paste("|", paste(colnames(M), collapse = " | "), "|"),
     paste("|", paste(rep("---", ncol(M)), collapse = " | "), "|"), apply(M, 1, function(r) paste("|", paste(r, collapse = " | "), "|")), "", note), con); close(con) }
-md(T1, file.path(tab, "t1_main_models.md"), "Table A1. Distance to well-off and poor reserves, perceived privilege and coldness (OLS)",
+md(T1, file.path(tab, "t1_main_models.md"), "Table A1. Distance to well-off and poor reserves, Indigenous resentment and coldness (OLS)",
    paste("OLS, unweighted. Standard errors clustered by riding (CR1) in parentheses. * p < .05, ** p < .01, *** p < .001 (two-sided).",
-         "Outcomes 0-1: perceived privilege (higher = more privileged), coldness (1 - thermometer/100). Distances log(km + 1) from the riding centroid.",
+         "Outcomes 0-1: Indigenous resentment (higher = more resentment), coldness (1 - thermometer/100). Distances log(km + 1) from the riding centroid.",
          "H1a/H3 rest on b4 in M1; H1b on b1 in M2. M3 and M4 are reported, not tested. West = SK, AB, BC."))
 write.csv(T1, file.path(tab, "t1_main_models.csv"), row.names = FALSE)
-etable(M1, M2, M3, M4, tex = TRUE, file = file.path(tab, "t1_main_models.tex"), replace = TRUE, dict = lab,
+etable(M1, M2, M3, M4, tex = TRUE, file = file.path(tab, "t1_main_models.tex"), replace = TRUE, dict = c(lab, priv3 = "Indigenous resentment", therm_cold = "Coldness"),
        extralines = list("Ridings (clusters)" = unname(mapply(function(m, dd) nrid(m, dd), mods, dats))),
-       headers = c("Privilege, national", "Privilege, West", "Coldness, national", "Coldness, West"),
+       headers = c("Resentment, national", "Resentment, West", "Coldness, national", "Coldness, West"),
        fitstat = ~ n + r2 + wr2, digits = 3, digits.stats = 3)
 
 # ---- 9. Robustness rows 1-14 (04c §6) ---------------------------------------------------------------------
@@ -324,9 +324,10 @@ R <- rob %>% mutate(ci = paste0("[", fmt(lo95), ", ", fmt(hi95), "]"), ci90 = if
                     Nf = format(N, big.mark = ","))
 RT <- as.matrix(R %>% transmute(Row = ifelse(row == 0, "Main", row), Specification = plain(spec), Coefficient = term, Estimate = fmt(b), SE = fmt(se),
                                 p = fp(p), `95% CI` = ci, `90% CI` = ci90, N = Nf, Ridings = ridings, `Rule gives` = verdict, Note = plain(note)))
-md(RT, file.path(tab, "t2_robustness.md"), "Table A2. Robustness rows 1-14, perceived privilege",
+md(RT, file.path(tab, "t2_robustness.md"), "Table A2. Robustness rows 1-14, Indigenous resentment",
    paste("b4 from the national model (M1 version), b1 from the West model (M2 version), unless the row says otherwise.",
-         "OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. The decision rules of Table 1 are shown for information; they do not change any verdict.",
+         "OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. The band and interval rules of Table 1 are applied to each row with that row's SEs, for information; robustness rows do not override the main verdicts.",
+         "The H3 verdict in the text (inconclusive) rests on SEs clustered by nearest well-off reserve, not on the riding-clustered SEs shown here.",
          "Band for b4: ±.027 per log unit."))
 write.csv(RT, file.path(tab, "t2_robustness.csv"), row.names = FALSE)
 
@@ -521,6 +522,18 @@ local({
   Rb <- coef(md0)[dn]; Vd <- vcov(md0)[dn, dn]; Fm <- as.numeric(t(Rb) %*% solve(Vd) %*% Rb) / 4
   stopifnot(isTRUE(all.equal(Fm, wd$stat)))
   qy("2", "Wald F, equal b4 across the five regions", wd$stat); qy("2", "Wald df1", wd$df1); qy("2", "Wald df2", wd$df2); qy("2", "Wald p", wd$p)
+  # Printed to the log only (2026-12-15, batch 3), in no table: the same model without Montreal and under scenario A (section 6),
+  # and Holm-adjusted p-values over the five regional slopes. The Main run must reproduce the slopes and the Wald F above.
+  cat("\nRegional slopes of b4: main, without Montreal, scenario A (log only)\n")
+  for (cn in c("Main", "(a) without Montreal", "(b) scenario A")) {
+    dd <- if (cn == "(a) without Montreal") X %>% filter(montreal == 0) else X; tq4 <- if (cn == "(b) scenario A") "q4_A" else "q4"
+    mc <- feols(as.formula(paste0("priv3 ~ i(region, ", tq4, ") + ", rhs_c, " | prov")), dd, cluster = ~feduid)
+    tc <- paste0("region::", levels(X$region), ":", tq4); cc <- coeftable(mc)[tc, ]; c5 <- confint(mc)[tc, ]; dfc <- fixest::degrees_freedom(mc, "t")
+    Rm <- cbind(-1, diag(4)); dc <- Rm %*% cc[, 1]; Fc <- as.numeric(t(dc) %*% solve(Rm %*% vcov(mc)[tc, tc] %*% t(Rm)) %*% dc) / 4
+    if (cn == "Main") stopifnot(isTRUE(all.equal(unname(cc[, 1]), unname(coef(mr)[tc]))), isTRUE(all.equal(Fc, wd$stat)))
+    cat("--", cn, ": N", nobs(mc), "; equal slopes: F(4,", dfc, ") =", round(Fc, 2), ", p =", signif(pf(Fc, 4, dfc, lower.tail = FALSE), 3), "\n")
+    print(data.frame(region = levels(X$region), b = round(cc[, 1], 4), se = round(cc[, 2], 4), lo95 = round(c5[, 1], 4), hi95 = round(c5[, 2], 4),
+                     p = signif(cc[, 4], 3), holm5 = signif(p.adjust(cc[, 4], "holm"), 3)), row.names = FALSE) }
   for (pv in sort(unique(main$prov))) { dd <- main %>% filter(prov != pv); m <- fit("priv3", dd)
     ck("2", paste0("Leave one province out: without ", pv), m, dd, "q4", "b4", paste0("province dropped: ", pv, " (", sum(main$prov == pv), " respondents)")) }
   qc <- X %>% filter(prov == 24) %>% mutate(fr = as.numeric(lang == "French"))
@@ -643,6 +656,10 @@ local({
   k4 <- key %>% filter(model == "M1", grepl("^b4", term)); k1 <- key %>% filter(model == "M2", grepl("^b1", term))
   d1 <- fixest::degrees_freedom(M1, "t"); d2 <- fixest::degrees_freedom(M2, "t")
   mde4 <- (qt(.975, d1) + qt(.80, d1)) * k4$se; mde1 <- (qt(.975, d2) + qt(.80, d2)) * k1$se
+  # log only (2026-12-15, batch 3): the same formula with the SEs clustered by nearest reserve (df = clusters - 1)
+  dr4 <- fixest::degrees_freedom(m1r, "t"); dr1 <- n_distinct(XW$id1) - 1
+  cat("\nMDE with reserve-clustered SEs (log only): b4 (M1)", round((qt(.975, dr4) + qt(.80, dr4)) * se(m1r)[["q4"]], 4), "df", dr4,
+      "; b1 (M2, West)", round((qt(.975, dr1) + qt(.80, dr1)) * CK[[which(sapply(CK, function(r) r$spec == "M2 (West), SEs clustered by nearest Q1 community" && r$term == "b1"))]]$se, 4), "df", dr1, "\n")
   qy("8", "MDE (80% power, two-sided .05) for b4 (M1), per log unit", mde4); qy("8", "SE of b4 (M1)", k4$se)
   qy("8", "MDE for b1 (M2, West), per log unit", mde1); qy("8", "SE of b1 (M2)", k1$se)
   rg4 <- range(rid$q4); rg1 <- range(ridW$q1)
@@ -688,7 +705,8 @@ save <- function(p, name, w = 6.5, h = 3.6) {
 k13 <- key %>% mutate(side = ifelse(grepl("b4", term), "b4: well-off reserve (Q4)", "b1: poor reserve (Q1)"),
                       side = factor(side, c("b4: well-off reserve (Q4)", "b1: poor reserve (Q1)")),
                       who = factor(paste0(model, ", ", sample), rev(c("M1, National", "M2, West", "M3, National", "M4, West"))),
-                      outcome = factor(outcome, c("Perceived privilege", "Coldness (thermometer)")))
+                      outcome = factor(outcome, c("Indigenous resentment", "Coldness (thermometer)")))
+r4c <- read.csv(file.path(tab, "t07_review_checks.csv")) %>% filter(spec == "M1, SEs clustered by nearest Q4 community", term == "b4"); stopifnot(nrow(r4c) == 1)
 p <- ggplot(k13, aes(b, who)) +
   geom_rect(data = data.frame(side = factor("b4: well-off reserve (Q4)", levels(k13$side))), inherit.aes = FALSE,
             aes(xmin = -BAND, xmax = BAND, ymin = -Inf, ymax = Inf), fill = "grey90") +
@@ -698,7 +716,8 @@ p <- ggplot(k13, aes(b, who)) +
   geom_point(aes(shape = outcome), size = 2.2, fill = "white") + scale_shape_manual(values = c(16, 21), name = NULL) +
   facet_wrap(~side, ncol = 2) + labs(x = "Coefficient on log(km + 1) (outcome 0-1; negative = higher closer to the reserve)", y = NULL,
   caption = wrap(paste0("OLS with province fixed effects and controls; riding-clustered SEs. Thin bars: 95% CI; thick bars: 90% CI. ",
-    "Shaded: the H3 band (±.027). H1a/H3 rest on b4 in M1; H1b on b1 in M2; coldness models (M3, M4) are reported, not tested. ",
+    "Shaded: the H3 band (±.027). H1a/H3 rest on b4 in M1; H1b on b1 in M2; the H3 verdict uses SEs clustered by nearest well-off reserve (90% CI ",
+    fmt(r4c$lo90), " to ", fmt(r4c$hi90), ", not drawn); coldness models (M3, M4) are reported, not tested. ",
     "N: M1 ", format(nobs(M1), big.mark = ","), ", M2 ", format(nobs(M2), big.mark = ","), ", M3 ", format(nobs(M3), big.mark = ","),
     ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top")
 save(p, "u13_main_coefficients", h = 3.8)
@@ -740,7 +759,7 @@ p <- ggplot(r14, aes(b, lab)) +
     "Row 13 is estimated on the national model only, so its b1 is national. Shaded: the H3 band (±.027). Riding-clustered SEs except row 2.")))
 save(p, "u14_robustness_coefficients", h = 6.2)
 
-# U15. Predicted perceived privilege across distance, observed range only (other covariates at their means, province FE averaged)
+# U15. Predicted Indigenous resentment across distance, observed range only (other covariates at their means, province FE averaged)
 pred_line <- function(m, dd, term, kmcol, side) {
   xs <- seq(min(dd[[term]]), max(dd[[term]]), length.out = 100); b <- coef(m)[term]; se <- se(m)[term]
   df <- fixest::degrees_freedom(m, "t"); base <- mean(fitted(m)); xbar <- mean(dd[[term]][obs(m)])
@@ -754,7 +773,7 @@ p <- ggplot(pl, aes(x, fit)) + geom_ribbon(aes(ymin = lo, ymax = hi), fill = "gr
   geom_rug(data = rug, aes(x = x), inherit.aes = FALSE, sides = "b", alpha = .4, length = unit(.025, "npc")) +
   facet_wrap(~side, ncol = 2, scales = "free_x") + scale_x_continuous(breaks = L(kmb), labels = kmb) +
   coord_cartesian(ylim = c(.30, .60)) +
-  labs(x = "Distance from the riding centroid to the nearest reserve of that kind, km (log scale)", y = "Predicted perceived privilege (0-1)",
+  labs(x = "Distance from the riding centroid to the nearest reserve of that kind, km (log scale)", y = "Predicted Indigenous resentment (0-1)",
        caption = wrap(paste0("Linear predictions from M1 (left, N = ", format(nobs(M1), big.mark = ","), ") and M2 (right, N = ",
          format(nobs(M2), big.mark = ","), "), other covariates at their sample means, province fixed effects averaged; ",
          "observed range of distances only (ticks: one per riding). Band: 95% CI of the slope (riding-clustered SEs), centred on the sample mean of the distance. Unweighted.")))
@@ -765,7 +784,7 @@ cat("Mean priv3 main:", mean(main$priv3), " SD:", sd(main$priv3), " West mean:",
 cat("Q4 log distance IQR (main):", quantile(main$q4, c(.25, .75)), " km IQR:", quantile(main$km_q4, c(.25, .75)), "\n")
 cat("Q1 log distance range (West):", range(west$q1), " km:", range(west$km_q1), "\n")
 
-# ---- 11. Figures added under his figure rules (2026-12-14): scree, loadings, map, violins -> u16-u21 ----------
+# ---- 11. Figures added under his figure rules (2026-12-14): scree, loadings, map, violins -> u16-u21; u02 and u12 (relabelled 2026-12-15)
 source("stations/05b_figures.R", local = TRUE)
 
 sessionInfo()

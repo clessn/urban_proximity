@@ -1,44 +1,70 @@
-# Station 7 · Conclusion (DRAFT, 2026-12-14)
+# Station 7 · Conclusion (DRAFT, 2026-12-14; rewritten 2026-12-15)
 
-*DRAFT for him to rewrite. AI-drafted, one sentence per line. Every number is from `stations/01_story_and_question.md` (the hook's population figures, weighted), `stations/04b_data_methods.md` (N, ridings, α), `stations/tables/t02_condition_runs.csv` (thermometer under scenarios A and B) or `stations/05_results.md` and `stations/06_discussion.md` (centroids corrected, rerun 2026-12-14). No citations; no new source.*
+*DRAFT for him to rewrite. AI-drafted, one sentence per line. Every number is from `stations/01_story_and_question.md` (the hook's population figures, weighted), `stations/04b_data_methods.md` (N, ridings, α, the band) or `stations/05_results.md` (rerun 2026-12-15). No citations; no new source.*
 
 ---
 
 ## Conclusion
 
 Weighted to the population, 45% of Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7% within 50 km of one in the worst-off quarter.
-We asked whether living near reserves, and near which reserves, is associated with whether non-Indigenous Canadians recognise Indigenous disadvantage.
+We asked whether living near reserves, and near which reserves, is associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples.
 
-Extrapolation holds that people picture a group's conditions from the members they live near: a well-off reserve nearby should go with higher perceived-privilege scores (H1a), a poor one with lower scores (H1b).
-Subtyping holds that well-off members are set apart as exceptions: distance to a well-off reserve should not be associated with perceived privilege (H3).
+Extrapolation holds that people picture a group's conditions from the members they live near: those near a well-off reserve should see less disadvantage and resent more (H1a), those near a poor one the reverse (H1b).
+Subtyping holds that well-off members are set apart as exceptions: distance to a well-off reserve should have no association with resentment larger than the smallest one of interest (H3).
 
 We used the 2021 Canadian Election Study: 12,990 non-Indigenous respondents in 334 federal ridings.
-The main outcome is an attitude, not knowledge: a three-item scale of perceived Indigenous privilege (special favours, getting less than deserved, colonialism; 0 to 1; α = .85), where a higher score means less recognition of disadvantage.
+The main outcome, Indigenous resentment, is an attitude, not knowledge: a three-item scale (Indigenous peoples should do without special favours; they have not gotten less than they deserve; colonialism and discrimination do not hold them back), from 0 to 1 (α = .84), where higher means more resentment.
 A feelings thermometer is a second outcome, with no hypothesis.
-For each riding we measured the log distance to the nearest well-off and nearest poor reserve (top and bottom quarters of the Community Well-Being index), entered both in one regression with controls and province fixed effects, and tested the poor side in Saskatchewan, Alberta and British Columbia, the only provinces where people both live near poor reserves and differ much in how near.
+One regression, with controls and province fixed effects, includes the log distances from each riding to the nearest well-off and nearest poor reserve (top and bottom quarters of the Community Well-Being index).
+We tested the poor side in Saskatchewan, Alberta and British Columbia, the only provinces where people live near poor reserves at widely varying distances.
 
-A negative coefficient on log distance means more perceived privilege closer to the reserve.
-Respondents in ridings closer to a well-off reserve do not report detectably more perceived privilege (β = −.011; 95% CI −.026 to .005): H1a is not supported.
-Its 90% interval (−.023 to .002) lies inside ±.027, the smallest association our plan, dated before the estimates, said would matter: H3 is supported, though a band of ±.023 would leave it inconclusive.
-The verdict holds without greater Montreal but is classification-sensitive: counting 12 communities with no well-being score, two next to Montreal, as well-off changes its sign (+.006), still inside the band.
-Four of fourteen robustness checks change the verdict: on the full sample, adding distance to the nearest reserve of any kind gives β = −.023 (95% CI −.040 to −.005), in H1a's direction and outside the band; a four-item subsample scale is inconclusive; the other two are the model run on respondents who answered in French, and the slope for urban respondents from an interaction of urban residence with distance.
-A supported H3 means the association is small, not that subtyping is at work.
-In the West (those three provinces), distance to a poor reserve is not detectably associated with perceived privilege (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): H1b is not supported; this is inconclusive, not evidence of no association.
-Feelings are not detectably colder or warmer closer to either kind of reserve: all four main intervals (two distances, two models) include zero, though two exclude it when unscored communities are reclassified.
+A negative coefficient on log distance means more resentment closer to the reserve.
+Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011; 95% CI −.026 to .005): H1a is not supported.
+H3 is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest, set before the tests at ±.027 (about .03 on the scale between the first and third quartiles of distance).
+Under our analysis plan, with standard errors clustered by riding, the 90% interval (−.023 to .002) fits inside that band, and H3 would be supported.
+But the 334 ridings share only 86 nearest well-off reserves; with standard errors clustered by those, a change made after the tests, the interval (−.030 to .009) does not fit.
+The estimate also changes sign (+.006) if 12 communities with no well-being score, two next to Montreal, count as well-off.
+Robustness checks do not override these verdicts; in four of fourteen, the analysis plan's rule applied to each alone reads the well-off side differently (three for H1a, one inconclusive).
+In the three western provinces, distance to a poor reserve is not detectably associated with resentment (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): H1b is not supported.
+That test is underpowered, not evidence of no association: the smallest slope it could reliably detect, .030, exceeds .027.
+In the main models, feelings are not detectably colder or warmer near either kind of reserve.
 
-Worth remembering is the geography behind these tests.
-In our sample, unweighted, only 6.4% of respondents live within 50 km of a poor reserve, against 42.5% for a well-off one, and 79% of the variance in distance to a poor reserve lies between provinces, so the poor side can be tested in three provinces only.
-The reserves most Canadians live near are the better-off ones, and nearness to them is not detectably associated with how much disadvantage people recognise.
+One pattern, found after the tests and so not a finding, is worth remembering: the well-off slope differs across regions (p < .001), and the national one pools opposites.
+Closer to a well-off reserve, resentment is higher in Quebec (β = −.041) and lower in British Columbia (+.033); Quebec's slope, but not British Columbia's, falls to zero if the 12 unscored communities count as well-off.
+The geography is too: far more Canadians live near a well-off reserve than a poor one, and the poor side can be tested in three provinces only.
 
 The data are one cross-section, explored before the plan was written, with no residential history: people may have chosen where to live by views they already held.
-Distance is measured from the riding's centre, not the home, and is not contact; this coarse measure adds noise, and the poor-side estimate is imprecise.
+Distance runs from the riding's centre, not the home, and is not contact; the direction of the resulting error is not known.
 
 The paper leaves open the puzzle that motivated it, which an attitude scale cannot settle: whether what Canadians know of Indigenous peoples' conditions tracks the reserves they live, or once lived, near.
-It would take a survey asking about conditions on reserves that locates respondents by home, records where they have lived and reaches enough people near poor reserves.
+It would take a survey that asks about conditions on reserves, records where respondents live and have lived, and reaches enough people near poor reserves.
 
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+### Second batch (calls of 2026-12-15) and what changed
+
+- **Outcome renamed Indigenous resentment**; the question is station 1's new one.
+- **Verdicts:** H1a not supported; **H3 inconclusive** (it read "supported, classification-sensitive"), with the plan's reading and the change of clustering in the text; H1b not supported, underpowered.
+- **Worth remembering, two items:** the regional split (a pattern, not a finding) and, beside it, the geography. The split's fragile half is named: Quebec's slope (−.041) is +.0005 under scenario A, British Columbia's (+.033) is unchanged (`05_results.md`, additional checks, item 2; printed in the log).
+- **"Change the verdict" is gone:** robustness checks do not override the verdicts; in four of fourteen the rule applied to that check alone reads differently (rows 4, 13 French and 14 urban for H1a; row 7 inconclusive).
+- **"Adds noise" is now "the direction of the resulting error is not known".**
+- **Cut for length:** the 6.4% / 42.5% sample shares (they repeated the opening's weighted 7% / 45%), the 79% between-province variance, and the clause on reclassified thermometer intervals (all in 04b and 05).
+- **Word count:** 700 words for the section body, heading included (`wc -w`).
+- The notes below this block describe earlier versions, with the old outcome name and the old H3 verdict.
+
+**Stand-alone test, rerun 2026-12-15.** A fresh `general-purpose` agent got the 696-word version, no files, and used no tool.
+*Its restatement, in short:* are reserves nearby, well-off against poor, associated with resentment; a 0–1 attitude scale, high = more resentment; 12,990 respondents, 334 ridings, log distances, province fixed effects, poor side in three provinces; H1a not supported (interval includes zero); H1b not supported and underpowered, not evidence of absence; H3 inconclusive, passing under the planned clustering and failing under the one adopted afterwards; resentment higher near a well-off reserve in Quebec and lower in British Columbia, post hoc, with Quebec's half disappearing under the reclassification; knowledge and residential history left open. No verdict or direction was misread.
+*What it missed or questioned, and the fix:*
+- "Cannot rule out an association as large as ±.027" was wrong on one side: −.030 to .009 excludes +.027. **Fixed** here, in 05 and in 06: only H1a's direction stays open.
+- ±.027 not translated → "about .03 on the scale between the first and third quartiles of distance".
+- The split not linked to the national slope, and no test given → "differs across regions (p < .001), and the national one pools opposites".
+- "Four of fourteen" not interpretable → which way each one goes.
+- The step from conditions to resentment assumed → "should see less disadvantage and resent more".
+- "Disappears" ambiguous → "falls to zero".
+- Weighted and unweighted shares repeated; "mostly the better-off ones" overclaimed → both cut.
+- Not fixed, for length (in 03, 04b or 05): where H2 went, whether the plan is a preregistration, why the 12 are unscored, the intervals of the two regional slopes.
 
 **Word count.** 689 words for the section body on 2026-12-15 after the three-sentence geography paragraph (my decision 1 of 2026-12-15). Before that, 614 words for the section body by `wc -w` (same count), 668 above the second rule, on 2026-12-15: down 120 from 734 with the pattern sentence, its two caveat lines and the closing "would test these patterns" clause removed (decision of 2026-12-15, below). Before that, 734 words for the section body by `wc -w` (between the rules, without the `## Conclusion` heading), 787 above the second rule counting the title and the DRAFT banner; up 32 from 702 (`wc -w`; 701 by the earlier count) with the urban-pattern sentence of 2026-12-14 (decision 3). First draft 816, trimmed, then the fixes from both checks paid for with cuts. These notes are not counted.
 

@@ -1,6 +1,6 @@
-# Station 4b · Data and methods (DRAFT, 2026-12-12)
+# Station 4b · Data and methods (DRAFT, 2026-12-12; revised 2026-12-15)
 
-*DRAFT for his stamp. The section as it would appear in the paper, one sentence per line. Counts come from `stations/scratch/17_univariate.R` (descriptive only; no model of an outcome on any predictor), figures from `stations/figures/` (the file behind each figure number is listed in the notes of `05_results.md`). Corrected 2026-12-15: CWB year, H2 dropped, numbering (see "Notes for him"). Methods sources: only what was read in full text is cited for a claim (see "Notes for him" at the end). The dated analysis plan is `stations/04c_analysis_plan.md`.*
+*DRAFT for his stamp. The section as it would appear in the paper, one sentence per line. Counts come from `stations/scratch/17_univariate.R` (descriptive only; no model of an outcome on any predictor), figures from `stations/figures/` (the file behind each figure number is listed in the notes of `05_results.md`). Corrected 2026-12-15: CWB year, H2 dropped, numbering; then the outcome renamed Indigenous resentment, H3 restated and its standard errors clustered by nearest reserve (see "Notes for him"). Methods sources: only what was read in full text is cited for a claim (see "Notes for him" at the end). The dated analysis plan is `stations/04c_analysis_plan.md`.*
 
 ---
 
@@ -26,7 +26,7 @@ This is coarse, especially in large rural ridings, but the riding is the finest 
 ### Sample
 
 The sample is non-Indigenous respondents.
-Of 20,335 such respondents, 14,421 answered at least one of the three privilege items in the PES, and 13,297 answered all three.
+Of 20,335 such respondents, 14,421 answered at least one of the three resentment items in the PES, and 13,297 answered all three.
 We keep only those who answered all three, so that every score rests on the same items; the 1,124 who answered one or two enter one robustness check.
 We then drop 171 respondents whose riding is in a territory or is coded as unknown, which leaves 13,126.
 Dropping the 136 missing on a control (most of them on gender, coded man or woman, or on the urban/rural item) leaves **12,990 respondents in 334 ridings**, the main analysis sample.
@@ -36,29 +36,35 @@ The 34 Montreal-area ridings hold 1,881 respondents (Figure A1).
 
 ### Variables
 
-**Perceived privilege (main outcome).**
+**Indigenous resentment (main outcome).**
+In the United States, attitudes towards racial out-groups are often studied with a measure of "racial resentment toward Black Americans"; for Canada, Beauvais and Stolle (2022, 69) use items available in the CES to "construct a scale tapping into Indigenous resentment".
+We follow them in the name and in the approach.
+Our scale is not a copy of theirs, which was built on the 2019 CES for a sample of White Canadians.
 Three PES items ask respondents how much they agree with a statement, on a five-point scale from "strongly disagree" to "strongly agree":
 "Irish, Italian, Jewish and many other minorities overcame prejudice and worked their way up. Aboriginal peoples in Canada should do the same without any special favors";
 "Over the past few years, Aboriginal peoples have gotten less than they deserve";
 and "Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class" (CES 2021 codebook, 255–257).
-We code each item from 0 to 1 so that higher values mean Indigenous peoples are seen as more privileged: agreeing with the first item, and disagreeing with the second and third.
+The first item has almost the same wording as a racial-resentment item of the American National Election Studies, with "Aboriginal peoples in Canada" in the place of "Blacks" (the American item is printed in Krashinsky 2025, 549).
+We code each item from 0 to 1 so that higher values mean more resentment: agreeing with the first item, and disagreeing with the second and third.
 "Don't know" answers are treated as missing.
 The scale is the mean of the three (Figure 2; the items in Figure A2).
-The items correlate between .61 and .69, form a single factor (eigenvalues 2.29 and .40; Figures A3 and A4), and have a standardised Cronbach's α of .85; the scale's mean is .43 (SD .30).
+The items correlate between .61 and .69, form a single factor (eigenvalues 2.29 and .40; Figures A3 and A4), and have a Cronbach's α of .84; the scale's mean is .43 (SD .30).
 
-The scale measures an attitude, the view that Indigenous peoples receive more than they are due; it does not measure what respondents know about their conditions, and a high score does not show a factual error.
-A fourth candidate item, perceived discrimination against Indigenous peoples, was asked in the other wave; it enters a four-item robustness scale (Figure A5).
+The scale measures an attitude: the view that Indigenous peoples should get ahead without special favours, have not received less than they deserve, and are not held back by what colonialism and discrimination created.
+It does not measure what respondents know about Indigenous peoples' conditions, and a high score does not show a factual error.
+Critics of the American index argue that it can be conflated with attitudes towards racial policies (Krashinsky 2025, 546), and the first item leaves ours open to the same objection.
+Nor does any of the three items ask directly whether Indigenous peoples face discrimination; that item was asked in the other wave, and it enters a four-item robustness scale (Figure A5).
 
 The French questionnaire, answered by 26% of the sample (Figure A6), asks a different third item: social and economic conditions make it "à peu près impossible" (nearly impossible) for most Indigenous peoples to escape poverty (codebook, 257).
 It is stronger ("nearly impossible", not "difficult") and names no cause, neither colonialism nor discrimination.
-Both versions ask whether Indigenous peoples' conditions hold them back; disagreeing with either denies that disadvantage and counts towards perceived privilege.
+Both versions ask whether Indigenous peoples' conditions hold them back; disagreeing with either denies that disadvantage and counts towards resentment.
 We therefore also run the scale without that item, and the main model separately for English and French respondents.
 
 **Feelings towards Indigenous peoples (second outcome).**
 The CPS asks respondents to rate "Indigenous peoples" on a thermometer from 0 ("really dislike") to 100 ("really like") (codebook, 171).
 We reverse it and divide by 100, so that higher means colder (Figure 2; mean .31, SD .24).
-It correlates .57 with the privilege scale.
-It separates seeing Indigenous peoples as privileged from disliking them, and has no hypothesis of its own.
+It correlates .57 with the resentment scale.
+It asks how much respondents like Indigenous peoples, not what they think Indigenous peoples deserve or why their conditions are what they are; the two overlap, and the thermometer has no hypothesis of its own.
 
 **Distance to the nearest well-off reserve and to the nearest poor reserve (the two measures of interest).**
 For each riding we take the distance in kilometres to the nearest reserve with CWB ≥ 65 and to the nearest with CWB ≤ 50, and use the natural log of distance plus one (Figure A7).
@@ -84,9 +90,9 @@ Income and ideology enter one robustness check (Figure A12).
 
 ### Design
 
-The main model is ordinary least squares regression of the privilege scale on the two log distances together, the controls and province fixed effects:
+The main model is ordinary least squares regression of the resentment scale on the two log distances together, the controls and province fixed effects:
 
-privilege = β₄ · log distance to well-off reserve + β₁ · log distance to poor reserve + controls + province + error.
+resentment = β₄ · log distance to well-off reserve + β₁ · log distance to poor reserve + controls + province + error.
 
 Because distance is a property of the riding, the standard errors are clustered by riding.
 When a predictor takes the same value for everyone in a group, even weak correlation of errors within the group can make default standard errors several times too small (Cameron and Miller 2015).
@@ -94,19 +100,29 @@ The CES sample is not drawn by riding, and the riding is the level at which dist
 Their case is the effect of a treatment, so we use the rule by analogy, for a distance that varies by riding.]
 Cameron and Miller (2015) place the zone where cluster-robust standard errors become unreliable at fewer than 20 to 50 clusters, with no clear threshold and more needed when clusters are unequal in size; the 334 ridings are well above it, and the 90 Western ridings above it but less comfortably.
 
-A negative coefficient means more of the outcome closer to the reserve: β₄ is the difference in the privilege scale associated with a one-unit difference in log distance to the nearest well-off reserve, holding distance to the nearest poor reserve, the controls and the province constant; β₁ is read the same way.
+Ridings are not independent exposures, however.
+Neighbouring ridings often have the same nearest reserve, and so much of their distance in common: the 334 ridings share 86 nearest well-off communities, and the 90 Western ridings share 30 nearest poor ones.
+H3 is a claim that an association is too small to matter, and standard errors that are too small would make it too easy to support.
+We therefore rest its verdict on standard errors clustered by nearest well-off reserve, the level at which the exposure varies.
+This is a departure from the analysis plan, which clusters by riding, and we made it after the tests were run; we report both.
+For β₄ it widens the interval, so here it can only weaken our claim.
+H1a rests on the same coefficient, so we give its interval under both; it is not supported under either.
+For H1b we keep riding clusters, as planned, and report the reserve-level ones beside them, since 30 clusters are few.
+
+A negative coefficient means more of the outcome closer to the reserve: β₄ is the difference in the resentment scale associated with a one-unit difference in log distance to the nearest well-off reserve, holding distance to the nearest poor reserve, the controls and the province constant; β₁ is read the same way.
 The model is linear on a bounded scale; with a mean of .43, this is a harmless simplification.
 
 **Where each hypothesis is tested (Table 1).**
 H1a against H3 is tested on β₄ in the national sample; H1b is tested on β₁ in the same model estimated on the West, because elsewhere a difference in distance to a poor reserve is mostly one between 200 and 500 km, which says little about living near one.
 The national β₁ is a robustness check.
 
-**H3, the absence of an association, needs its own test.**
+**H3, an association too small to matter, needs its own test.**
 A coefficient that is not statistically significant does not show that there is no association; the data must also be shown to be inconsistent with associations large enough to matter (Rainey 2014, 1085).
 We therefore set, before running the model, the smallest association that would matter: .027 on the 0–1 scale per log unit of distance.
 This is .03 between a respondent at the first and one at the third quartile of distance to a well-off reserve (1.11 log units apart), which equals a tenth of the scale's standard deviation (.030) and a third of the gap between rural residents and city dwellers on the same scale (.031).
-H3 is supported if the 90% confidence interval of β₄ lies entirely inside −.027 to +.027, which is equivalent to two one-sided tests (TOST) at the .05 level (Rainey 2014, 1087).
+H3 is supported if the 90% confidence interval of β₄, with standard errors clustered by nearest well-off reserve, lies entirely inside −.027 to +.027, which is equivalent to two one-sided tests (TOST) at the .05 level (Rainey 2014, 1087).
 If β₄ is significantly negative but its 90% interval still lies inside the band, we read the result as H1a's direction, below the smallest association of interest: H3 is supported, and H1a is not supported as a substantive association.
+If the 95% interval includes zero and the 90% interval leaves the band, the result is inconclusive: neither H1a nor H3 is supported.
 
 **Significance.**
 Each test uses α = .05, two-sided.
@@ -128,9 +144,10 @@ Population shares, such as the share of Canadians living near a reserve, are wei
 
 **What the design cannot do.**
 People choose where to live, and the CES has no residential history, so we cannot rule out that people who already held certain views settled nearer or farther from a given kind of reserve.
-All results are therefore associations: they describe whether the privilege scale is higher or lower among people who live closer to well-off or poor reserves, not what living there does to anyone.
+All results are therefore associations: they describe whether the resentment scale is higher or lower among people who live closer to well-off or poor reserves, not what living there does to anyone.
 
 **Robustness checks.**
+Robustness rows do not override the main verdicts.
 Each is reported whatever it shows, including the model with no controls, so that readers can see what the controls do to the estimates (Lenz and Sahn 2021):
 (1) β₁ in the national sample;
 (2) a multilevel model with a random intercept for each riding, which lets ridings differ in their average level instead of handling that difference only through the standard errors;
@@ -151,25 +168,36 @@ Each is reported whatever it shows, including the model with no controls, so tha
 
 | Hypothesis | Coefficient, sample | Supported if | Rival |
 |---|---|---|---|
-| H1a: closer to a well-off reserve, higher perceived-privilege scores | β₄, national | β₄ < 0, 95% CI excludes 0, 90% CI not inside the band | H3 |
-| H3: no association with distance to a well-off reserve | β₄, national | 90% CI inside [−.027, +.027] | H1a |
-| H1b: closer to a poor reserve, lower perceived-privilege scores | β₁, West | β₁ > 0, 95% CI excludes 0 | none |
+| H1a: closer to a well-off reserve, higher Indigenous-resentment scores | β₄, national | β₄ < 0, 95% CI excludes 0, 90% CI not inside the band (both with SEs clustered by nearest well-off reserve) | H3 |
+| H3: no association with distance to a well-off reserve larger than the smallest one of interest | β₄, national | 90% CI inside [−.027, +.027], SEs clustered by nearest well-off reserve | H1a |
+| H1b: closer to a poor reserve, lower Indigenous-resentment scores | β₁, West | β₁ > 0, 95% CI excludes 0 | none |
+
+*SEs are clustered by riding except where the table says otherwise; the analysis plan clusters by riding throughout.*
 
 The analysis plan, with these models, samples and rules, was written and dated in the project repository on 12 December 2026, before any of the tests above was run; it is not a pre-registration, since the same data had been explored before.
-The plan also named a rival to H1b, which we dropped after the tests were run (see the Disclosure in the hypotheses section).
+The plan also named a rival to H1b, which we dropped after the tests were run; it calls the main outcome "perceived privilege", and it words H3 as "not associated" (see the Disclosure in the hypotheses section).
 
 ---
 
 ## Notes for him (not part of the section)
 
+**Calls of 2026-12-15 (second batch) and what changed here.**
+- **Outcome renamed Indigenous resentment** (was perceived privilege). Items, coding and scores unchanged.
+  - BeauvaisStolle2022, p. 69, read in `docs/literature/urban2b/txt/Beauvais2022.txt`: both quotes are exact. They give their scale as reliable (Table S4) and unidimensional (Figure S6), but the items are in a supplement we do not have, so the text does not say theirs and ours share items. Getting that supplement would settle it.
+  - Krashinsky2025, read in `docs/literature/urban2b/txt/Krashinsky2025.txt`: the item is printed on p. 549 (Figure 2); p. 546 says the four questions are the traditional ones "used in the ANES" and reports the critics. That the CES item resembles the ANES one is **our** comparison of the two wordings; Krashinsky does not discuss the CES item. Krashinsky measures resentment towards Black people in Canada, not Indigenous peoples, and says so against Beauvais and Stolle (p. 547).
+- **H3 restated**, and **its SEs clustered by nearest well-off reserve**: a departure, in the text, in 03's Disclosure and in 05's Departures. His reason: a top referee requires SEs at the level where exposure varies. This partly reverses his rule of 2026-12-12 (last line of these notes): reserve clustering is back, one-way, for the H3 verdict; the wild bootstrap and two-way clustering stay out.
+- "Here it can only weaken our claim" is true of the national β₄ (SE .008 to .012). It is not a general property: the Western β₄'s SE goes down (.010 to .007).
+- **α is the raw Cronbach's α, .84** (.84495), as S-tier papers report it; this replaces the α line below.
+- Figures A2 and A5 (u02, u12) carried the old name and came from `scratch/17_univariate.R`; `05b_figures.R` now draws them.
+
 **Corrected 2026-12-15** (fixes 4, 5, 8, 9 and 25 of `08_review_and_journal.md`, and his call to drop H2).
 - **CWB year.** The text said 2021 first; the code takes 2016, then 2021, then 2011 (`R/02d_proximity_expanded.R` lines 112-117). Counted in `data-clean/reserves_expanded.rds`: 586, 32 and 8 of 626. The dated plan (`04c`, §2) has the old order and is not edited; it is listed under Departures in `05_results.md`.
 - **The 383.** From `notes/bounds_unscored.md`, checked in the same file: every one has a census population below 65, and 132 have zero. The text does not say this is *why* they have no score: 16 scored communities also have a population below 65 in our file, and no CWB rule was opened.
-- **α.** Raw α is .84495, which rounds to .84 (the .85 in this section came from rounding .845 again). The standardised α is .8457, so .85 is right for that one, and the text now says "standardised".
+- **α.** Superseded the same day: see above.
 - **1.11 log units.** Quartiles 3.360 and 4.473 (log file). The dated plan's 1.09 is not edited; the band does not move (.027 × 1.11 = .030).
 - **Retired figures replaced:** u01 and u03 by u19, u04 and u06 by u20, the age panel of u08 by u21 (u08 still shows it).
 
-**Word count.** 2,497 words between the rules on 2026-12-15 (`wc -w` style; 2,407 the same way before that day's fixes). Earlier count: about 2,407 words for the section, table included, notes excluded (2,413 before his calls; left as is, to be trimmed at assembly). Per-control missing counts (moved here from the text): gender 57, education 13, born in Canada 21, urban/rural 47 (138; some respondents miss more than one, so 136 are dropped). The 1,124 partial answerers score higher on the items they answered (.457 against .431).
+**Word count.** 2,930 words between the rules after the second batch of 2026-12-15 (the outcome paragraph and the clustering paragraph grew; fix 13 cuts this section hardest). Before it, 2,497 on 2026-12-15 (`wc -w` style; 2,407 the same way before that day's fixes). Earlier count: about 2,407 words for the section, table included, notes excluded (2,413 before his calls; left as is, to be trimmed at assembly). Per-control missing counts (moved here from the text): gender 57, education 13, born in Canada 21, urban/rural 47 (138; some respondents miss more than one, so 136 are dropped). The 1,124 partial answerers score higher on the items they answered (.457 against .431).
 
 **Methods sources: what was read (2026-12-12, three reader agents, full text unless noted).**
 
@@ -201,4 +229,4 @@ The plan also named a rival to H1b, which we dropped after the tests were run (s
 - Holm dropped (his call, 2026-12-12), a departure from 4a §2.8: the sentence and its citation are gone; each hypothesis rests on its own coefficient at α = .05, two-sided.
 - Row (11), no controls (Lenz and Sahn), is in (his call). Rows (12) and (13) are the French-item rows; row (14) is 4a's urban × distance interaction.
 - Univariate graphs now exist for every variable in the main and robustness models: U11 survey language, U12 `cps21_groupdiscrim_1` (asked of a CPS subsample: 3,324 of the 12,990 answered it). U02 and U08 fixed (caption cut off; overlapping labels and titles); all captions now wrap inside the figure.
-- Two-way reserve clustering and the wild bootstrap are gone everywhere (his rule).
+- Two-way reserve clustering and the wild bootstrap are gone everywhere (his rule). One-way clustering by nearest well-off reserve came back on 2026-12-15, for the H3 verdict.

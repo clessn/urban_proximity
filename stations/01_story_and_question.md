@@ -1,6 +1,8 @@
-# Station 1 · Story and question (v2, 2026-12-02)
+# Station 1 · Story and question (DRAFT v3, 2026-12-15)
 
-*Stamped by him on 2026-12-02 (rules of 2026-12-02: measurement language, no causal claims, hypotheses only after the literature). v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
+**DRAFT: the question and the measure below were reworded on 2026-12-15 and await his stamp; the hook is the stamped v2.**
+
+*v2 stamped by him on 2026-12-02 (rules of 2026-12-02: measurement language, no causal claims, hypotheses only after the literature). v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
 v2 follows his framing of 2026-12-02: Richard Desjardins's* Le Peuple invisible *and the question
 "where does this ignorance come from?"*
 
@@ -21,11 +23,13 @@ Canadians can see are, overwhelmingly, the ones that are doing comparatively wel
 
 ## The question
 
-**Is living near reserves, and near which reserves, associated with whether non-Indigenous Canadians
-recognise Indigenous disadvantage?**
+**Is living near reserves, and near which reserves, associated with how much resentment non-Indigenous
+Canadians express towards Indigenous peoples?**
 
 We do not measure knowledge of living conditions: the 2021 Canadian Election Study has no such item.
-We measure **recognition of Indigenous disadvantage**, with a three-item scale: rejecting that Indigenous peoples should get ahead "without special favours"; agreeing they have "gotten less than they deserve"; and agreeing colonialism and discrimination "created conditions" that hold them back (one factor; α = .85; N = 12,990).
+We measure an attitude, **Indigenous resentment**, a name we take from Beauvais and Stolle [@BeauvaisStolle2022, p. 69].
+Our scale has three items: agreeing that Indigenous peoples should get ahead without special favours; disagreeing that they have "gotten less than they deserve"; and disagreeing that colonialism and discrimination "created conditions" that hold them back (one factor; α = .84; N = 12,990).
+A higher score means more resentment, not less knowledge.
 The film motivates the question; the paper only claims what this scale measures.
 
 ---
@@ -40,8 +44,13 @@ Hypotheses are **not** set here: they come after the literature review (station 
 The analyses already run (`stations/notes/*.md`) are exploratory evidence for choosing the question; the
 paper's tests are specified at stations 3 and 4.
 
-α: the standardised Cronbach's α on the main analysis sample (2026-12-15; `05b_figures.R`), the one number used in every station.
-Before, this file gave .84, computed on the 13,297 who answered all three items (`stations/scratch/09`).
+α: the raw Cronbach's α on the main analysis sample, .84495, given as .84 in every station (call of 2026-12-15; `05b_figures.R`).
+
+### Reworded 2026-12-15 (calls of that day)
+
+- **The outcome is now "Indigenous resentment"** (it was "perceived privilege" in the other stations and "recognition of Indigenous disadvantage" here). The items, the coding and the scores are the same.
+- **The question changed with it.** "Recognise Indigenous disadvantage" no longer matches the measure: the second and third items are about disadvantage, but the first (no special favours) is about what Indigenous peoples should do, not about whether they are disadvantaged. The question now names the attitude measured.
+- The literature section (`02c`, stamped) and the factions map (`02b`) still say "recognise Indigenous disadvantage", in their opening lines and elsewhere. They were not in this job's list and are not edited: to align at assembly.
 
 ### Sources for the hook (opened 2026-12-02)
 

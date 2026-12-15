@@ -85,10 +85,10 @@ N 3075 ridings 90 R2 0.02460456
  b4 (Q4, well-off) -0.0008 0.0069 0.9120 -0.0144 0.0129 -0.0122 0.0107  3075
      b1 (Q1, poor)  0.0016 0.0126 0.8990 -0.0235 0.0267 -0.0194 0.0226  3075
  ridings model                outcome   sample
-     334    M1    Perceived privilege National
-     334    M1    Perceived privilege National
-      90    M2    Perceived privilege     West
-      90    M2    Perceived privilege     West
+     334    M1  Indigenous resentment National
+     334    M1  Indigenous resentment National
+      90    M2  Indigenous resentment     West
+      90    M2  Indigenous resentment     West
      334    M3 Coldness (thermometer) National
      334    M3 Coldness (thermometer) National
       90    M4 Coldness (thermometer)     West
@@ -451,6 +451,31 @@ Western b4 (M2) b4, (b) scenario A : sign 1 (main 1 ); p < .05: TRUE (main TRUE 
 His conclusion rule (2026-12-15): French b4 keeps its sign and significance under both checks: FALSE 
 
 ========== Checks added after the hostile review (2026-12-15) ==========
+
+Regional slopes of b4: main, without Montreal, scenario A (log only)
+-- Main : N 12990 ; equal slopes: F(4, 333 ) = 10.98 , p = 2.24e-08 
+   region       b     se    lo95    hi95        p    holm5
+ Atlantic -0.0145 0.0150 -0.0439  0.0149 3.32e-01 6.65e-01
+   Quebec -0.0410 0.0068 -0.0543 -0.0276 4.33e-09 2.16e-08
+  Ontario -0.0032 0.0110 -0.0248  0.0183 7.69e-01 7.69e-01
+ Prairies  0.0144 0.0104 -0.0060  0.0349 1.65e-01 4.96e-01
+       BC  0.0329 0.0096  0.0141  0.0517 6.47e-04 2.59e-03
+-- (a) without Montreal : N 11109 ; equal slopes: F(4, 299 ) = 8.01 , p = 3.81e-06 
+   region       b     se    lo95    hi95        p    holm5
+ Atlantic -0.0130 0.0150 -0.0425  0.0165 0.388000 0.776000
+   Quebec -0.0289 0.0075 -0.0436 -0.0142 0.000135 0.000677
+  Ontario -0.0054 0.0109 -0.0269  0.0161 0.622000 0.776000
+ Prairies  0.0174 0.0104 -0.0031  0.0379 0.096600 0.290000
+       BC  0.0363 0.0095  0.0177  0.0550 0.000155 0.000677
+-- (b) scenario A : N 12990 ; equal slopes: F(4, 333 ) = 2.74 , p = 0.0289 
+   region       b     se    lo95   hi95        p  holm5
+ Atlantic -0.0141 0.0150 -0.0436 0.0154 0.347000 1.0000
+   Quebec  0.0005 0.0145 -0.0281 0.0290 0.974000 1.0000
+  Ontario -0.0039 0.0108 -0.0252 0.0174 0.719000 1.0000
+ Prairies  0.0162 0.0100 -0.0034 0.0359 0.105000 0.4190
+       BC  0.0330 0.0095  0.0144 0.0516 0.000559 0.0028
+
+MDE with reserve-clustered SEs (log only): b4 (M1) 0.0336 df 85 ; b1 (M2, West) 0.0406 df 29 
  item                                                                spec                              term       b     se        p    lo95    hi95    lo90    hi90     N ridings    cluster clusters                      rule
     1           Row 4 (national): + log distance to nearest reserve (any)                                b4 -0.0225 0.0089 1.17e-02 -0.0400 -0.0051 -0.0372 -0.0079 12990     334     riding      334             H1a supported
     1           Row 4 (national): + log distance to nearest reserve (any)                                b1 -0.0019 0.0086 8.28e-01 -0.0188  0.0151 -0.0161  0.0123 12990     334     riding      334              inconclusive
@@ -723,7 +748,7 @@ Q1 log distance range (West): 2.415549 5.819057  km: 10.19592 335.6543
 Parallel analysis suggests that the number of factors =  NA  and the number of components =  1 
 Eigenvalues (observed): 2.293 0.397 0.31  random-data means: 1.013 1.001 0.986  components retained: 1 
 wrote u16_privilege_scree 
-One-factor ML loadings: 0.758 0.851 0.804  alpha: 0.845  standardised alpha: 0.846  lambda1: 2.293  model df: 0 
+One-factor ML loadings: 0.758 0.851 0.804  alpha (raw): 0.84495  lambda1: 2.293  model df: 0 
 wrote u17_privilege_loadings 
 ridings off by > .5 km: Q4 84  Q1 92  any 86 ; of those in the main sample: Q4 83 
     FEDUID          e4         e1          eA
@@ -841,6 +866,8 @@ wrote u18_map_ridings_reserves
 wrote u19_outcomes_violin 
 wrote u20_distances_violin 
 wrote u21_age_violin 
+wrote u02_privilege_items 
+wrote u12_discrimination_item 
 R version 4.5.3 (2026-03-11)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 24.04.5 LTS
