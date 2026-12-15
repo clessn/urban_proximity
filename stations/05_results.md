@@ -4,10 +4,10 @@
 
 **Rerun everything (from the project root):**
 `Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1`
-(about 20 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`, u02 and u12; u16–u21, u02 and u12 come from `stations/05b_figures.R`, sourced at the end).
+(about 30 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`, u02 and u12; u16–u21, u02 and u12 come from `stations/05b_figures.R`, sourced at the end).
 
 Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v4 (H2 dropped, outcome renamed and H3 restated 2026-12-15).
-Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t07_review_checks.csv` and `t07_review_quantities.csv` (the checks added after the hostile review), `t08_regional_conditions.csv` (regional slopes of β₄ in the main run, without Montreal and under A, with Holm p-values), `t00_sample_check.csv`.
+Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t07_review_checks.csv` and `t07_review_quantities.csv` (the checks added after the hostile review), `t08_regional_conditions.csv` (regional slopes of β₄ in the main run, without Montreal and under A, with Holm p-values), `t09_remaining_checks.csv` and `t10_remaining_quantities.csv` (additional checks 9 to 11), `t00_sample_check.csv`.
 Figure and table numbers, with the file behind each: "Numbering and files" in the notes.
 
 ---
@@ -31,6 +31,7 @@ We do not rest the verdict on that interval, for three reasons.
 First, the 334 ridings share 86 nearest well-off reserves, and standard errors clustered by those reserves are larger (.012): the 95% interval becomes −.034 to .013 and the 90% interval −.030 to .009, which leaves the band.
 Second, the national slope pools regional slopes that are not equal: equal slopes are rejected in the main run (F(4, 333) = 10.98, p < .001) and under scenario A (F(4, 333) = 2.74, p = .029).
 In the main run the slope is +.033 in British Columbia and −.041 in Quebec; the first holds under scenario A, and the second is classification-sensitive (additional check 2).
+British Columbia's slope also depends on how the riding's population density is modelled (additional check 9).
 Third, when one province at a time is left out, three of the ten runs give another reading.
 **H3 is therefore inconclusive:** we detect no association, and we cannot rule out one as large as the smallest one of interest in H1a's direction (the interval does exclude one that large in the opposite direction).
 Clustering by nearest reserve is a departure from the plan, made after the tests were run; here it widens the interval, so it can only weaken our claim.
@@ -150,17 +151,18 @@ In row 14, the urban slope of β₄ is −.017 (95% CI −.032 to −.003; 90% C
 
 ## Additional checks
 
-These checks were added after the tests above (Tables A5 to A7).
+These checks were added after the tests above (Tables A5 to A9).
 The main model, its estimates and the verdicts on H1a and H1b stay as they are; the verdict on H3 rests on checks 2 and 3 (inconclusive).
 They use the same OLS, controls, province fixed effects and riding clusters as the main models unless the paragraph says otherwise.
 The new distances (to the nearest middle-quartile community, and which community is nearest, for the clustering) come from the Elections Canada riding centroids, as the scenario distances do, not from the Statistics Canada centroids behind the main distances.
 The two sets of centroids differ by more than .5 km on at least one distance in 100 of the 334 ridings.
 
-**Four checks disagree with the analysis plan's reading of the main model, H3 for β₄.**
+**Five checks disagree with the analysis plan's reading of the main model, H3 for β₄.**
 The regional slopes of β₄ are not equal (F(4, 333) = 10.98, p < .001; under scenario A, F(4, 333) = 2.74, p = .029): British Columbia's is +.033 and Quebec's −.041, both outside the band, on opposite sides; under scenario A British Columbia's stays there and Quebec's is zero (+.0005).
 With standard errors clustered by nearest well-off community (86 clusters), the 90% interval of β₄ is −.030 to .009, no longer inside ±.027, so the H3 rule gives "inconclusive"; this is the standard error on which the verdict rests.
 Leaving out one province at a time, three of ten runs give another reading: "inconclusive" without Ontario, and the H1a rule without Alberta or without British Columbia.
 With distance to the nearest reserve of any kind in the model, β₄ meets the H1a rule; this is row 4, already in Table A2.
+With the riding's census context in the model, mainly its population density, β₄ is −.019 and meets the H1a rule with either clustering, but not without the Montreal ridings or under scenario A (item 9).
 The distance bins also do not reproduce the log slope's shape (item 4).
 
 **1. Which reserve.**
@@ -183,6 +185,7 @@ Holm-adjusted over the five slopes, the p-values are below .001 for Quebec and .
 Nothing in the analysis plan asked for this split, so it is a pattern, not a finding; it is also one of the reasons why H3 is inconclusive.
 We put it through the two checks that the other patterns had (Table A7).
 *What survives both checks: the slopes differ, and British Columbia's is positive.*
+A third check, on the riding's density, is in item 9, and British Columbia's slope does not survive every form of it.
 Under scenario A, equal slopes are still rejected, less clearly (F(4, 333) = 2.74, p = .029), and British Columbia's slope is +.033 (95% CI .014 to .052; p < .001; Holm p = .003).
 Without the 34 Montreal ridings, equal slopes are rejected (F(4, 299) = 8.01, p < .001), and British Columbia's slope is +.036 (.018 to .055; p < .001; Holm p < .001).
 British Columbia's slope keeps its sign and its significance at .05 under both, so it carries no label.
@@ -238,6 +241,71 @@ The band of ±.027 per log unit allows a predicted difference of .132 between th
 In the West, the minimum detectable β₁ amounts to .103 between the nearest riding (10 km from a poor community) and the farthest (336 km).
 The 90% interval of the West β₁, −.011 to .024, lies inside ±.027; the analysis plan sets no such test for β₁, so this is information and the verdict stays "inconclusive"; with reserve-level clusters that interval is −.017 to .031, outside the band.
 
+**9. Metropolitan geography.**
+*Why the controls move β₄.*
+Without controls (row 11) β₄ is −.003, and with them it is −.011, a change of −.0073.
+The change splits exactly among the five controls: living in an urban area accounts for −.0052, age for −.0015, education for −.0006, and gender and birth in Canada for −.0001 together.
+Farther from a well-off reserve, respondents are less often urban (−.094 per log unit) and older (by .55 years per log unit), and both go with more resentment, so leaving these controls out hides part of the negative slope.
+*The riding's census context.*
+This robustness row adds to M1 three 2021 census measures of the riding: the Indigenous share of its population, its log population density and its log median household income.
+The Indigenous share includes people living on reserves and is measured by municipality, so ridings inside one city can share a value.
+β₄ is then −.019 (SE .006; 95% CI −.031 to −.007; p = .002; 90% CI −.029 to −.009), which meets the H1a rule; it still does with standard errors clustered by nearest well-off reserve (p = .034; 90% CI −.034 to −.004).
+Density does this: alone it moves β₄ to −.020, against −.014 for the Indigenous share alone and −.010 for income alone.
+Denser ridings score lower (−.015 per log unit; 95% CI −.019 to −.011) and lie closer to well-off reserves (r = −.31 across ridings), and the urban control, a yes or no answer, captures only part of that.
+The row does not pass the conditions that the analysis plan puts on a supported verdict.
+Without the Montreal ridings, β₄ is −.015, which is in H1a's direction but below the smallest association of interest with riding clusters (95% CI −.026 to −.004; 90% CI −.024 to −.006: H3 by the rule) and inconclusive with reserve clusters (90% CI −.0274 to −.0022, just past the band); under scenario A it is −.008 (90% CI −.019 to .003), which is H3 with either clustering.
+By those rules the row would be Montreal-dependent and classification-sensitive, so it would not count as support for H1a even as the main model, and the verdicts stay as they are.
+In the West, β₁ is .006 (95% CI −.015 to .027), still inconclusive; the Western β₄ falls from +.023 to +.010 (95% CI −.020 to .041; p = .506).
+Added to row 4, the same covariates leave β₄ at −.024 (95% CI −.038 to −.010) but take the coefficient on distance to the nearest reserve of any kind from +.019 to +.008 (95% CI −.004 to .020; p = .202), no longer distinguishable from zero.
+*The regional split, with the same covariates.*
+These runs were added after the row above met the H1a rule.
+All three covariates are in every run; what differs is how density enters, and British Columbia's slope depends on it.
+If density has one slope for the whole country, British Columbia's β₄ falls from +.033 to +.005 (95% CI −.014 to .023; p = .619); equal regional slopes are still rejected in the main run (p < .001), but not under scenario A (F(4, 333) = 1.08, p = .366).
+If each region has its own density slope, British Columbia's β₄ is +.048 (95% CI .010 to .085; p = .013; Holm p = .053, or .012 with reserve clusters), and equal slopes are rejected in the main run (p < .001) and under scenario A (F(4, 333) = 3.32, p = .011).
+In British Columbia alone, β₄ is +.048 with density in the model (95% CI .010 to .085) and density itself has no detectable slope (+.003; 95% CI −.011 to .018).
+But there the ridings close to a well-off reserve are also the dense ones (r = −.90 across 42 ridings), so 42 ridings give little ground to separate the two.
+Quebec's β₄ stays near −.04 in the main run with either form (−.042 and −.043).
+Under scenario A it is −.018 (p = .136) with one density slope, so it is still classification-sensitive there.
+With regional density slopes it is −.031 (95% CI −.057 to −.005; p = .018; Holm p = .071) and keeps its sign and significance with riding clusters, so it carries no label, but not with reserve clusters (95% CI −.070 to .008; p = .118).
+*Distance to a metropolitan core* was not added: the project holds the boundaries of metropolitan areas, but no file that locates their cores.
+
+**10. Who, and which attitude.**
+*Born in Canada against immigrants.*
+With β₄ allowed to differ by birthplace, it is −.011 among the 10,916 respondents born in Canada (95% CI −.027 to .005) and −.009 among the 2,074 others (95% CI −.027 to .010).
+The difference is −.002 (95% CI −.021 to .017), and the Wald test does not reject equal slopes (F(1, 333) = .05, p = .830; p = .850 with reserve clusters).
+*A placebo outcome.*
+The placebo is agreement with "Women exaggerate problems they have at work", from 0 to 1 (N = 12,663; mean .319).
+We chose it before running it because it comes from the same post-election questionnaire, uses the same five-point scale and also denies a group's disadvantage, but about a group that lives everywhere.
+It correlates .45 with resentment.
+Nationally, β₄ on the placebo is −.004 (95% CI −.012 to .004; p = .284), so distance to a well-off reserve is not detectably associated with this attitude.
+That is a weak test here, because β₄ on resentment is not distinguishable from zero either: among the same respondents, the difference between the two is −.005 (95% CI −.017 to .006; p = .385).
+With the census covariates of item 9 in both, the placebo's β₄ stays at −.005 (95% CI −.013 to .003; p = .212) and the difference is −.013 (95% CI −.022 to −.004; p = .005; p = .012 with reserve clusters), so what those covariates uncover is specific to resentment.
+By region, the placebo says more.
+In Quebec it has a slope of its own (−.019; 95% CI −.026 to −.012; p < .001), about half the size of the resentment slope among the same respondents (−.040), so part of Quebec's pattern is not specific to Indigenous peoples.
+In British Columbia it does not (+.006; 95% CI −.013 to .024; p = .557), and the resentment slope there exceeds the placebo's by .027 (95% CI .008 to .047; p = .007).
+
+**11. Coding.**
+*Who counts as non-Indigenous.*
+"Non-Indigenous" is self-identification: respondents were asked "Do you identify as any of the following?", and the 633 of 20,968 who selected "Indigenous (e.g. First Nations, Métis, Inuit, etc.)" are excluded.
+*The scale by questionnaire language.*
+α is .86 in English (N = 9,640) and .78 in French (N = 3,350).
+The loadings of the special-favours, less-than-deserved and third items are .78, .85 and .84 in English, and .67, .88 and .68 in French.
+The scale holds together in both languages, less tightly in French, where the third item asks a different question.
+*Attrition.*
+Of the 19,856 non-Indigenous campaign-survey respondents with complete controls, 72.2% stayed for the post-election survey, which carries the three items.
+In a logit of staying on the two distances, age, gender, education, birth in Canada and province fixed effects, neither distance is detectably associated with staying (well-off: p = .356; poor: p = .364).
+The average differences are −.6 and +.7 percentage points per log unit.
+The urban control is left out, because it was asked only of those who stayed.
+*Age and education as categories.*
+With six age bands and eleven education categories, β₄ is −.010 (95% CI −.026 to .005; 90% CI −.023 to .002) and the Western β₁ .006 (95% CI −.014 to .025), the same readings.
+*The thermometer's heap.*
+6.2% of thermometer answers are exactly 50, the most common answer after 100 (14.1%); without them, the national β₄ on coldness is −.001 (95% CI −.009 to .007), against −.002 with them.
+
+**12. Another CES wave.**
+No replication was run.
+The project's archives hold only harmonised extracts of the 2019 and 2025 CES (37,822 and 20,180 respondents), with none of the three items and no riding, and no codebook for either wave, so the wording of the items in those waves could not be checked.
+Beauvais and Stolle (2022) built an Indigenous-resentment scale from items of the 2019 CES, for 872 White respondents, but their article does not print the items.
+
 **Does each check agree with the analysis plan's reading of the main model (H3 for β₄, inconclusive for β₁)?**
 - Nearest reserve of any kind (1): **disagrees**, as row 4 already did: with it in the model, β₄ meets the H1a rule.
 - Middle-quartile placebo (1): **does not discriminate**: same sign as β₄, smaller, not significant; it neither supports nor rules out "which reserve".
@@ -251,6 +319,18 @@ The 90% interval of the West β₁, −.011 to .024, lies inside ±.027; the ana
 - Row 2 with cluster-robust SEs (6): **agrees** (H3; β₁ inconclusive).
 - Holm (7): **agrees**: the patterns stay below .05 and stay patterns.
 - Power (8): **limits both sides**: with riding clusters β₄ can detect the band's size and β₁ cannot; with reserve clusters neither can.
+- Controls (9): **explains, does not test**: row 11 and M1 both give H3 with riding clusters; the urban control and age account for nine tenths of the change.
+- Riding census context (9): **disagrees for β₄**: it meets the H1a rule with either clustering, but not without Montreal or under scenario A; **agrees for β₁** (inconclusive).
+- Regional split with that context (9): **agrees in part that the slopes differ**: yes if density has its own slope in each region, not under scenario A if it has one slope; British Columbia's slope turns on that choice.
+- Distance to a metropolitan core (9): **not run**: no file locates the cores.
+- Born in Canada against immigrants (10): **agrees**: no detectable difference in β₄.
+- Placebo outcome (10): **agrees** nationally (no association); by region, it finds part of Quebec's pattern and none of British Columbia's.
+- Self-identification (11): **a definition, not a test**.
+- α and loadings by language (11): **agrees**: one scale in both languages, less tight in French.
+- Attrition (11): **agrees**: staying does not vary detectably with either distance.
+- Age and education as categories (11): **agrees** (H3 with riding clusters; β₁ inconclusive).
+- The thermometer's heap (11): **agrees**: no association with or without the answers at 50.
+- Another CES wave (12): **not run**: no usable file.
 
 ---
 
@@ -271,6 +351,8 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Table A5 | `t07_review_checks.csv` (coefficients of the additional checks) | 05, Additional checks |
 | Table A6 | `t07_review_quantities.csv` (their other quantities) | 05, Additional checks |
 | Table A7 | `t08_regional_conditions.csv` (regional slopes of β₄: main run, without Montreal, scenario A; Holm over the five; test of equal slopes) | 05, Additional checks |
+| Table A8 | `t09_remaining_checks.csv` (coefficients of additional checks 9 to 11, each β₄ with both clusterings) | 05, Additional checks |
+| Table A9 | `t10_remaining_quantities.csv` (their other quantities) | 05, Additional checks |
 | Figure 1 | `u18_map_ridings_reserves` | 04b, Data |
 | Figure 2 | `u19_outcomes_violin` | 04b, Variables |
 | Figure 3 | `u13_main_coefficients` (β₄ in M1 with both intervals: riding and nearest-reserve clusters) | 05, Results |
@@ -289,7 +371,7 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Figure A12 | `u09_robustness_controls` | 04b, Variables |
 | Figure A13 | `u14_robustness_coefficients` (with the row 14 urban slope) | 05, Robustness |
 
-- Tables A3 to A7 got their numbers on 2026-12-15; they are still CSV files, to be typeset at assembly. The minimum detectable effects with reserve clusters are in the log only.
+- Tables A3 to A9 got their numbers on 2026-12-15; they are still CSV files, to be typeset at assembly. The minimum detectable effects with reserve clusters are in the log only.
 - File names keep "privilege" (u02, u15, u16, u17): only the labels changed.
 - **Retired:** u01 and u03 (replaced by u19), u04 and u06 (by u20), the age panel of u08 (by u21). Bars stay for categorical variables; u05 is already a boxplot.
 - No interaction plot; row 14 is shown as rural and urban slopes in u14.
@@ -344,6 +426,18 @@ At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.010
 ### Numbers he may want next to the text (from the log)
 - Mean resentment .432 (SD .299); Q4 distance interquartile range 28 to 87 km (log 3.36 to 4.47); West Q1 distance 10 to 336 km.
 - Multilevel model (`lmer`), national: riding intercept SD .043, residual SD .281.
+
+### Fifth batch (2026-12-15): the remaining checks (fixes 15, 21, 23, 24)
+
+- **No verdict rewritten. For him to weigh:** the census row meets the H1a rule with either clustering in the main run. It fails the plan's Montreal rule and is classification-sensitive, so by §5 it would not count as support; it also comes after the tests.
+- **The lead pattern is weaker than 06 and 07 had it.** British Columbia's slope is +.005 with one density slope for the country and +.048 with regional ones. 06 now says so; 07 ("that holds under the reclassification and with either clustering") and `AGENTS.md` were outside this batch and still do not.
+- **Chosen before the runs:** the three covariates, the placebo item, the attrition controls. **Added after seeing the census row:** its Montreal and scenario A runs, the regional slopes with covariates (common and regional density slopes), British Columbia alone, row 4 with covariates, and the placebo by region and with covariates.
+- **Not asked for, added:** age and education as categories (in fix 24's list, not in the brief).
+- **Density** is not a column of `riding_context_2021.csv`: it is that file's 2021 population over `LANDAREA` (km²) in `proximity_fed_v2.csv`.
+- **Core distance:** the only metropolitan file is the CMA boundary file in `data/dl_commerce/cma`. Distance to a boundary is zero for every riding inside, which is another variable, so it was not used in its place.
+- **Variables:** non-Indigenous is `cps21_vismin_4` ≠ 1; the placebo is `pes21_hostile4` ("don't know" missing); staying is a non-missing `pes21_consent`.
+- **Wave to obtain first: the 2019 CES, online** (doi:10.5683/SP3/ZRKSXR), because a published scale of the same name was built from a module of it, and the article says that the file gives each respondent's forward sortation area (Beauvais and Stolle 2022, 70), which could place respondents in ridings; then 2025 (doi:10.7910/DVN/2YAQ8D). Searched: this repository and the sibling project folders (harmonised files in `article_crumbling_center`, whose two older Indigenous items, a thermometer and a "tried harder" item, are empty for 2019 and are not ours; the only CES codebook found is 1993's). Raw files with these names exist elsewhere on this machine, outside the folders this batch could open; they were not opened.
+- **Rerun.** Every earlier table is byte-identical, the log only gains lines, and all 21 figure PDFs render pixel-identical (`pdftoppm` at 100 dpi, `compare -metric AE` = 0) and were restored.
 
 ### Third batch (2026-12-15): the regional split under scenario A, loose ends
 

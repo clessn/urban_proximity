@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8; t08_regional_conditions.csv: the regional slopes of b4 without Montreal and under scenario A, with Holm p-values) and stations/figures/u13-u15, plus u02, u12 and u16-u21 via stations/05b_figures.R (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8; t08_regional_conditions.csv: the regional slopes of b4 without Montreal and under scenario A, with Holm p-values; t09_remaining_checks.csv and t10_remaining_quantities.csv: the remaining checks of station 8) and stations/figures/u13-u15, plus u02, u12 and u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -710,6 +710,151 @@ local({
   write.csv(QYd %>% filter(!is.na(value)), file.path(tab, "t07_review_quantities.csv"), row.names = FALSE)
   cat("Self-checks passed: row 4 refit = t04 row 4; the region model's two parametrisations fit identically and the Wald F matches by hand;",
       "reserve-clustered fits have M1's and M2's coefficients; the West code without Manitoba = M2; quasi-demeaning reproduces lmer's fixed effects.\n")
+})
+
+# Remaining checks of station 8 (2026-12-15, batch 5): fixes 15, 23 and 24 of stations/08_review_and_journal.md §3 (fix 21, another
+# CES wave, needs no run: no file in reach carries the items). Reporting only: no verdict, main model or earlier table changes.
+# Everything is computed inside local(), with no random draws. Writes t09_remaining_checks.csv (coefficients) and
+# t10_remaining_quantities.csv (every other number). Choices fixed before the runs: the covariates of item 9 (Indigenous share, log density,
+# log median income), the placebo item of item 10 (pes21_hostile4) and the controls of the attrition logit (no urban: it is a PES item).
+hr("Remaining checks of station 8 (2026-12-15, batch 5)")
+local({
+  CK <- list(); QY <- list()
+  i4 <- which(!is.na(res$CWB) & res$CWB >= 65); i1 <- which(!is.na(res$CWB) & res$CWB <= 50)      # nearest-reserve identities, as in t07
+  ids <- data.frame(feduid = fc$FEDUID, id4 = i4[apply(D[, i4], 1, which.min)], id1 = i1[apply(D[, i1], 1, which.min)])
+  # one coefficient, with riding clusters or with clusters by nearest reserve (same estimate, other SE)
+  ck <- function(item, spec, m, data, term, label, note = "", cl = "feduid") {
+    stopifnot(term %in% names(coef(m))); if (cl != "feduid") m <- summary(m, cluster = data[[cl]][obs(m)])
+    r <- row_of(m, data, term, label); r$item <- item; r$spec <- spec; r$note <- note
+    r$cluster <- c(feduid = "riding", id4 = "nearest well-off community", id1 = "nearest poor community")[[cl]]
+    r$clusters <- n_distinct(data[[cl]][obs(m)]); CK[[length(CK) + 1]] <<- r; invisible(r) }
+  ck4 <- function(item, spec, m, data, term = "q4", label = "b4", note = "") for (k in c("feduid", "id4")) ck(item, spec, m, data, term, label, note, k)
+  ck1 <- function(item, spec, m, data, term = "q1", label = "b1", note = "") for (k in c("feduid", "id1")) ck(item, spec, m, data, term, label, note, k)
+  qy <- function(item, quantity, value) QY[[length(QY) + 1]] <<- data.frame(item = item, quantity = quantity, value = as.numeric(value))
+
+  # ---- data: d keeps the row order of ad (its filter drops no one: ad already excludes Indigenous respondents) ----
+  stopifnot(nrow(d) == nrow(ad), all(d$feduid == as.numeric(ad$feduid)), isTRUE(all.equal(d$age, as.numeric(ad$cps21_age))))
+  A <- d
+  A$stay <- as.numeric(!is.na(ad$pes21_consent)); stopifnot(all(A$stay[!is.na(A$favors_raw) | !is.na(A$urban)] == 1))
+  A$women <- { x <- zap_labels(ad$pes21_hostile4); x[x == 6] <- NA; (x - 1) / 4 }                # agree = 1, as item 1 of the scale
+  cx <- read.csv("data-clean/riding_context_2021.csv"); cx <- cx[match(geo$feduid, cx$FEDUID), ]; stopifnot(!anyNA(cx$FEDUID), all(v2$FEDUID == geo$feduid))
+  gx <- geo %>% left_join(ids, by = "feduid") %>% mutate(indshare = cx$indig_share, logdens = log(cx$pop21 / v2$LANDAREA), loginc = log(cx$med_hh_inc))
+  P <- A %>% inner_join(gx, by = "feduid")
+  X <- P %>% filter(!is.na(priv3), complete.cases(across(all_of(ctl)))); stopifnot(nrow(X) == nrow(main), all(X$priv3 == main$priv3), all(X$feduid == main$feduid))
+  XW <- X %>% filter(prov %in% c(47, 48, 59)); stopifnot(nrow(XW) == nrow(west)); cv <- c("indshare", "logdens", "loginc"); stopifnot(!anyNA(X[, cv]))
+  # self-check: this path gives M1 with both clusterings as already reported (t07)
+  m1 <- fit("priv3", X); r7 <- read.csv(file.path(tab, "t07_review_checks.csv")) %>% filter(spec == "M1, SEs clustered by nearest Q4 community", term == "b4")
+  ck4("0", "M1, for reference", m1, X); ck1("0", "M2 (West), for reference", fit("priv3", XW), XW)
+  stopifnot(isTRUE(all.equal(coef(m1), coef(M1))), isTRUE(all.equal(CK[[1]]$se, se(M1)[["q4"]])), isTRUE(all.equal(CK[[2]]$se, r7$se)), CK[[2]]$clusters == r7$clusters)
+
+  # ---- Item 9 (fix 15, M8): which controls move b4, and the riding's census context ----
+  m0 <- fit("priv3", X, f_rhs(controls = NULL)); stopifnot(isTRUE(all.equal(coef(m0)[["q4"]], rob$b[rob$row == 11 & rob$term == "b4"])))
+  ck4("9", "No controls (row 11)", m0, X)
+  for (k in ctl) { ck("9", paste0("Row 11 + ", k, " only"), fit("priv3", X, f_rhs(controls = k)), X, "q4", "b4")
+    ck("9", paste0("M1 without ", k), fit("priv3", X, f_rhs(controls = setdiff(ctl, k))), X, "q4", "b4") }
+  # exact split of the change (omitted-variable formula): b4(row 11) - b4(M1) = sum over controls of coefficient in M1 x slope of the control on q4
+  dl <- sapply(ctl, function(k) coef(m1)[[k]] * coef(fit(k, X, f_rhs(controls = NULL)))[["q4"]])
+  stopifnot(isTRUE(all.equal(sum(dl), coef(m0)[["q4"]] - coef(m1)[["q4"]])))
+  qy("9", "change in b4 from row 11 to M1", -sum(dl))
+  for (k in ctl) { qy("9", paste0("part of that change due to ", k), -dl[[k]]); qy("9", paste0("coefficient of ", k, " in M1"), coef(m1)[[k]])
+    qy("9", paste0("slope of ", k, " on log Q4 distance (with log Q1 distance and province FE)"), coef(fit(k, X, f_rhs(controls = NULL)))[["q4"]]) }
+  mc1 <- fit("priv3", X, f_rhs(extra = cv)); mc2 <- fit("priv3", XW, f_rhs(extra = cv))
+  ck4("9", "M1 + riding census covariates", mc1, X); ck("9", "M1 + riding census covariates", mc1, X, "q1", "b1")
+  for (k in cv) ck("9", "M1 + riding census covariates", mc1, X, k, k)
+  ck1("9", "M2 (West) + riding census covariates", mc2, XW); ck4("9", "M2 (West) + riding census covariates", mc2, XW, label = "b4 (Western)")
+  for (k in cv) ck4("9", paste0("M1 + ", k, " only"), fit("priv3", X, f_rhs(extra = k)), X)
+  # the census row under the two conditions every pattern went through (section 6), nationally and by region (as t08), with both
+  # clusterings (scenario A: the 12 unscored communities are in the nearest well-off set). Added after the row above met the H1a rule.
+  rg <- function(p) factor(ifelse(p %in% 10:13, "Atlantic", ifelse(p == 24, "Quebec", ifelse(p == 35, "Ontario", ifelse(p %in% 46:48, "Prairies", "BC")))), c("Atlantic", "Quebec", "Ontario", "Prairies", "BC"))
+  X$region <- rg(X$prov); iA <- c(i4, tr_idx); X$id4_A <- iA[apply(D[, iA], 1, which.min)][match(X$feduid, fc$FEDUID)]; XW$id4_A <- X$id4_A[match(XW$feduid, X$feduid)]
+  slopes <- function(y, data, t4, extra, nm, item) {                     # regional slopes and the Wald test of equal slopes, both clusterings
+    m <- feols(as.formula(paste0(y, " ~ i(region, ", t4, ") + ", paste(c("q1", ctl, extra), collapse = " + "), " | prov")), data, cluster = ~feduid)
+    tn <- paste0("region::", levels(data$region), ":", t4); Rm <- cbind(-1, diag(4))
+    for (j in seq_along(tn)) ck4(item, nm, m, data, tn[j], paste0("b4, ", levels(data$region)[j]))
+    for (k in c("feduid", "id4")) { ms <- summary(m, cluster = data[[k]][obs(m)]); dk <- Rm %*% coef(ms)[tn]; kl <- c(feduid = "riding", id4 = "nearest-reserve")[[k]]
+      Fk <- as.numeric(t(dk) %*% solve(Rm %*% vcov(ms)[tn, tn] %*% t(Rm)) %*% dk) / 4; df2 <- fixest::degrees_freedom(ms, "t")
+      qy(item, paste0(nm, ": F, equal slopes, ", kl, " clusters"), Fk); qy(item, paste0(nm, ": df2, ", kl, " clusters"), df2); qy(item, paste0(nm, ": p, ", kl, " clusters"), pf(Fk, 4, df2, lower.tail = FALSE))
+      for (j in seq_along(tn)) qy(item, paste0(nm, ": Holm p over the five, ", levels(data$region)[j], ", ", kl, " clusters"), p.adjust(coeftable(ms)[tn, 4], "holm")[[j]]) } }
+  for (cn in c("main", "without Montreal", "scenario A")) { t4 <- if (cn == "scenario A") "q4_A" else "q4"
+    dd <- if (cn == "without Montreal") X %>% filter(montreal == 0) else X; if (cn == "scenario A") dd$id4 <- dd$id4_A
+    if (cn != "main") ck4("9", paste0("M1 + riding census covariates, ", cn), fit("priv3", dd, f_rhs(d4 = t4, extra = cv)), dd, t4)
+    slopes("priv3", dd, t4, cv, paste0("M1 + riding census covariates by region, ", cn), "9") }
+  t8 <- read.csv(file.path(tab, "t08_regional_conditions.csv")) %>% filter(run == "Main", cluster == "riding"); n0 <- length(CK); q0 <- length(QY)
+  slopes("priv3", X, "q4", NULL, "check", "9"); z <- bind_rows(CK[(n0 + 1):length(CK)]) %>% filter(cluster == "riding")      # same function without the covariates = t08
+  stopifnot(isTRUE(all.equal(z$b, t8$b)), isTRUE(all.equal(z$se, t8$se)), isTRUE(all.equal(QY[[q0 + 1]]$value, t8$equal_slopes_F[1]))); CK <- CK[1:n0]; QY <- QY[1:q0]
+  # which covariate moves the regional slopes, and how closely density follows the well-off distance within each region
+  for (k in cv) slopes("priv3", X, "q4", k, paste0("M1 + ", k, " only, by region"), "9")
+  for (g in levels(X$region)) { r_ <- X %>% filter(region == g) %>% distinct(feduid, .keep_all = TRUE)
+    qy("9", paste0("r(log Q4 distance, log density), ridings, ", g), cor(r_$q4, r_$logdens)); qy("9", paste0("ridings, ", g), nrow(r_)) }
+  # British Columbia on its own, where the density slope is not borrowed from the other regions
+  bc <- X %>% filter(prov == 59); for (e in list(NULL, "logdens", cv)) { m <- fit("priv3", bc, f_rhs(extra = e)); nm <- paste0("British Columbia only", if (length(e)) paste0(" + ", paste(e, collapse = ", ")))
+    ck4("9", nm, m, bc, label = "b4, BC"); if ("logdens" %in% e) ck4("9", nm, m, bc, "logdens", "log density, BC") }
+  # the census row with one density slope per region (i(region, logdens)) instead of a common one, nationally and by region, same three conditions
+  ckd <- c("i(region, logdens)", "indshare", "loginc")
+  for (cn in c("main", "without Montreal", "scenario A")) { t4 <- if (cn == "scenario A") "q4_A" else "q4"
+    dd <- if (cn == "without Montreal") X %>% filter(montreal == 0) else X; if (cn == "scenario A") dd$id4 <- dd$id4_A
+    m <- fit("priv3", dd, f_rhs(d4 = t4, extra = ckd)); ck4("9", paste0("M1 + census covariates, density slope by region, ", cn), m, dd, t4)
+    if (cn == "main") for (g in levels(dd$region)) ck("9", "M1 + census covariates, density slope by region, main", m, dd, paste0("region::", g, ":logdens"), paste0("log density, ", g))
+    slopes("priv3", dd, t4, ckd, paste0("Regional b4 with regional density slopes, ", cn), "9") }
+  wA <- XW; wA$id4 <- wA$id4_A; ck4("9", "M2 (West) + riding census covariates, scenario A", fit("priv3", wA, f_rhs(d4 = "q4_A", extra = cv)), wA, "q4_A", "b4 (Western)")
+  mr1 <- fit("priv3", X, f_rhs(extra = c("near", cv))); ck4("9", "Row 4 + riding census covariates", mr1, X); ck("9", "Row 4 + riding census covariates", mr1, X, "near", "nearest reserve (any)")
+  rd <- X %>% distinct(feduid, .keep_all = TRUE)
+  for (k in cv) { qy("9", paste0("r(log Q4 distance, ", k, "), ridings"), cor(rd$q4, rd[[k]])); qy("9", paste0("r(log Q1 distance, ", k, "), ridings"), cor(rd$q1, rd[[k]])) }
+  qy("9", "median Indigenous share, ridings", median(rd$indshare)); qy("9", "largest Indigenous share, ridings", max(rd$indshare))
+
+  # ---- Item 10 (fix 23, M11): born in Canada against immigrants; placebo outcome ----
+  for (s in list(list("M1 x born in Canada", "urb0", NULL), list("M1 x born in Canada, both distances interacted", "urb1", "born_canada:q1"))) {
+    m <- fit("priv3", X, f_rhs(extra = c("born_canada:q4", s[[3]]))); ti <- grep("^q4:born_canada$|^born_canada:q4$", names(coef(m)), value = TRUE); stopifnot(length(ti) == 1)
+    ck4("10", s[[1]], m, X, "q4", "b4, immigrants"); ck4("10", s[[1]], m, X, ti, "difference in b4, born in Canada - immigrants")
+    # the born-in-Canada slope and its SE: the same model with the dummy reversed
+    Z <- X %>% mutate(immig = 1 - born_canada); e2 <- if (is.null(s[[3]])) "immig:q4" else c("immig:q4", "immig:q1")
+    mz <- fit("priv3", Z, f_rhs(controls = c("age", "female", "educ", "immig", "urban"), extra = e2)); stopifnot(isTRUE(all.equal(fitted(mz), fitted(m))))
+    ck4("10", s[[1]], mz, Z, "q4", "b4, born in Canada")
+    if (s[[2]] == "urb0") for (k in c("feduid", "id4")) { w <- fixest::wald(summary(m, cluster = X[[k]][obs(m)]), keep = ti, print = FALSE); kl <- c(feduid = "riding", id4 = "nearest-reserve")[[k]]
+      qy("10", paste0("Wald F, born in Canada x b4, ", kl, " clusters"), w$stat); qy("10", paste0("Wald df2, ", kl, " clusters"), w$df2); qy("10", paste0("Wald p, ", kl, " clusters"), w$p) } }
+  qy("10", "main respondents born in Canada", sum(X$born_canada == 1)); qy("10", "main respondents not born in Canada", sum(X$born_canada == 0))
+  qy("10", "ridings with at least one immigrant respondent", n_distinct(X$feduid[X$born_canada == 0]))
+  Y <- X %>% filter(!is.na(women)); YW <- Y %>% filter(prov %in% c(47, 48, 59)); Y$gap <- Y$priv3 - Y$women
+  mp <- fit("women", Y); ck4("10", "Placebo outcome: women exaggerate problems at work (national)", mp, Y); ck1("10", "Placebo outcome: women exaggerate problems at work (national)", mp, Y, label = "b1 (national)")
+  ck4("10", "Resentment on the placebo's respondents", fit("priv3", Y), Y); ck4("10", "Resentment minus placebo, same respondents", fit("gap", Y), Y, label = "difference in b4, resentment - placebo")
+  mpw <- fit("women", YW); ck1("10", "Placebo outcome, West", mpw, YW); ck4("10", "Placebo outcome, West", mpw, YW, label = "b4 (Western)")
+  qy("10", "placebo respondents", nrow(Y)); qy("10", "placebo mean", mean(Y$women)); qy("10", "placebo SD", sd(Y$women)); qy("10", "r(placebo, resentment)", cor(Y$women, Y$priv3))
+  # the placebo by region: does the lead pattern (t08) appear for a group unrelated to reserves?
+  Y$region <- rg(Y$prov)
+  for (y in c("women", "priv3", "gap")) slopes(y, Y, "q4", NULL, c(women = "Placebo outcome by region", priv3 = "Resentment by region, the placebo's respondents", gap = "Resentment minus placebo by region")[[y]], "10")
+  ck4("10", "Placebo outcome + riding census covariates", fit("women", Y, f_rhs(extra = cv)), Y); ck4("10", "Resentment minus placebo + riding census covariates", fit("gap", Y, f_rhs(extra = cv)), Y, label = "difference in b4, resentment - placebo")
+
+  # ---- Item 11 (fix 24, m11, M6): coding checks ----
+  dv <- zap_labels(readRDS("data-clean/ces2021_dv.rds")$cps21_vismin_4)
+  qy("11", "CES respondents before the exclusion", length(dv)); qy("11", "of these, selected 'Indigenous' (excluded)", sum(dv == 1)); qy("11", "left as non-Indigenous", sum(dv != 1)); stopifnot(sum(dv != 1) == nrow(ad))
+  it <- c(favors = "item 1 (special favours)", deserve = "item 2 (less than deserved)", colon = "item 3 (colonialism; French: social and economic conditions)")
+  for (lg in c("all", "English", "French")) { I <- X[if (lg == "all") rep(TRUE, nrow(X)) else X$lang == lg, names(it)]; f1 <- psych::fa(I, nfactors = 1, fm = "ml")
+    qy("11", paste0(lg, ": respondents"), nrow(I)); qy("11", paste0(lg, ": raw alpha"), psych::alpha(I)$total$raw_alpha); qy("11", paste0(lg, ": first eigenvalue"), f1$e.values[1]); qy("11", paste0(lg, ": second eigenvalue"), f1$e.values[2])
+    qy("11", paste0(lg, ": mean of the scale"), mean(rowMeans(I)))
+    for (k in names(it)) qy("11", paste0(lg, ": loading, ", it[[k]]), abs(f1$loadings[k, 1])) }
+  # attrition: staying for the PES on the two distances, CPS controls and province FE (logit)
+  cc <- setdiff(ctl, "urban"); S <- P %>% filter(complete.cases(across(all_of(cc))))
+  fl <- as.formula(paste("stay ~ q4 + q1 +", paste(cc, collapse = " + "), "| prov")); ml <- feglm(fl, S, family = binomial("logit"), cluster = ~feduid); stopifnot(nobs(ml) == nrow(S))
+  ck4("11", "Staying for the post-election wave (logit, log-odds)", ml, S, "q4", "log Q4 distance"); ck1("11", "Staying for the post-election wave (logit, log-odds)", ml, S, "q1", "log Q1 distance")
+  ph <- fitted(ml); ame <- mean(ph * (1 - ph)); qy("11", "respondents in the attrition model", nrow(S)); qy("11", "share who stayed", mean(S$stay)); qy("11", "ridings in the attrition model", n_distinct(S$feduid))
+  for (k in c("q4", "q1")) { qy("11", paste0("average marginal effect on staying, log ", toupper(k), " distance"), ame * coef(ml)[[k]])
+    qy("11", paste0("average marginal effect x interquartile range of log ", toupper(k), " distance"), ame * coef(ml)[[k]] * diff(quantile(S[[k]], c(.25, .75)))) }
+  # age and education as categories
+  Xc <- X %>% mutate(ageb = cut(age, c(17, 24, 34, 44, 54, 64, Inf)), edb = factor(educ)); XcW <- Xc %>% filter(prov %in% c(47, 48, 59)); stopifnot(!anyNA(Xc$ageb))
+  rc_ <- f_rhs(controls = c("ageb", "female", "edb", "born_canada", "urban"))
+  ck4("11", "M1, age in six bands and education in eleven categories", fit("priv3", Xc, rc_), Xc); ck1("11", "M2 (West), age in six bands and education in eleven categories", fit("priv3", XcW, rc_), XcW)
+  TT <- X$therm_raw[!is.na(X$therm_raw)]; stopifnot(length(TT) == nrow(therm)); qy("11", "thermometer respondents", length(TT)); qy("11", "thermometer: share at exactly 50", mean(TT == 50)); qy("11", "thermometer: share at 100", mean(TT == 100))
+  hp <- sort(table(TT), decreasing = TRUE); qy("11", "thermometer: most frequent value", as.numeric(names(hp)[1])); qy("11", "thermometer: second most frequent value", as.numeric(names(hp)[2])); qy("11", "thermometer: share at the second most frequent value", hp[[2]] / length(TT))
+  H <- X %>% filter(!is.na(therm_cold), therm_raw != 50); ck4("11", "M3 without the respondents at 50", fit("therm_cold", H), H, note = "conditions on the outcome: a look at the heap, not an estimate of b4")
+
+  # ---- assemble, rules for information, write ----
+  K <- bind_rows(CK); K$rule <- NA_character_; pr <- grepl("Placebo|thermometer|M3|Staying", K$spec)
+  a <- K$term %in% c("b4") & !pr; K$rule[a] <- mapply(rule_b4, K$lo95[a], K$hi95[a], K$lo90[a], K$hi90[a]); b <- K$term == "b1" & !pr; K$rule[b] <- mapply(rule_b1, K$lo95[b], K$hi95[b])
+  K <- K %>% select(item, spec, term, b, se, p, lo95, hi95, lo90, hi90, N, ridings, cluster, clusters, rule, note); Q <- bind_rows(QY); stopifnot(!anyNA(Q$value), !anyNA(K$b), !anyNA(K$se))
+  op <- options(width = 250)
+  print(K %>% mutate(across(c(b, se, lo95, hi95, lo90, hi90), ~round(.x, 4)), p = signif(p, 3)), row.names = FALSE); print(Q %>% mutate(value = signif(value, 5)), row.names = FALSE); options(op)
+  write.csv(K, file.path(tab, "t09_remaining_checks.csv"), row.names = FALSE); write.csv(Q, file.path(tab, "t10_remaining_quantities.csv"), row.names = FALSE)
+  cat("Self-checks passed: M1 under both clusterings = t01 and t07; row 11 = t04; the controls' parts add up to the change in b4; the reversed nativity dummy gives the same fit.\n")
 })
 
 # ---- 10. Figures (grayscale, style of u01-u12) ------------------------------------------------------------

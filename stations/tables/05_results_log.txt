@@ -768,6 +768,732 @@ MDE with reserve-clustered SEs (log only): b4 (M1) 0.0336 df 85 ; b1 (M2, West) 
     8                                                                            West b1 90% CI, upper  2.4488e-02
     8                                                           West b1 90% CI inside +-.027 (1 = yes)  1.0000e+00
 Self-checks passed: row 4 refit = t04 row 4; the region model's two parametrisations fit identically and the Wald F matches by hand; reserve-clustered fits have M1's and M2's coefficients; the West code without Manitoba = M2; quasi-demeaning reproduces lmer's fixed effects.
+
+========== Remaining checks of station 8 (2026-12-15, batch 5) ==========
+The variable 'edb11' has been removed because of collinearity (see $collin.var).
+ item                                                              spec                                          term       b     se        p    lo95    hi95    lo90    hi90     N ridings                    cluster clusters
+    0                                                 M1, for reference                                            b4 -0.0106 0.0077 1.69e-01 -0.0258  0.0045 -0.0233  0.0021 12990     334                     riding      334
+    0                                                 M1, for reference                                            b4 -0.0106 0.0118 3.73e-01 -0.0341  0.0129 -0.0303  0.0091 12990     334 nearest well-off community       86
+    0                                          M2 (West), for reference                                            b1  0.0068 0.0107 5.27e-01 -0.0144  0.0279 -0.0109  0.0245  3255      90                     riding       90
+    0                                          M2 (West), for reference                                            b1  0.0068 0.0140 6.32e-01 -0.0218  0.0354 -0.0170  0.0305  3255      90     nearest poor community       30
+    9                                              No controls (row 11)                                            b4 -0.0033 0.0083 6.94e-01 -0.0195  0.0130 -0.0169  0.0104 12990     334                     riding      334
+    9                                              No controls (row 11)                                            b4 -0.0033 0.0130 8.02e-01 -0.0290  0.0225 -0.0248  0.0183 12990     334 nearest well-off community       86
+    9                                                 Row 11 + age only                                            b4 -0.0052 0.0078 5.06e-01 -0.0205  0.0101 -0.0180  0.0076 12990     334                     riding      334
+    9                                                    M1 without age                                            b4 -0.0095 0.0081 2.38e-01 -0.0254  0.0063 -0.0228  0.0038 12990     334                     riding      334
+    9                                              Row 11 + female only                                            b4 -0.0034 0.0086 6.92e-01 -0.0202  0.0134 -0.0175  0.0107 12990     334                     riding      334
+    9                                                 M1 without female                                            b4 -0.0108 0.0074 1.44e-01 -0.0254  0.0037 -0.0230  0.0014 12990     334                     riding      334
+    9                                                Row 11 + educ only                                            b4 -0.0039 0.0079 6.18e-01 -0.0194  0.0115 -0.0169  0.0090 12990     334                     riding      334
+    9                                                   M1 without educ                                            b4 -0.0112 0.0078 1.54e-01 -0.0266  0.0042 -0.0241  0.0017 12990     334                     riding      334
+    9                                         Row 11 + born_canada only                                            b4 -0.0033 0.0083 6.94e-01 -0.0195  0.0130 -0.0169  0.0104 12990     334                     riding      334
+    9                                            M1 without born_canada                                            b4 -0.0104 0.0076 1.74e-01 -0.0255  0.0046 -0.0230  0.0022 12990     334                     riding      334
+    9                                               Row 11 + urban only                                            b4 -0.0100 0.0079 2.07e-01 -0.0255  0.0056 -0.0230  0.0031 12990     334                     riding      334
+    9                                                  M1 without urban                                            b4 -0.0055 0.0078 4.80e-01 -0.0208  0.0098 -0.0183  0.0073 12990     334                     riding      334
+    9                                     M1 + riding census covariates                                            b4 -0.0193 0.0060 1.55e-03 -0.0312 -0.0074 -0.0292 -0.0093 12990     334                     riding      334
+    9                                     M1 + riding census covariates                                            b4 -0.0193 0.0089 3.40e-02 -0.0371 -0.0015 -0.0341 -0.0044 12990     334 nearest well-off community       86
+    9                                     M1 + riding census covariates                                            b1  0.0035 0.0067 6.08e-01 -0.0098  0.0167 -0.0076  0.0146 12990     334                     riding      334
+    9                                     M1 + riding census covariates                                      indshare -0.0006 0.1061 9.95e-01 -0.2094  0.2081 -0.1757  0.1744 12990     334                     riding      334
+    9                                     M1 + riding census covariates                                       logdens -0.0151 0.0019 2.79e-14 -0.0189 -0.0114 -0.0183 -0.0120 12990     334                     riding      334
+    9                                     M1 + riding census covariates                                        loginc  0.0647 0.0205 1.77e-03  0.0243  0.1050  0.0308  0.0985 12990     334                     riding      334
+    9                              M2 (West) + riding census covariates                                            b1  0.0059 0.0107 5.84e-01 -0.0154  0.0272 -0.0119  0.0237  3255      90                     riding       90
+    9                              M2 (West) + riding census covariates                                            b1  0.0059 0.0137 6.70e-01 -0.0221  0.0338 -0.0173  0.0291  3255      90     nearest poor community       30
+    9                              M2 (West) + riding census covariates                                  b4 (Western)  0.0102 0.0153 5.06e-01 -0.0202  0.0406 -0.0152  0.0356  3255      90                     riding       90
+    9                              M2 (West) + riding census covariates                                  b4 (Western)  0.0102 0.0131 4.43e-01 -0.0165  0.0369 -0.0120  0.0324  3255      90 nearest well-off community       33
+    9                                                M1 + indshare only                                            b4 -0.0135 0.0071 5.86e-02 -0.0276  0.0005 -0.0253 -0.0018 12990     334                     riding      334
+    9                                                M1 + indshare only                                            b4 -0.0135 0.0110 2.23e-01 -0.0355  0.0084 -0.0319  0.0048 12990     334 nearest well-off community       86
+    9                                                 M1 + logdens only                                            b4 -0.0200 0.0062 1.40e-03 -0.0322 -0.0078 -0.0303 -0.0098 12990     334                     riding      334
+    9                                                 M1 + logdens only                                            b4 -0.0200 0.0093 3.43e-02 -0.0385 -0.0015 -0.0355 -0.0045 12990     334 nearest well-off community       86
+    9                                                  M1 + loginc only                                            b4 -0.0100 0.0074 1.74e-01 -0.0245  0.0045 -0.0222  0.0021 12990     334                     riding      334
+    9                                                  M1 + loginc only                                            b4 -0.0100 0.0114 3.79e-01 -0.0326  0.0125 -0.0289  0.0089 12990     334 nearest well-off community       86
+    9                     M1 + riding census covariates by region, main                                  b4, Atlantic -0.0209 0.0157 1.83e-01 -0.0518  0.0099 -0.0468  0.0049 12990     334                     riding      334
+    9                     M1 + riding census covariates by region, main                                  b4, Atlantic -0.0209 0.0086 1.72e-02 -0.0381 -0.0038 -0.0353 -0.0066 12990     334 nearest well-off community       86
+    9                     M1 + riding census covariates by region, main                                    b4, Quebec -0.0425 0.0055 1.85e-13 -0.0534 -0.0316 -0.0516 -0.0334 12990     334                     riding      334
+    9                     M1 + riding census covariates by region, main                                    b4, Quebec -0.0425 0.0043 5.66e-16 -0.0509 -0.0340 -0.0496 -0.0354 12990     334 nearest well-off community       86
+    9                     M1 + riding census covariates by region, main                                   b4, Ontario  0.0040 0.0101 6.94e-01 -0.0159  0.0238 -0.0127  0.0206 12990     334                     riding      334
+    9                     M1 + riding census covariates by region, main                                   b4, Ontario  0.0040 0.0110 7.19e-01 -0.0179  0.0259 -0.0143  0.0223 12990     334 nearest well-off community       86
+    9                     M1 + riding census covariates by region, main                                  b4, Prairies -0.0091 0.0101 3.68e-01 -0.0291  0.0108 -0.0259  0.0076 12990     334                     riding      334
+    9                     M1 + riding census covariates by region, main                                  b4, Prairies -0.0091 0.0075 2.27e-01 -0.0241  0.0058 -0.0216  0.0034 12990     334 nearest well-off community       86
+    9                     M1 + riding census covariates by region, main                                        b4, BC  0.0047 0.0094 6.19e-01 -0.0137  0.0230 -0.0108  0.0201 12990     334                     riding      334
+    9                     M1 + riding census covariates by region, main                                        b4, BC  0.0047 0.0087 5.93e-01 -0.0126  0.0219 -0.0098  0.0191 12990     334 nearest well-off community       86
+    9                   M1 + riding census covariates, without Montreal                                            b4 -0.0148 0.0056 9.00e-03 -0.0259 -0.0037 -0.0241 -0.0055 11109     300                     riding      300
+    9                   M1 + riding census covariates, without Montreal                                            b4 -0.0148 0.0076 5.37e-02 -0.0298  0.0002 -0.0274 -0.0022 11109     300 nearest well-off community       86
+    9         M1 + riding census covariates by region, without Montreal                                  b4, Atlantic -0.0195 0.0156 2.13e-01 -0.0501  0.0112 -0.0452  0.0063 11109     300                     riding      300
+    9         M1 + riding census covariates by region, without Montreal                                  b4, Atlantic -0.0195 0.0090 3.27e-02 -0.0373 -0.0016 -0.0344 -0.0046 11109     300 nearest well-off community       86
+    9         M1 + riding census covariates by region, without Montreal                                    b4, Quebec -0.0392 0.0063 1.44e-09 -0.0515 -0.0268 -0.0495 -0.0288 11109     300                     riding      300
+    9         M1 + riding census covariates by region, without Montreal                                    b4, Quebec -0.0392 0.0066 6.65e-08 -0.0523 -0.0260 -0.0502 -0.0282 11109     300 nearest well-off community       86
+    9         M1 + riding census covariates by region, without Montreal                                   b4, Ontario  0.0024 0.0101 8.14e-01 -0.0176  0.0223 -0.0143  0.0191 11109     300                     riding      300
+    9         M1 + riding census covariates by region, without Montreal                                   b4, Ontario  0.0024 0.0111 8.30e-01 -0.0198  0.0245 -0.0161  0.0209 11109     300 nearest well-off community       86
+    9         M1 + riding census covariates by region, without Montreal                                  b4, Prairies -0.0060 0.0104 5.63e-01 -0.0264  0.0144 -0.0231  0.0111 11109     300                     riding      300
+    9         M1 + riding census covariates by region, without Montreal                                  b4, Prairies -0.0060 0.0083 4.73e-01 -0.0226  0.0106 -0.0199  0.0079 11109     300 nearest well-off community       86
+    9         M1 + riding census covariates by region, without Montreal                                        b4, BC  0.0081 0.0095 3.94e-01 -0.0105  0.0267 -0.0075  0.0237 11109     300                     riding      300
+    9         M1 + riding census covariates by region, without Montreal                                        b4, BC  0.0081 0.0092 3.81e-01 -0.0101  0.0263 -0.0072  0.0233 11109     300 nearest well-off community       86
+    9                         M1 + riding census covariates, scenario A                                            b4 -0.0077 0.0066 2.41e-01 -0.0207  0.0052 -0.0186  0.0031 12990     334                     riding      334
+    9                         M1 + riding census covariates, scenario A                                            b4 -0.0077 0.0093 4.07e-01 -0.0262  0.0107 -0.0232  0.0077 12990     334 nearest well-off community       90
+    9               M1 + riding census covariates by region, scenario A                                  b4, Atlantic -0.0217 0.0158 1.70e-01 -0.0527  0.0094 -0.0477  0.0044 12990     334                     riding      334
+    9               M1 + riding census covariates by region, scenario A                                  b4, Atlantic -0.0217 0.0086 1.34e-02 -0.0388 -0.0046 -0.0360 -0.0074 12990     334 nearest well-off community       90
+    9               M1 + riding census covariates by region, scenario A                                    b4, Quebec -0.0175 0.0117 1.36e-01 -0.0406  0.0056 -0.0369  0.0018 12990     334                     riding      334
+    9               M1 + riding census covariates by region, scenario A                                    b4, Quebec -0.0175 0.0180 3.33e-01 -0.0533  0.0183 -0.0475  0.0124 12990     334 nearest well-off community       90
+    9               M1 + riding census covariates by region, scenario A                                   b4, Ontario  0.0050 0.0101 6.18e-01 -0.0148  0.0249 -0.0116  0.0217 12990     334                     riding      334
+    9               M1 + riding census covariates by region, scenario A                                   b4, Ontario  0.0050 0.0110 6.49e-01 -0.0169  0.0270 -0.0133  0.0234 12990     334 nearest well-off community       90
+    9               M1 + riding census covariates by region, scenario A                                  b4, Prairies -0.0081 0.0095 3.90e-01 -0.0268  0.0105 -0.0238  0.0075 12990     334                     riding      334
+    9               M1 + riding census covariates by region, scenario A                                  b4, Prairies -0.0081 0.0095 3.94e-01 -0.0271  0.0108 -0.0240  0.0077 12990     334 nearest well-off community       90
+    9               M1 + riding census covariates by region, scenario A                                        b4, BC  0.0021 0.0095 8.21e-01 -0.0165  0.0208 -0.0135  0.0178 12990     334                     riding      334
+    9               M1 + riding census covariates by region, scenario A                                        b4, BC  0.0021 0.0094 8.21e-01 -0.0166  0.0209 -0.0136  0.0179 12990     334 nearest well-off community       90
+    9                                     M1 + indshare only, by region                                  b4, Atlantic -0.0141 0.0146 3.37e-01 -0.0428  0.0147 -0.0382  0.0101 12990     334                     riding      334
+    9                                     M1 + indshare only, by region                                  b4, Atlantic -0.0141 0.0086 1.07e-01 -0.0312  0.0031 -0.0284  0.0003 12990     334 nearest well-off community       86
+    9                                     M1 + indshare only, by region                                    b4, Quebec -0.0413 0.0062 1.22e-10 -0.0536 -0.0291 -0.0516 -0.0311 12990     334                     riding      334
+    9                                     M1 + indshare only, by region                                    b4, Quebec -0.0413 0.0066 1.55e-08 -0.0545 -0.0282 -0.0523 -0.0303 12990     334 nearest well-off community       86
+    9                                     M1 + indshare only, by region                                   b4, Ontario -0.0027 0.0103 7.90e-01 -0.0229  0.0175 -0.0197  0.0142 12990     334                     riding      334
+    9                                     M1 + indshare only, by region                                   b4, Ontario -0.0027 0.0146 8.52e-01 -0.0317  0.0262 -0.0270  0.0215 12990     334 nearest well-off community       86
+    9                                     M1 + indshare only, by region                                  b4, Prairies  0.0107 0.0105 3.09e-01 -0.0100  0.0313 -0.0066  0.0280 12990     334                     riding      334
+    9                                     M1 + indshare only, by region                                  b4, Prairies  0.0107 0.0077 1.68e-01 -0.0046  0.0260 -0.0021  0.0235 12990     334 nearest well-off community       86
+    9                                     M1 + indshare only, by region                                        b4, BC  0.0239 0.0102 2.04e-02  0.0037  0.0440  0.0070  0.0408 12990     334                     riding      334
+    9                                     M1 + indshare only, by region                                        b4, BC  0.0239 0.0098 1.71e-02  0.0044  0.0434  0.0075  0.0402 12990     334 nearest well-off community       86
+    9                                      M1 + logdens only, by region                                  b4, Atlantic -0.0218 0.0152 1.52e-01 -0.0518  0.0081 -0.0469  0.0032 12990     334                     riding      334
+    9                                      M1 + logdens only, by region                                  b4, Atlantic -0.0218 0.0077 5.42e-03 -0.0371 -0.0066 -0.0346 -0.0091 12990     334 nearest well-off community       86
+    9                                      M1 + logdens only, by region                                    b4, Quebec -0.0435 0.0055 3.91e-14 -0.0543 -0.0327 -0.0526 -0.0344 12990     334                     riding      334
+    9                                      M1 + logdens only, by region                                    b4, Quebec -0.0435 0.0045 1.54e-15 -0.0524 -0.0347 -0.0509 -0.0361 12990     334 nearest well-off community       86
+    9                                      M1 + logdens only, by region                                   b4, Ontario  0.0054 0.0098 5.84e-01 -0.0140  0.0247 -0.0108  0.0216 12990     334                     riding      334
+    9                                      M1 + logdens only, by region                                   b4, Ontario  0.0054 0.0119 6.52e-01 -0.0183  0.0290 -0.0144  0.0252 12990     334 nearest well-off community       86
+    9                                      M1 + logdens only, by region                                  b4, Prairies -0.0108 0.0100 2.84e-01 -0.0305  0.0090 -0.0273  0.0058 12990     334                     riding      334
+    9                                      M1 + logdens only, by region                                  b4, Prairies -0.0108 0.0076 1.62e-01 -0.0259  0.0044 -0.0234  0.0019 12990     334 nearest well-off community       86
+    9                                      M1 + logdens only, by region                                        b4, BC  0.0018 0.0093 8.47e-01 -0.0166  0.0202 -0.0136  0.0172 12990     334                     riding      334
+    9                                      M1 + logdens only, by region                                        b4, BC  0.0018 0.0086 8.35e-01 -0.0154  0.0190 -0.0125  0.0162 12990     334 nearest well-off community       86
+    9                                       M1 + loginc only, by region                                  b4, Atlantic -0.0133 0.0158 4.00e-01 -0.0444  0.0177 -0.0394  0.0127 12990     334                     riding      334
+    9                                       M1 + loginc only, by region                                  b4, Atlantic -0.0133 0.0107 2.18e-01 -0.0347  0.0080 -0.0312  0.0045 12990     334 nearest well-off community       86
+    9                                       M1 + loginc only, by region                                    b4, Quebec -0.0398 0.0065 2.30e-09 -0.0525 -0.0270 -0.0505 -0.0291 12990     334                     riding      334
+    9                                       M1 + loginc only, by region                                    b4, Quebec -0.0398 0.0068 8.55e-08 -0.0533 -0.0263 -0.0511 -0.0285 12990     334 nearest well-off community       86
+    9                                       M1 + loginc only, by region                                   b4, Ontario -0.0048 0.0111 6.66e-01 -0.0267  0.0171 -0.0231  0.0135 12990     334                     riding      334
+    9                                       M1 + loginc only, by region                                   b4, Ontario -0.0048 0.0134 7.21e-01 -0.0314  0.0218 -0.0271  0.0175 12990     334 nearest well-off community       86
+    9                                       M1 + loginc only, by region                                  b4, Prairies  0.0154 0.0104 1.40e-01 -0.0051  0.0359 -0.0018  0.0326 12990     334                     riding      334
+    9                                       M1 + loginc only, by region                                  b4, Prairies  0.0154 0.0072 3.51e-02  0.0011  0.0297  0.0034  0.0274 12990     334 nearest well-off community       86
+    9                                       M1 + loginc only, by region                                        b4, BC  0.0341 0.0090 1.89e-04  0.0163  0.0518  0.0192  0.0489 12990     334                     riding      334
+    9                                       M1 + loginc only, by region                                        b4, BC  0.0341 0.0089 2.64e-04  0.0163  0.0518  0.0192  0.0489 12990     334 nearest well-off community       86
+    9                                             British Columbia only                                        b4, BC  0.0406 0.0125 2.25e-03  0.0155  0.0658  0.0197  0.0616  1415      42                     riding       42
+    9                                             British Columbia only                                        b4, BC  0.0406 0.0123 3.07e-03  0.0152  0.0661  0.0195  0.0618  1415      42 nearest well-off community       25
+    9                                   British Columbia only + logdens                                        b4, BC  0.0479 0.0186 1.37e-02  0.0103  0.0854  0.0166  0.0791  1415      42                     riding       42
+    9                                   British Columbia only + logdens                                        b4, BC  0.0479 0.0137 1.87e-03  0.0196  0.0761  0.0244  0.0713  1415      42 nearest well-off community       25
+    9                                   British Columbia only + logdens                               log density, BC  0.0034 0.0072 6.38e-01 -0.0111  0.0178 -0.0087  0.0154  1415      42                     riding       42
+    9                                   British Columbia only + logdens                               log density, BC  0.0034 0.0057 5.57e-01 -0.0084  0.0151 -0.0063  0.0131  1415      42 nearest well-off community       25
+    9                 British Columbia only + indshare, logdens, loginc                                        b4, BC  0.0490 0.0179 9.13e-03  0.0128  0.0851  0.0189  0.0791  1415      42                     riding       42
+    9                 British Columbia only + indshare, logdens, loginc                                        b4, BC  0.0490 0.0129 9.09e-04  0.0223  0.0757  0.0268  0.0711  1415      42 nearest well-off community       25
+    9                 British Columbia only + indshare, logdens, loginc                               log density, BC  0.0039 0.0083 6.42e-01 -0.0128  0.0206 -0.0101  0.0178  1415      42                     riding       42
+    9                 British Columbia only + indshare, logdens, loginc                               log density, BC  0.0039 0.0074 6.05e-01 -0.0114  0.0191 -0.0087  0.0165  1415      42 nearest well-off community       25
+    9             M1 + census covariates, density slope by region, main                                            b4 -0.0208 0.0069 2.61e-03 -0.0343 -0.0073 -0.0321 -0.0095 12990     334                     riding      334
+    9             M1 + census covariates, density slope by region, main                                            b4 -0.0208 0.0101 4.29e-02 -0.0410 -0.0007 -0.0377 -0.0040 12990     334 nearest well-off community       86
+    9             M1 + census covariates, density slope by region, main                         log density, Atlantic -0.0095 0.0053 7.42e-02 -0.0199  0.0009 -0.0182 -0.0007 12990     334                     riding      334
+    9             M1 + census covariates, density slope by region, main                           log density, Quebec -0.0158 0.0026 3.84e-09 -0.0209 -0.0107 -0.0201 -0.0115 12990     334                     riding      334
+    9             M1 + census covariates, density slope by region, main                          log density, Ontario -0.0136 0.0028 1.59e-06 -0.0191 -0.0081 -0.0182 -0.0090 12990     334                     riding      334
+    9             M1 + census covariates, density slope by region, main                         log density, Prairies -0.0157 0.0034 4.16e-06 -0.0223 -0.0091 -0.0213 -0.0102 12990     334                     riding      334
+    9             M1 + census covariates, density slope by region, main                               log density, BC -0.0178 0.0045 8.26e-05 -0.0265 -0.0090 -0.0251 -0.0104 12990     334                     riding      334
+    9                    Regional b4 with regional density slopes, main                                  b4, Atlantic -0.0161 0.0155 3.01e-01 -0.0467  0.0145 -0.0417  0.0095 12990     334                     riding      334
+    9                    Regional b4 with regional density slopes, main                                  b4, Atlantic -0.0161 0.0097 1.02e-01 -0.0354  0.0033 -0.0323  0.0001 12990     334 nearest well-off community       86
+    9                    Regional b4 with regional density slopes, main                                    b4, Quebec -0.0432 0.0054 3.14e-14 -0.0539 -0.0325 -0.0522 -0.0342 12990     334                     riding      334
+    9                    Regional b4 with regional density slopes, main                                    b4, Quebec -0.0432 0.0035 1.65e-20 -0.0502 -0.0362 -0.0491 -0.0374 12990     334 nearest well-off community       86
+    9                    Regional b4 with regional density slopes, main                                   b4, Ontario  0.0058 0.0101 5.69e-01 -0.0142  0.0257 -0.0109  0.0225 12990     334                     riding      334
+    9                    Regional b4 with regional density slopes, main                                   b4, Ontario  0.0058 0.0107 5.92e-01 -0.0155  0.0271 -0.0121  0.0236 12990     334 nearest well-off community       86
+    9                    Regional b4 with regional density slopes, main                                  b4, Prairies -0.0059 0.0142 6.78e-01 -0.0339  0.0221 -0.0294  0.0176 12990     334                     riding      334
+    9                    Regional b4 with regional density slopes, main                                  b4, Prairies -0.0059 0.0100 5.55e-01 -0.0257  0.0139 -0.0225  0.0107 12990     334 nearest well-off community       86
+    9                    Regional b4 with regional density slopes, main                                        b4, BC  0.0477 0.0191 1.32e-02  0.0101  0.0853  0.0161  0.0792 12990     334                     riding      334
+    9                    Regional b4 with regional density slopes, main                                        b4, BC  0.0477 0.0156 3.00e-03  0.0167  0.0787  0.0217  0.0736 12990     334 nearest well-off community       86
+    9 M1 + census covariates, density slope by region, without Montreal                                            b4 -0.0118 0.0063 6.15e-02 -0.0242  0.0006 -0.0222 -0.0014 11109     300                     riding      300
+    9 M1 + census covariates, density slope by region, without Montreal                                            b4 -0.0118 0.0072 1.06e-01 -0.0262  0.0026 -0.0238  0.0002 11109     300 nearest well-off community       86
+    9        Regional b4 with regional density slopes, without Montreal                                  b4, Atlantic -0.0160 0.0155 3.03e-01 -0.0465  0.0145 -0.0416  0.0096 11109     300                     riding      300
+    9        Regional b4 with regional density slopes, without Montreal                                  b4, Atlantic -0.0160 0.0097 1.02e-01 -0.0353  0.0033 -0.0321  0.0001 11109     300 nearest well-off community       86
+    9        Regional b4 with regional density slopes, without Montreal                                    b4, Quebec -0.0411 0.0065 7.84e-10 -0.0539 -0.0284 -0.0518 -0.0305 11109     300                     riding      300
+    9        Regional b4 with regional density slopes, without Montreal                                    b4, Quebec -0.0411 0.0059 6.12e-10 -0.0529 -0.0294 -0.0509 -0.0313 11109     300 nearest well-off community       86
+    9        Regional b4 with regional density slopes, without Montreal                                   b4, Ontario  0.0060 0.0102 5.57e-01 -0.0140  0.0260 -0.0108  0.0228 11109     300                     riding      300
+    9        Regional b4 with regional density slopes, without Montreal                                   b4, Ontario  0.0060 0.0108 5.81e-01 -0.0155  0.0274 -0.0120  0.0239 11109     300 nearest well-off community       86
+    9        Regional b4 with regional density slopes, without Montreal                                  b4, Prairies -0.0061 0.0142 6.68e-01 -0.0342  0.0219 -0.0296  0.0174 11109     300                     riding      300
+    9        Regional b4 with regional density slopes, without Montreal                                  b4, Prairies -0.0061 0.0100 5.43e-01 -0.0261  0.0138 -0.0228  0.0106 11109     300 nearest well-off community       86
+    9        Regional b4 with regional density slopes, without Montreal                                        b4, BC  0.0471 0.0191 1.41e-02  0.0096  0.0847  0.0156  0.0786 11109     300                     riding      300
+    9        Regional b4 with regional density slopes, without Montreal                                        b4, BC  0.0471 0.0157 3.47e-03  0.0160  0.0783  0.0211  0.0732 11109     300 nearest well-off community       86
+    9       M1 + census covariates, density slope by region, scenario A                                            b4 -0.0089 0.0079 2.61e-01 -0.0245  0.0066 -0.0219  0.0041 12990     334                     riding      334
+    9       M1 + census covariates, density slope by region, scenario A                                            b4 -0.0089 0.0108 4.10e-01 -0.0303  0.0125 -0.0268  0.0090 12990     334 nearest well-off community       90
+    9              Regional b4 with regional density slopes, scenario A                                  b4, Atlantic -0.0161 0.0155 3.01e-01 -0.0466  0.0144 -0.0417  0.0095 12990     334                     riding      334
+    9              Regional b4 with regional density slopes, scenario A                                  b4, Atlantic -0.0161 0.0097 1.02e-01 -0.0354  0.0033 -0.0323  0.0001 12990     334 nearest well-off community       90
+    9              Regional b4 with regional density slopes, scenario A                                    b4, Quebec -0.0312 0.0131 1.79e-02 -0.0569 -0.0054 -0.0528 -0.0096 12990     334                     riding      334
+    9              Regional b4 with regional density slopes, scenario A                                    b4, Quebec -0.0312 0.0198 1.18e-01 -0.0704  0.0081 -0.0640  0.0017 12990     334 nearest well-off community       90
+    9              Regional b4 with regional density slopes, scenario A                                   b4, Ontario  0.0062 0.0100 5.41e-01 -0.0136  0.0259 -0.0104  0.0227 12990     334                     riding      334
+    9              Regional b4 with regional density slopes, scenario A                                   b4, Ontario  0.0062 0.0106 5.65e-01 -0.0150  0.0273 -0.0115  0.0239 12990     334 nearest well-off community       90
+    9              Regional b4 with regional density slopes, scenario A                                  b4, Prairies -0.0012 0.0114 9.16e-01 -0.0237  0.0213 -0.0201  0.0177 12990     334                     riding      334
+    9              Regional b4 with regional density slopes, scenario A                                  b4, Prairies -0.0012 0.0103 9.07e-01 -0.0216  0.0192 -0.0183  0.0159 12990     334 nearest well-off community       90
+    9              Regional b4 with regional density slopes, scenario A                                        b4, BC  0.0479 0.0191 1.25e-02  0.0104  0.0853  0.0164  0.0793 12990     334                     riding      334
+    9              Regional b4 with regional density slopes, scenario A                                        b4, BC  0.0479 0.0155 2.66e-03  0.0171  0.0786  0.0221  0.0736 12990     334 nearest well-off community       90
+    9                  M2 (West) + riding census covariates, scenario A                                  b4 (Western)  0.0123 0.0117 2.97e-01 -0.0110  0.0356 -0.0072  0.0318  3255      90                     riding       90
+    9                  M2 (West) + riding census covariates, scenario A                                  b4 (Western)  0.0123 0.0107 2.61e-01 -0.0096  0.0341 -0.0059  0.0305  3255      90 nearest well-off community       35
+    9                                  Row 4 + riding census covariates                                            b4 -0.0241 0.0071 8.06e-04 -0.0381 -0.0101 -0.0358 -0.0123 12990     334                     riding      334
+    9                                  Row 4 + riding census covariates                                            b4 -0.0241 0.0104 2.35e-02 -0.0448 -0.0033 -0.0414 -0.0067 12990     334 nearest well-off community       86
+    9                                  Row 4 + riding census covariates                         nearest reserve (any)  0.0078 0.0061 2.02e-01 -0.0042  0.0199 -0.0023  0.0179 12990     334                     riding      334
+   10                                               M1 x born in Canada                                b4, immigrants -0.0088 0.0094 3.50e-01 -0.0274  0.0097 -0.0244  0.0067 12990     334                     riding      334
+   10                                               M1 x born in Canada                                b4, immigrants -0.0088 0.0116 4.50e-01 -0.0320  0.0143 -0.0282  0.0105 12990     334 nearest well-off community       86
+   10                                               M1 x born in Canada difference in b4, born in Canada - immigrants -0.0020 0.0094 8.30e-01 -0.0206  0.0165 -0.0176  0.0135 12990     334                     riding      334
+   10                                               M1 x born in Canada difference in b4, born in Canada - immigrants -0.0020 0.0107 8.50e-01 -0.0233  0.0192 -0.0198  0.0157 12990     334 nearest well-off community       86
+   10                                               M1 x born in Canada                            b4, born in Canada -0.0109 0.0081 1.81e-01 -0.0268  0.0051 -0.0242  0.0025 12990     334                     riding      334
+   10                                               M1 x born in Canada                            b4, born in Canada -0.0109 0.0124 3.84e-01 -0.0355  0.0138 -0.0315  0.0098 12990     334 nearest well-off community       86
+   10                    M1 x born in Canada, both distances interacted                                b4, immigrants -0.0159 0.0102 1.19e-01 -0.0360  0.0041 -0.0328  0.0009 12990     334                     riding      334
+   10                    M1 x born in Canada, both distances interacted                                b4, immigrants -0.0159 0.0132 2.32e-01 -0.0422  0.0104 -0.0379  0.0061 12990     334 nearest well-off community       86
+   10                    M1 x born in Canada, both distances interacted difference in b4, born in Canada - immigrants  0.0055 0.0105 6.03e-01 -0.0152  0.0261 -0.0119  0.0228 12990     334                     riding      334
+   10                    M1 x born in Canada, both distances interacted difference in b4, born in Canada - immigrants  0.0055 0.0120 6.49e-01 -0.0183  0.0293 -0.0145  0.0254 12990     334 nearest well-off community       86
+   10                    M1 x born in Canada, both distances interacted                            b4, born in Canada -0.0105 0.0082 2.01e-01 -0.0265  0.0056 -0.0239  0.0030 12990     334                     riding      334
+   10                    M1 x born in Canada, both distances interacted                            b4, born in Canada -0.0105 0.0124 4.03e-01 -0.0352  0.0143 -0.0312  0.0102 12990     334 nearest well-off community       86
+   10     Placebo outcome: women exaggerate problems at work (national)                                            b4 -0.0044 0.0041 2.84e-01 -0.0125  0.0037 -0.0112  0.0024 12663     334                     riding      334
+   10     Placebo outcome: women exaggerate problems at work (national)                                            b4 -0.0044 0.0065 5.01e-01 -0.0173  0.0085 -0.0152  0.0064 12663     334 nearest well-off community       86
+   10     Placebo outcome: women exaggerate problems at work (national)                                 b1 (national)  0.0073 0.0052 1.64e-01 -0.0030  0.0175 -0.0013  0.0158 12663     334                     riding      334
+   10     Placebo outcome: women exaggerate problems at work (national)                                 b1 (national)  0.0073 0.0046 1.21e-01 -0.0020  0.0165 -0.0004  0.0150 12663     334     nearest poor community       48
+   10                           Resentment on the placebo's respondents                                            b4 -0.0095 0.0079 2.29e-01 -0.0251  0.0060 -0.0225  0.0035 12663     334                     riding      334
+   10                           Resentment on the placebo's respondents                                            b4 -0.0095 0.0122 4.37e-01 -0.0337  0.0147 -0.0298  0.0107 12663     334 nearest well-off community       86
+   10                        Resentment minus placebo, same respondents        difference in b4, resentment - placebo -0.0051 0.0059 3.85e-01 -0.0167  0.0065 -0.0148  0.0046 12663     334                     riding      334
+   10                        Resentment minus placebo, same respondents        difference in b4, resentment - placebo -0.0051 0.0072 4.81e-01 -0.0195  0.0093 -0.0171  0.0069 12663     334 nearest well-off community       86
+   10                                             Placebo outcome, West                                            b1 -0.0006 0.0081 9.42e-01 -0.0166  0.0154 -0.0140  0.0128  3163      90                     riding       90
+   10                                             Placebo outcome, West                                            b1 -0.0006 0.0079 9.41e-01 -0.0167  0.0155 -0.0139  0.0128  3163      90     nearest poor community       30
+   10                                             Placebo outcome, West                                  b4 (Western)  0.0070 0.0081 3.94e-01 -0.0092  0.0231 -0.0065  0.0205  3163      90                     riding       90
+   10                                             Placebo outcome, West                                  b4 (Western)  0.0070 0.0061 2.62e-01 -0.0055  0.0194 -0.0034  0.0173  3163      90 nearest well-off community       33
+   10                                         Placebo outcome by region                                  b4, Atlantic -0.0064 0.0104 5.39e-01 -0.0269  0.0141 -0.0236  0.0108 12663     334                     riding      334
+   10                                         Placebo outcome by region                                  b4, Atlantic -0.0064 0.0116 5.81e-01 -0.0294  0.0166 -0.0256  0.0128 12663     334 nearest well-off community       86
+   10                                         Placebo outcome by region                                    b4, Quebec -0.0188 0.0036 2.49e-07 -0.0258 -0.0118 -0.0247 -0.0129 12663     334                     riding      334
+   10                                         Placebo outcome by region                                    b4, Quebec -0.0188 0.0038 3.41e-06 -0.0263 -0.0113 -0.0251 -0.0125 12663     334 nearest well-off community       86
+   10                                         Placebo outcome by region                                   b4, Ontario  0.0045 0.0090 6.22e-01 -0.0133  0.0222 -0.0105  0.0194 12663     334                     riding      334
+   10                                         Placebo outcome by region                                   b4, Ontario  0.0045 0.0124 7.20e-01 -0.0201  0.0290 -0.0161  0.0250 12663     334 nearest well-off community       86
+   10                                         Placebo outcome by region                                  b4, Prairies  0.0105 0.0085 2.15e-01 -0.0061  0.0272 -0.0034  0.0245 12663     334                     riding      334
+   10                                         Placebo outcome by region                                  b4, Prairies  0.0105 0.0049 3.48e-02  0.0008  0.0203  0.0024  0.0187 12663     334 nearest well-off community       86
+   10                                         Placebo outcome by region                                        b4, BC  0.0056 0.0095 5.57e-01 -0.0131  0.0242 -0.0100  0.0212 12663     334                     riding      334
+   10                                         Placebo outcome by region                                        b4, BC  0.0056 0.0107 6.03e-01 -0.0156  0.0267 -0.0122  0.0233 12663     334 nearest well-off community       86
+   10                   Resentment by region, the placebo's respondents                                  b4, Atlantic -0.0147 0.0157 3.49e-01 -0.0457  0.0162 -0.0407  0.0112 12663     334                     riding      334
+   10                   Resentment by region, the placebo's respondents                                  b4, Atlantic -0.0147 0.0087 9.44e-02 -0.0321  0.0026 -0.0292 -0.0002 12663     334 nearest well-off community       86
+   10                   Resentment by region, the placebo's respondents                                    b4, Quebec -0.0400 0.0069 1.26e-08 -0.0535 -0.0265 -0.0513 -0.0287 12663     334                     riding      334
+   10                   Resentment by region, the placebo's respondents                                    b4, Quebec -0.0400 0.0076 1.03e-06 -0.0551 -0.0249 -0.0526 -0.0274 12663     334 nearest well-off community       86
+   10                   Resentment by region, the placebo's respondents                                   b4, Ontario -0.0010 0.0117 9.30e-01 -0.0241  0.0220 -0.0204  0.0183 12663     334                     riding      334
+   10                   Resentment by region, the placebo's respondents                                   b4, Ontario -0.0010 0.0156 9.48e-01 -0.0321  0.0300 -0.0270  0.0250 12663     334 nearest well-off community       86
+   10                   Resentment by region, the placebo's respondents                                  b4, Prairies  0.0164 0.0104 1.14e-01 -0.0040  0.0368 -0.0007  0.0335 12663     334                     riding      334
+   10                   Resentment by region, the placebo's respondents                                  b4, Prairies  0.0164 0.0073 2.62e-02  0.0020  0.0309  0.0044  0.0285 12663     334 nearest well-off community       86
+   10                   Resentment by region, the placebo's respondents                                        b4, BC  0.0329 0.0097 8.15e-04  0.0138  0.0521  0.0169  0.0490 12663     334                     riding      334
+   10                   Resentment by region, the placebo's respondents                                        b4, BC  0.0329 0.0096 9.75e-04  0.0138  0.0521  0.0169  0.0490 12663     334 nearest well-off community       86
+   10                                Resentment minus placebo by region                                  b4, Atlantic -0.0083 0.0187 6.57e-01 -0.0452  0.0285 -0.0393  0.0226 12663     334                     riding      334
+   10                                Resentment minus placebo by region                                  b4, Atlantic -0.0083 0.0159 6.02e-01 -0.0400  0.0233 -0.0348  0.0182 12663     334 nearest well-off community       86
+   10                                Resentment minus placebo by region                                    b4, Quebec -0.0212 0.0065 1.21e-03 -0.0340 -0.0084 -0.0319 -0.0105 12663     334                     riding      334
+   10                                Resentment minus placebo by region                                    b4, Quebec -0.0212 0.0050 5.31e-05 -0.0311 -0.0113 -0.0295 -0.0129 12663     334 nearest well-off community       86
+   10                                Resentment minus placebo by region                                   b4, Ontario -0.0055 0.0114 6.32e-01 -0.0280  0.0170 -0.0243  0.0134 12663     334                     riding      334
+   10                                Resentment minus placebo by region                                   b4, Ontario -0.0055 0.0137 6.90e-01 -0.0328  0.0218 -0.0283  0.0173 12663     334 nearest well-off community       86
+   10                                Resentment minus placebo by region                                  b4, Prairies  0.0059 0.0104 5.72e-01 -0.0146  0.0264 -0.0113  0.0231 12663     334                     riding      334
+   10                                Resentment minus placebo by region                                  b4, Prairies  0.0059 0.0074 4.27e-01 -0.0088  0.0206 -0.0064  0.0182 12663     334 nearest well-off community       86
+   10                                Resentment minus placebo by region                                        b4, BC  0.0274 0.0101 7.05e-03  0.0075  0.0472  0.0107  0.0440 12663     334                     riding      334
+   10                                Resentment minus placebo by region                                        b4, BC  0.0274 0.0102 8.92e-03  0.0070  0.0477  0.0104  0.0444 12663     334 nearest well-off community       86
+   10                        Placebo outcome + riding census covariates                                            b4 -0.0051 0.0041 2.12e-01 -0.0131  0.0029 -0.0118  0.0016 12663     334                     riding      334
+   10                        Placebo outcome + riding census covariates                                            b4 -0.0051 0.0063 4.20e-01 -0.0176  0.0074 -0.0156  0.0054 12663     334 nearest well-off community       86
+   10               Resentment minus placebo + riding census covariates        difference in b4, resentment - placebo -0.0131 0.0046 4.60e-03 -0.0221 -0.0041 -0.0206 -0.0055 12663     334                     riding      334
+   10               Resentment minus placebo + riding census covariates        difference in b4, resentment - placebo -0.0131 0.0051 1.20e-02 -0.0232 -0.0030 -0.0216 -0.0046 12663     334 nearest well-off community       86
+   11              Staying for the post-election wave (logit, log-odds)                               log Q4 distance -0.0296 0.0320 3.56e-01 -0.0923  0.0332 -0.0822  0.0231 19856     335                     riding      335
+   11              Staying for the post-election wave (logit, log-odds)                               log Q4 distance -0.0296 0.0312 3.44e-01 -0.0908  0.0316 -0.0809  0.0218 19856     335 nearest well-off community       86
+   11              Staying for the post-election wave (logit, log-odds)                               log Q1 distance  0.0356 0.0392 3.64e-01 -0.0412  0.1124 -0.0289  0.1000 19856     335                     riding      335
+   11              Staying for the post-election wave (logit, log-odds)                               log Q1 distance  0.0356 0.0409 3.84e-01 -0.0446  0.1157 -0.0317  0.1029 19856     335     nearest poor community       48
+   11           M1, age in six bands and education in eleven categories                                            b4 -0.0103 0.0078 1.84e-01 -0.0256  0.0049 -0.0231  0.0025 12990     334                     riding      334
+   11           M1, age in six bands and education in eleven categories                                            b4 -0.0103 0.0120 3.92e-01 -0.0342  0.0135 -0.0303  0.0096 12990     334 nearest well-off community       86
+   11    M2 (West), age in six bands and education in eleven categories                                            b1  0.0056 0.0100 5.78e-01 -0.0143  0.0254 -0.0110  0.0222  3255      90                     riding       90
+   11    M2 (West), age in six bands and education in eleven categories                                            b1  0.0056 0.0133 6.77e-01 -0.0215  0.0327 -0.0169  0.0281  3255      90     nearest poor community       30
+   11                                  M3 without the respondents at 50                                            b4 -0.0011 0.0039 7.82e-01 -0.0086  0.0065 -0.0074  0.0053 11503     334                     riding      334
+   11                                  M3 without the respondents at 50                                            b4 -0.0011 0.0052 8.37e-01 -0.0113  0.0092 -0.0097  0.0075 11503     334 nearest well-off community       86
+                                                                       rule                                                                 note
+                                                               H3 supported                                                                     
+                                                               inconclusive                                                                     
+                                                               inconclusive                                                                     
+                                                               inconclusive                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                              H1a supported                                                                     
+                                                              H1a supported                                                                     
+                                                               inconclusive                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               inconclusive                                                                     
+                                                               inconclusive                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               H3 supported                                                                     
+                                                               inconclusive                                                                     
+                                                              H1a supported                                                                     
+                                                              H1a supported                                                                     
+                                                               H3 supported                                                                     
+                                                               inconclusive                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+ H3 supported (H1a's direction, below the smallest association of interest)                                                                     
+                                                               inconclusive                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                              H1a supported                                                                     
+                                                              H1a supported                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               H3 supported                                                                     
+                                                               H3 supported                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                              H1a supported                                                                     
+                                                              H1a supported                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               H3 supported                                                                     
+                                                               inconclusive                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                                       <NA>                                                                     
+                                                               H3 supported                                                                     
+                                                               inconclusive                                                                     
+                                                               inconclusive                                                                     
+                                                               inconclusive                                                                     
+                                                                       <NA> conditions on the outcome: a look at the heap, not an estimate of b4
+                                                                       <NA> conditions on the outcome: a look at the heap, not an estimate of b4
+ item                                                                                                             quantity       value
+    9                                                                                       change in b4 from row 11 to M1 -7.3471e-03
+    9                                                                                       part of that change due to age -1.4524e-03
+    9                                                                                             coefficient of age in M1  2.6559e-03
+    9                                               slope of age on log Q4 distance (with log Q1 distance and province FE)  5.4686e-01
+    9                                                                                    part of that change due to female -1.0435e-04
+    9                                                                                          coefficient of female in M1 -7.8958e-02
+    9                                            slope of female on log Q4 distance (with log Q1 distance and province FE) -1.3216e-03
+    9                                                                                      part of that change due to educ -5.6944e-04
+    9                                                                                            coefficient of educ in M1 -1.8985e-02
+    9                                              slope of educ on log Q4 distance (with log Q1 distance and province FE) -2.9994e-02
+    9                                                                               part of that change due to born_canada -4.2874e-05
+    9                                                                                     coefficient of born_canada in M1 -1.8112e-02
+    9                                       slope of born_canada on log Q4 distance (with log Q1 distance and province FE) -2.3672e-03
+    9                                                                                     part of that change due to urban -5.1780e-03
+    9                                                                                           coefficient of urban in M1 -5.5198e-02
+    9                                             slope of urban on log Q4 distance (with log Q1 distance and province FE) -9.3808e-02
+    9                                      M1 + riding census covariates by region, main: F, equal slopes, riding clusters  7.1496e+00
+    9                                                  M1 + riding census covariates by region, main: df2, riding clusters  3.3300e+02
+    9                                                    M1 + riding census covariates by region, main: p, riding clusters  1.5616e-05
+    9                       M1 + riding census covariates by region, main: Holm p over the five, Atlantic, riding clusters  7.3190e-01
+    9                         M1 + riding census covariates by region, main: Holm p over the five, Quebec, riding clusters  9.2514e-13
+    9                        M1 + riding census covariates by region, main: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9                       M1 + riding census covariates by region, main: Holm p over the five, Prairies, riding clusters  1.0000e+00
+    9                             M1 + riding census covariates by region, main: Holm p over the five, BC, riding clusters  1.0000e+00
+    9                             M1 + riding census covariates by region, main: F, equal slopes, nearest-reserve clusters  7.8227e+00
+    9                                         M1 + riding census covariates by region, main: df2, nearest-reserve clusters  8.5000e+01
+    9                                           M1 + riding census covariates by region, main: p, nearest-reserve clusters  2.0385e-05
+    9              M1 + riding census covariates by region, main: Holm p over the five, Atlantic, nearest-reserve clusters  6.8990e-02
+    9                M1 + riding census covariates by region, main: Holm p over the five, Quebec, nearest-reserve clusters  2.8310e-15
+    9               M1 + riding census covariates by region, main: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9              M1 + riding census covariates by region, main: Holm p over the five, Prairies, nearest-reserve clusters  6.8177e-01
+    9                    M1 + riding census covariates by region, main: Holm p over the five, BC, nearest-reserve clusters  1.0000e+00
+    9                          M1 + riding census covariates by region, without Montreal: F, equal slopes, riding clusters  6.1476e+00
+    9                                      M1 + riding census covariates by region, without Montreal: df2, riding clusters  2.9900e+02
+    9                                        M1 + riding census covariates by region, without Montreal: p, riding clusters  9.1323e-05
+    9           M1 + riding census covariates by region, without Montreal: Holm p over the five, Atlantic, riding clusters  8.5186e-01
+    9             M1 + riding census covariates by region, without Montreal: Holm p over the five, Quebec, riding clusters  7.2164e-09
+    9            M1 + riding census covariates by region, without Montreal: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9           M1 + riding census covariates by region, without Montreal: Holm p over the five, Prairies, riding clusters  1.0000e+00
+    9                 M1 + riding census covariates by region, without Montreal: Holm p over the five, BC, riding clusters  1.0000e+00
+    9                 M1 + riding census covariates by region, without Montreal: F, equal slopes, nearest-reserve clusters  5.8813e+00
+    9                             M1 + riding census covariates by region, without Montreal: df2, nearest-reserve clusters  8.5000e+01
+    9                               M1 + riding census covariates by region, without Montreal: p, nearest-reserve clusters  3.1581e-04
+    9  M1 + riding census covariates by region, without Montreal: Holm p over the five, Atlantic, nearest-reserve clusters  1.3084e-01
+    9    M1 + riding census covariates by region, without Montreal: Holm p over the five, Quebec, nearest-reserve clusters  3.3260e-07
+    9   M1 + riding census covariates by region, without Montreal: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9  M1 + riding census covariates by region, without Montreal: Holm p over the five, Prairies, nearest-reserve clusters  1.0000e+00
+    9        M1 + riding census covariates by region, without Montreal: Holm p over the five, BC, nearest-reserve clusters  1.0000e+00
+    9                                M1 + riding census covariates by region, scenario A: F, equal slopes, riding clusters  1.0796e+00
+    9                                            M1 + riding census covariates by region, scenario A: df2, riding clusters  3.3300e+02
+    9                                              M1 + riding census covariates by region, scenario A: p, riding clusters  3.6647e-01
+    9                 M1 + riding census covariates by region, scenario A: Holm p over the five, Atlantic, riding clusters  6.8183e-01
+    9                   M1 + riding census covariates by region, scenario A: Holm p over the five, Quebec, riding clusters  6.8157e-01
+    9                  M1 + riding census covariates by region, scenario A: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9                 M1 + riding census covariates by region, scenario A: Holm p over the five, Prairies, riding clusters  1.0000e+00
+    9                       M1 + riding census covariates by region, scenario A: Holm p over the five, BC, riding clusters  1.0000e+00
+    9                       M1 + riding census covariates by region, scenario A: F, equal slopes, nearest-reserve clusters  1.5835e+00
+    9                                   M1 + riding census covariates by region, scenario A: df2, nearest-reserve clusters  8.9000e+01
+    9                                     M1 + riding census covariates by region, scenario A: p, nearest-reserve clusters  1.8563e-01
+    9        M1 + riding census covariates by region, scenario A: Holm p over the five, Atlantic, nearest-reserve clusters  6.7073e-02
+    9          M1 + riding census covariates by region, scenario A: Holm p over the five, Quebec, nearest-reserve clusters  1.0000e+00
+    9         M1 + riding census covariates by region, scenario A: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9        M1 + riding census covariates by region, scenario A: Holm p over the five, Prairies, nearest-reserve clusters  1.0000e+00
+    9              M1 + riding census covariates by region, scenario A: Holm p over the five, BC, nearest-reserve clusters  1.0000e+00
+    9                                                      M1 + indshare only, by region: F, equal slopes, riding clusters  8.5290e+00
+    9                                                                  M1 + indshare only, by region: df2, riding clusters  3.3300e+02
+    9                                                                    M1 + indshare only, by region: p, riding clusters  1.4587e-06
+    9                                       M1 + indshare only, by region: Holm p over the five, Atlantic, riding clusters  9.2809e-01
+    9                                         M1 + indshare only, by region: Holm p over the five, Quebec, riding clusters  6.1002e-10
+    9                                        M1 + indshare only, by region: Holm p over the five, Ontario, riding clusters  9.2809e-01
+    9                                       M1 + indshare only, by region: Holm p over the five, Prairies, riding clusters  9.2809e-01
+    9                                             M1 + indshare only, by region: Holm p over the five, BC, riding clusters  8.1565e-02
+    9                                             M1 + indshare only, by region: F, equal slopes, nearest-reserve clusters  8.3124e+00
+    9                                                         M1 + indshare only, by region: df2, nearest-reserve clusters  8.5000e+01
+    9                                                           M1 + indshare only, by region: p, nearest-reserve clusters  1.0438e-05
+    9                              M1 + indshare only, by region: Holm p over the five, Atlantic, nearest-reserve clusters  3.2137e-01
+    9                                M1 + indshare only, by region: Holm p over the five, Quebec, nearest-reserve clusters  7.7468e-08
+    9                               M1 + indshare only, by region: Holm p over the five, Ontario, nearest-reserve clusters  8.5157e-01
+    9                              M1 + indshare only, by region: Holm p over the five, Prairies, nearest-reserve clusters  3.3632e-01
+    9                                    M1 + indshare only, by region: Holm p over the five, BC, nearest-reserve clusters  6.8421e-02
+    9                                                       M1 + logdens only, by region: F, equal slopes, riding clusters  7.7778e+00
+    9                                                                   M1 + logdens only, by region: df2, riding clusters  3.3300e+02
+    9                                                                     M1 + logdens only, by region: p, riding clusters  5.2977e-06
+    9                                        M1 + logdens only, by region: Holm p over the five, Atlantic, riding clusters  6.0783e-01
+    9                                          M1 + logdens only, by region: Holm p over the five, Quebec, riding clusters  1.9572e-13
+    9                                         M1 + logdens only, by region: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9                                        M1 + logdens only, by region: Holm p over the five, Prairies, riding clusters  8.5347e-01
+    9                                              M1 + logdens only, by region: Holm p over the five, BC, riding clusters  1.0000e+00
+    9                                              M1 + logdens only, by region: F, equal slopes, nearest-reserve clusters  7.5632e+00
+    9                                                          M1 + logdens only, by region: df2, nearest-reserve clusters  8.5000e+01
+    9                                                            M1 + logdens only, by region: p, nearest-reserve clusters  2.9166e-05
+    9                               M1 + logdens only, by region: Holm p over the five, Atlantic, nearest-reserve clusters  2.1667e-02
+    9                                 M1 + logdens only, by region: Holm p over the five, Quebec, nearest-reserve clusters  7.7082e-15
+    9                                M1 + logdens only, by region: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9                               M1 + logdens only, by region: Holm p over the five, Prairies, nearest-reserve clusters  4.8634e-01
+    9                                     M1 + logdens only, by region: Holm p over the five, BC, nearest-reserve clusters  1.0000e+00
+    9                                                        M1 + loginc only, by region: F, equal slopes, riding clusters  1.1764e+01
+    9                                                                    M1 + loginc only, by region: df2, riding clusters  3.3300e+02
+    9                                                                      M1 + loginc only, by region: p, riding clusters  5.9858e-09
+    9                                         M1 + loginc only, by region: Holm p over the five, Atlantic, riding clusters  7.9930e-01
+    9                                           M1 + loginc only, by region: Holm p over the five, Quebec, riding clusters  1.1480e-08
+    9                                          M1 + loginc only, by region: Holm p over the five, Ontario, riding clusters  7.9930e-01
+    9                                         M1 + loginc only, by region: Holm p over the five, Prairies, riding clusters  4.2132e-01
+    9                                               M1 + loginc only, by region: Holm p over the five, BC, riding clusters  7.5756e-04
+    9                                               M1 + loginc only, by region: F, equal slopes, nearest-reserve clusters  1.1586e+01
+    9                                                           M1 + loginc only, by region: df2, nearest-reserve clusters  8.5000e+01
+    9                                                             M1 + loginc only, by region: p, nearest-reserve clusters  1.4851e-07
+    9                                M1 + loginc only, by region: Holm p over the five, Atlantic, nearest-reserve clusters  4.3637e-01
+    9                                  M1 + loginc only, by region: Holm p over the five, Quebec, nearest-reserve clusters  4.2745e-07
+    9                                 M1 + loginc only, by region: Holm p over the five, Ontario, nearest-reserve clusters  7.2087e-01
+    9                                M1 + loginc only, by region: Holm p over the five, Prairies, nearest-reserve clusters  1.0526e-01
+    9                                      M1 + loginc only, by region: Holm p over the five, BC, nearest-reserve clusters  1.0550e-03
+    9                                                                   r(log Q4 distance, log density), ridings, Atlantic -2.1016e-01
+    9                                                                                                    ridings, Atlantic  3.1000e+01
+    9                                                                     r(log Q4 distance, log density), ridings, Quebec -2.7797e-01
+    9                                                                                                      ridings, Quebec  7.8000e+01
+    9                                                                    r(log Q4 distance, log density), ridings, Ontario  6.1361e-02
+    9                                                                                                     ridings, Ontario  1.2100e+02
+    9                                                                   r(log Q4 distance, log density), ridings, Prairies -5.6717e-01
+    9                                                                                                    ridings, Prairies  6.2000e+01
+    9                                                                         r(log Q4 distance, log density), ridings, BC -8.9538e-01
+    9                                                                                                          ridings, BC  4.2000e+01
+    9                                     Regional b4 with regional density slopes, main: F, equal slopes, riding clusters  9.5340e+00
+    9                                                 Regional b4 with regional density slopes, main: df2, riding clusters  3.3300e+02
+    9                                                   Regional b4 with regional density slopes, main: p, riding clusters  2.6156e-07
+    9                      Regional b4 with regional density slopes, main: Holm p over the five, Atlantic, riding clusters  9.0360e-01
+    9                        Regional b4 with regional density slopes, main: Holm p over the five, Quebec, riding clusters  1.5706e-13
+    9                       Regional b4 with regional density slopes, main: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9                      Regional b4 with regional density slopes, main: Holm p over the five, Prairies, riding clusters  1.0000e+00
+    9                            Regional b4 with regional density slopes, main: Holm p over the five, BC, riding clusters  5.2662e-02
+    9                            Regional b4 with regional density slopes, main: F, equal slopes, nearest-reserve clusters  1.4141e+01
+    9                                        Regional b4 with regional density slopes, main: df2, nearest-reserve clusters  8.5000e+01
+    9                                          Regional b4 with regional density slopes, main: p, nearest-reserve clusters  6.9156e-09
+    9             Regional b4 with regional density slopes, main: Holm p over the five, Atlantic, nearest-reserve clusters  3.0549e-01
+    9               Regional b4 with regional density slopes, main: Holm p over the five, Quebec, nearest-reserve clusters  8.2327e-20
+    9              Regional b4 with regional density slopes, main: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9             Regional b4 with regional density slopes, main: Holm p over the five, Prairies, nearest-reserve clusters  1.0000e+00
+    9                   Regional b4 with regional density slopes, main: Holm p over the five, BC, nearest-reserve clusters  1.2010e-02
+    9                         Regional b4 with regional density slopes, without Montreal: F, equal slopes, riding clusters  7.8089e+00
+    9                                     Regional b4 with regional density slopes, without Montreal: df2, riding clusters  2.9900e+02
+    9                                       Regional b4 with regional density slopes, without Montreal: p, riding clusters  5.3556e-06
+    9          Regional b4 with regional density slopes, without Montreal: Holm p over the five, Atlantic, riding clusters  9.0872e-01
+    9            Regional b4 with regional density slopes, without Montreal: Holm p over the five, Quebec, riding clusters  3.9219e-09
+    9           Regional b4 with regional density slopes, without Montreal: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9          Regional b4 with regional density slopes, without Montreal: Holm p over the five, Prairies, riding clusters  1.0000e+00
+    9                Regional b4 with regional density slopes, without Montreal: Holm p over the five, BC, riding clusters  5.6437e-02
+    9                Regional b4 with regional density slopes, without Montreal: F, equal slopes, nearest-reserve clusters  8.8837e+00
+    9                            Regional b4 with regional density slopes, without Montreal: df2, nearest-reserve clusters  8.5000e+01
+    9                              Regional b4 with regional density slopes, without Montreal: p, nearest-reserve clusters  4.8342e-06
+    9 Regional b4 with regional density slopes, without Montreal: Holm p over the five, Atlantic, nearest-reserve clusters  3.0720e-01
+    9   Regional b4 with regional density slopes, without Montreal: Holm p over the five, Quebec, nearest-reserve clusters  3.0616e-09
+    9  Regional b4 with regional density slopes, without Montreal: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9 Regional b4 with regional density slopes, without Montreal: Holm p over the five, Prairies, nearest-reserve clusters  1.0000e+00
+    9       Regional b4 with regional density slopes, without Montreal: Holm p over the five, BC, nearest-reserve clusters  1.3895e-02
+    9                               Regional b4 with regional density slopes, scenario A: F, equal slopes, riding clusters  3.3222e+00
+    9                                           Regional b4 with regional density slopes, scenario A: df2, riding clusters  3.3300e+02
+    9                                             Regional b4 with regional density slopes, scenario A: p, riding clusters  1.0942e-02
+    9                Regional b4 with regional density slopes, scenario A: Holm p over the five, Atlantic, riding clusters  9.0180e-01
+    9                  Regional b4 with regional density slopes, scenario A: Holm p over the five, Quebec, riding clusters  7.1433e-02
+    9                 Regional b4 with regional density slopes, scenario A: Holm p over the five, Ontario, riding clusters  1.0000e+00
+    9                Regional b4 with regional density slopes, scenario A: Holm p over the five, Prairies, riding clusters  1.0000e+00
+    9                      Regional b4 with regional density slopes, scenario A: Holm p over the five, BC, riding clusters  6.2350e-02
+    9                      Regional b4 with regional density slopes, scenario A: F, equal slopes, nearest-reserve clusters  3.7566e+00
+    9                                  Regional b4 with regional density slopes, scenario A: df2, nearest-reserve clusters  8.9000e+01
+    9                                    Regional b4 with regional density slopes, scenario A: p, nearest-reserve clusters  7.1755e-03
+    9       Regional b4 with regional density slopes, scenario A: Holm p over the five, Atlantic, nearest-reserve clusters  4.0808e-01
+    9         Regional b4 with regional density slopes, scenario A: Holm p over the five, Quebec, nearest-reserve clusters  4.0808e-01
+    9        Regional b4 with regional density slopes, scenario A: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+    9       Regional b4 with regional density slopes, scenario A: Holm p over the five, Prairies, nearest-reserve clusters  1.0000e+00
+    9             Regional b4 with regional density slopes, scenario A: Holm p over the five, BC, nearest-reserve clusters  1.3309e-02
+    9                                                                                r(log Q4 distance, indshare), ridings  2.8502e-01
+    9                                                                                r(log Q1 distance, indshare), ridings -3.0785e-01
+    9                                                                                 r(log Q4 distance, logdens), ridings -3.1431e-01
+    9                                                                                 r(log Q1 distance, logdens), ridings  1.0688e-01
+    9                                                                                  r(log Q4 distance, loginc), ridings -1.2502e-01
+    9                                                                                  r(log Q1 distance, loginc), ridings  2.0727e-03
+    9                                                                                     median Indigenous share, ridings  2.6370e-02
+    9                                                                                    largest Indigenous share, ridings  7.5574e-01
+   10                                                                         Wald F, born in Canada x b4, riding clusters  4.5942e-02
+   10                                                                                            Wald df2, riding clusters  3.3300e+02
+   10                                                                                              Wald p, riding clusters  8.3041e-01
+   10                                                                Wald F, born in Canada x b4, nearest-reserve clusters  3.5878e-02
+   10                                                                                   Wald df2, nearest-reserve clusters  8.5000e+01
+   10                                                                                     Wald p, nearest-reserve clusters  8.5022e-01
+   10                                                                                      main respondents born in Canada  1.0916e+04
+   10                                                                                  main respondents not born in Canada  2.0740e+03
+   10                                                                       ridings with at least one immigrant respondent  3.0200e+02
+   10                                                                                                  placebo respondents  1.2663e+04
+   10                                                                                                         placebo mean  3.1898e-01
+   10                                                                                                           placebo SD  2.9357e-01
+   10                                                                                               r(placebo, resentment)  4.4715e-01
+   10                                                          Placebo outcome by region: F, equal slopes, riding clusters  4.5613e+00
+   10                                                                      Placebo outcome by region: df2, riding clusters  3.3300e+02
+   10                                                                        Placebo outcome by region: p, riding clusters  1.3406e-03
+   10                                           Placebo outcome by region: Holm p over the five, Atlantic, riding clusters  1.0000e+00
+   10                                             Placebo outcome by region: Holm p over the five, Quebec, riding clusters  1.2455e-06
+   10                                            Placebo outcome by region: Holm p over the five, Ontario, riding clusters  1.0000e+00
+   10                                           Placebo outcome by region: Holm p over the five, Prairies, riding clusters  8.5879e-01
+   10                                                 Placebo outcome by region: Holm p over the five, BC, riding clusters  1.0000e+00
+   10                                                 Placebo outcome by region: F, equal slopes, nearest-reserve clusters  7.7180e+00
+   10                                                             Placebo outcome by region: df2, nearest-reserve clusters  8.5000e+01
+   10                                                               Placebo outcome by region: p, nearest-reserve clusters  2.3547e-05
+   10                                  Placebo outcome by region: Holm p over the five, Atlantic, nearest-reserve clusters  1.0000e+00
+   10                                    Placebo outcome by region: Holm p over the five, Quebec, nearest-reserve clusters  1.7074e-05
+   10                                   Placebo outcome by region: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+   10                                  Placebo outcome by region: Holm p over the five, Prairies, nearest-reserve clusters  1.3928e-01
+   10                                        Placebo outcome by region: Holm p over the five, BC, nearest-reserve clusters  1.0000e+00
+   10                                    Resentment by region, the placebo's respondents: F, equal slopes, riding clusters  1.0650e+01
+   10                                                Resentment by region, the placebo's respondents: df2, riding clusters  3.3300e+02
+   10                                                  Resentment by region, the placebo's respondents: p, riding clusters  3.9223e-08
+   10                     Resentment by region, the placebo's respondents: Holm p over the five, Atlantic, riding clusters  6.9770e-01
+   10                       Resentment by region, the placebo's respondents: Holm p over the five, Quebec, riding clusters  6.2895e-08
+   10                      Resentment by region, the placebo's respondents: Holm p over the five, Ontario, riding clusters  9.3008e-01
+   10                     Resentment by region, the placebo's respondents: Holm p over the five, Prairies, riding clusters  3.4149e-01
+   10                           Resentment by region, the placebo's respondents: Holm p over the five, BC, riding clusters  3.2601e-03
+   10                           Resentment by region, the placebo's respondents: F, equal slopes, nearest-reserve clusters  1.0476e+01
+   10                                       Resentment by region, the placebo's respondents: df2, nearest-reserve clusters  8.5000e+01
+   10                                         Resentment by region, the placebo's respondents: p, nearest-reserve clusters  6.0184e-07
+   10            Resentment by region, the placebo's respondents: Holm p over the five, Atlantic, nearest-reserve clusters  1.8877e-01
+   10              Resentment by region, the placebo's respondents: Holm p over the five, Quebec, nearest-reserve clusters  5.1633e-06
+   10             Resentment by region, the placebo's respondents: Holm p over the five, Ontario, nearest-reserve clusters  9.4760e-01
+   10            Resentment by region, the placebo's respondents: Holm p over the five, Prairies, nearest-reserve clusters  7.8575e-02
+   10                  Resentment by region, the placebo's respondents: Holm p over the five, BC, nearest-reserve clusters  3.9020e-03
+   10                                                 Resentment minus placebo by region: F, equal slopes, riding clusters  4.1401e+00
+   10                                                             Resentment minus placebo by region: df2, riding clusters  3.3300e+02
+   10                                                               Resentment minus placebo by region: p, riding clusters  2.7497e-03
+   10                                  Resentment minus placebo by region: Holm p over the five, Atlantic, riding clusters  1.0000e+00
+   10                                    Resentment minus placebo by region: Holm p over the five, Quebec, riding clusters  6.0409e-03
+   10                                   Resentment minus placebo by region: Holm p over the five, Ontario, riding clusters  1.0000e+00
+   10                                  Resentment minus placebo by region: Holm p over the five, Prairies, riding clusters  1.0000e+00
+   10                                        Resentment minus placebo by region: Holm p over the five, BC, riding clusters  2.8213e-02
+   10                                        Resentment minus placebo by region: F, equal slopes, nearest-reserve clusters  4.5474e+00
+   10                                                    Resentment minus placebo by region: df2, nearest-reserve clusters  8.5000e+01
+   10                                                      Resentment minus placebo by region: p, nearest-reserve clusters  2.2376e-03
+   10                         Resentment minus placebo by region: Holm p over the five, Atlantic, nearest-reserve clusters  1.0000e+00
+   10                           Resentment minus placebo by region: Holm p over the five, Quebec, nearest-reserve clusters  2.6556e-04
+   10                          Resentment minus placebo by region: Holm p over the five, Ontario, nearest-reserve clusters  1.0000e+00
+   10                         Resentment minus placebo by region: Holm p over the five, Prairies, nearest-reserve clusters  1.0000e+00
+   10                               Resentment minus placebo by region: Holm p over the five, BC, nearest-reserve clusters  3.5662e-02
+   11                                                                                 CES respondents before the exclusion  2.0968e+04
+   11                                                                           of these, selected 'Indigenous' (excluded)  6.3300e+02
+   11                                                                                               left as non-Indigenous  2.0335e+04
+   11                                                                                                     all: respondents  1.2990e+04
+   11                                                                                                       all: raw alpha  8.4495e-01
+   11                                                                                                all: first eigenvalue  2.2931e+00
+   11                                                                                               all: second eigenvalue  3.9690e-01
+   11                                                                                               all: mean of the scale  4.3170e-01
+   11                                                                               all: loading, item 1 (special favours)  7.5767e-01
+   11                                                                            all: loading, item 2 (less than deserved)  8.5123e-01
+   11                                           all: loading, item 3 (colonialism; French: social and economic conditions)  8.0423e-01
+   11                                                                                                 English: respondents  9.6400e+03
+   11                                                                                                   English: raw alpha  8.6115e-01
+   11                                                                                            English: first eigenvalue  2.3512e+00
+   11                                                                                           English: second eigenvalue  3.6182e-01
+   11                                                                                           English: mean of the scale  4.2286e-01
+   11                                                                           English: loading, item 1 (special favours)  7.7795e-01
+   11                                                                        English: loading, item 2 (less than deserved)  8.4954e-01
+   11                                       English: loading, item 3 (colonialism; French: social and economic conditions)  8.3898e-01
+   11                                                                                                  French: respondents  3.3500e+03
+   11                                                                                                    French: raw alpha  7.8467e-01
+   11                                                                                             French: first eigenvalue  2.1006e+00
+   11                                                                                            French: second eigenvalue  5.4327e-01
+   11                                                                                            French: mean of the scale  4.5711e-01
+   11                                                                            French: loading, item 1 (special favours)  6.7354e-01
+   11                                                                         French: loading, item 2 (less than deserved)  8.8072e-01
+   11                                        French: loading, item 3 (colonialism; French: social and economic conditions)  6.7814e-01
+   11                                                                                   respondents in the attrition model  1.9856e+04
+   11                                                                                                     share who stayed  7.2200e-01
+   11                                                                                       ridings in the attrition model  3.3500e+02
+   11                                                                  average marginal effect on staying, log Q4 distance -5.7496e-03
+   11                                                     average marginal effect x interquartile range of log Q4 distance -6.6200e-03
+   11                                                                  average marginal effect on staying, log Q1 distance  6.9178e-03
+   11                                                     average marginal effect x interquartile range of log Q1 distance  1.0875e-02
+   11                                                                                              thermometer respondents  1.2262e+04
+   11                                                                                     thermometer: share at exactly 50  6.1899e-02
+   11                                                                                            thermometer: share at 100  1.4100e-01
+   11                                                                                     thermometer: most frequent value  1.0000e+02
+   11                                                                              thermometer: second most frequent value  5.0000e+01
+   11                                                                 thermometer: share at the second most frequent value  6.1899e-02
+Self-checks passed: M1 under both clusterings = t01 and t07; row 11 = t04; the controls' parts add up to the change in b4; the reversed nativity dummy gives the same fit.
 wrote u13_main_coefficients 
 wrote u14_robustness_coefficients 
 wrote u15_predicted_privilege 

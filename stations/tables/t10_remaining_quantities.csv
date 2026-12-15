@@ -1,0 +1,280 @@
+"item","quantity","value"
+"9","change in b4 from row 11 to M1",-0.00734707683875043
+"9","part of that change due to age",-0.00145239391090627
+"9","coefficient of age in M1",0.00265587931645027
+"9","slope of age on log Q4 distance (with log Q1 distance and province FE)",0.546859905083141
+"9","part of that change due to female",-0.000104350849434299
+"9","coefficient of female in M1",-0.0789576969473352
+"9","slope of female on log Q4 distance (with log Q1 distance and province FE)",-0.00132160452329177
+"9","part of that change due to educ",-0.000569444457922595
+"9","coefficient of educ in M1",-0.0189852581483753
+"9","slope of educ on log Q4 distance (with log Q1 distance and province FE)",-0.0299940329213446
+"9","part of that change due to born_canada",-4.28742467149273e-05
+"9","coefficient of born_canada in M1",-0.0181117607628738
+"9","slope of born_canada on log Q4 distance (with log Q1 distance and province FE)",-0.00236720478346935
+"9","part of that change due to urban",-0.00517801337377234
+"9","coefficient of urban in M1",-0.0551977807243612
+"9","slope of urban on log Q4 distance (with log Q1 distance and province FE)",-0.0938083616011586
+"9","M1 + riding census covariates by region, main: F, equal slopes, riding clusters",7.14959120750847
+"9","M1 + riding census covariates by region, main: df2, riding clusters",333
+"9","M1 + riding census covariates by region, main: p, riding clusters",1.56162482314996e-05
+"9","M1 + riding census covariates by region, main: Holm p over the five, Atlantic, riding clusters",0.731898864301219
+"9","M1 + riding census covariates by region, main: Holm p over the five, Quebec, riding clusters",9.2513980774862e-13
+"9","M1 + riding census covariates by region, main: Holm p over the five, Ontario, riding clusters",1
+"9","M1 + riding census covariates by region, main: Holm p over the five, Prairies, riding clusters",1
+"9","M1 + riding census covariates by region, main: Holm p over the five, BC, riding clusters",1
+"9","M1 + riding census covariates by region, main: F, equal slopes, nearest-reserve clusters",7.82267902144412
+"9","M1 + riding census covariates by region, main: df2, nearest-reserve clusters",85
+"9","M1 + riding census covariates by region, main: p, nearest-reserve clusters",2.03848293462378e-05
+"9","M1 + riding census covariates by region, main: Holm p over the five, Atlantic, nearest-reserve clusters",0.0689900875687982
+"9","M1 + riding census covariates by region, main: Holm p over the five, Quebec, nearest-reserve clusters",2.83095226650996e-15
+"9","M1 + riding census covariates by region, main: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, main: Holm p over the five, Prairies, nearest-reserve clusters",0.681765048909791
+"9","M1 + riding census covariates by region, main: Holm p over the five, BC, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, without Montreal: F, equal slopes, riding clusters",6.14755145778327
+"9","M1 + riding census covariates by region, without Montreal: df2, riding clusters",299
+"9","M1 + riding census covariates by region, without Montreal: p, riding clusters",9.13231383479224e-05
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Atlantic, riding clusters",0.851855063637147
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Quebec, riding clusters",7.21643658952812e-09
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Ontario, riding clusters",1
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Prairies, riding clusters",1
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, BC, riding clusters",1
+"9","M1 + riding census covariates by region, without Montreal: F, equal slopes, nearest-reserve clusters",5.88126230727744
+"9","M1 + riding census covariates by region, without Montreal: df2, nearest-reserve clusters",85
+"9","M1 + riding census covariates by region, without Montreal: p, nearest-reserve clusters",0.000315807601048207
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Atlantic, nearest-reserve clusters",0.130839708781807
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Quebec, nearest-reserve clusters",3.32599295641895e-07
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, Prairies, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, without Montreal: Holm p over the five, BC, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, scenario A: F, equal slopes, riding clusters",1.07964099813135
+"9","M1 + riding census covariates by region, scenario A: df2, riding clusters",333
+"9","M1 + riding census covariates by region, scenario A: p, riding clusters",0.366467897997406
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Atlantic, riding clusters",0.68183457080752
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Quebec, riding clusters",0.681569487592657
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Ontario, riding clusters",1
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Prairies, riding clusters",1
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, BC, riding clusters",1
+"9","M1 + riding census covariates by region, scenario A: F, equal slopes, nearest-reserve clusters",1.58349354359325
+"9","M1 + riding census covariates by region, scenario A: df2, nearest-reserve clusters",89
+"9","M1 + riding census covariates by region, scenario A: p, nearest-reserve clusters",0.185631606845934
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Atlantic, nearest-reserve clusters",0.0670729709707187
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Quebec, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, Prairies, nearest-reserve clusters",1
+"9","M1 + riding census covariates by region, scenario A: Holm p over the five, BC, nearest-reserve clusters",1
+"9","M1 + indshare only, by region: F, equal slopes, riding clusters",8.52902937118472
+"9","M1 + indshare only, by region: df2, riding clusters",333
+"9","M1 + indshare only, by region: p, riding clusters",1.45867646604102e-06
+"9","M1 + indshare only, by region: Holm p over the five, Atlantic, riding clusters",0.928085399619019
+"9","M1 + indshare only, by region: Holm p over the five, Quebec, riding clusters",6.10023196189577e-10
+"9","M1 + indshare only, by region: Holm p over the five, Ontario, riding clusters",0.928085399619019
+"9","M1 + indshare only, by region: Holm p over the five, Prairies, riding clusters",0.928085399619019
+"9","M1 + indshare only, by region: Holm p over the five, BC, riding clusters",0.0815647194750884
+"9","M1 + indshare only, by region: F, equal slopes, nearest-reserve clusters",8.31239300704858
+"9","M1 + indshare only, by region: df2, nearest-reserve clusters",85
+"9","M1 + indshare only, by region: p, nearest-reserve clusters",1.04375601262667e-05
+"9","M1 + indshare only, by region: Holm p over the five, Atlantic, nearest-reserve clusters",0.32136832725113
+"9","M1 + indshare only, by region: Holm p over the five, Quebec, nearest-reserve clusters",7.74677194984227e-08
+"9","M1 + indshare only, by region: Holm p over the five, Ontario, nearest-reserve clusters",0.851574495229602
+"9","M1 + indshare only, by region: Holm p over the five, Prairies, nearest-reserve clusters",0.336322669108336
+"9","M1 + indshare only, by region: Holm p over the five, BC, nearest-reserve clusters",0.0684210220040852
+"9","M1 + logdens only, by region: F, equal slopes, riding clusters",7.77781488683488
+"9","M1 + logdens only, by region: df2, riding clusters",333
+"9","M1 + logdens only, by region: p, riding clusters",5.29767724658448e-06
+"9","M1 + logdens only, by region: Holm p over the five, Atlantic, riding clusters",0.60783170595831
+"9","M1 + logdens only, by region: Holm p over the five, Quebec, riding clusters",1.9571695778454e-13
+"9","M1 + logdens only, by region: Holm p over the five, Ontario, riding clusters",1
+"9","M1 + logdens only, by region: Holm p over the five, Prairies, riding clusters",0.853472848187194
+"9","M1 + logdens only, by region: Holm p over the five, BC, riding clusters",1
+"9","M1 + logdens only, by region: F, equal slopes, nearest-reserve clusters",7.56323239344831
+"9","M1 + logdens only, by region: df2, nearest-reserve clusters",85
+"9","M1 + logdens only, by region: p, nearest-reserve clusters",2.91663707021656e-05
+"9","M1 + logdens only, by region: Holm p over the five, Atlantic, nearest-reserve clusters",0.0216669225892859
+"9","M1 + logdens only, by region: Holm p over the five, Quebec, nearest-reserve clusters",7.70820554889504e-15
+"9","M1 + logdens only, by region: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","M1 + logdens only, by region: Holm p over the five, Prairies, nearest-reserve clusters",0.486342405545544
+"9","M1 + logdens only, by region: Holm p over the five, BC, nearest-reserve clusters",1
+"9","M1 + loginc only, by region: F, equal slopes, riding clusters",11.7639660380132
+"9","M1 + loginc only, by region: df2, riding clusters",333
+"9","M1 + loginc only, by region: p, riding clusters",5.98575644222176e-09
+"9","M1 + loginc only, by region: Holm p over the five, Atlantic, riding clusters",0.79930374050449
+"9","M1 + loginc only, by region: Holm p over the five, Quebec, riding clusters",1.14804244506355e-08
+"9","M1 + loginc only, by region: Holm p over the five, Ontario, riding clusters",0.79930374050449
+"9","M1 + loginc only, by region: Holm p over the five, Prairies, riding clusters",0.421321929847162
+"9","M1 + loginc only, by region: Holm p over the five, BC, riding clusters",0.00075756225771193
+"9","M1 + loginc only, by region: F, equal slopes, nearest-reserve clusters",11.5862018715724
+"9","M1 + loginc only, by region: df2, nearest-reserve clusters",85
+"9","M1 + loginc only, by region: p, nearest-reserve clusters",1.48514447332179e-07
+"9","M1 + loginc only, by region: Holm p over the five, Atlantic, nearest-reserve clusters",0.436368599437964
+"9","M1 + loginc only, by region: Holm p over the five, Quebec, nearest-reserve clusters",4.2745208242245e-07
+"9","M1 + loginc only, by region: Holm p over the five, Ontario, nearest-reserve clusters",0.720866209676321
+"9","M1 + loginc only, by region: Holm p over the five, Prairies, nearest-reserve clusters",0.105259055444449
+"9","M1 + loginc only, by region: Holm p over the five, BC, nearest-reserve clusters",0.00105500280547923
+"9","r(log Q4 distance, log density), ridings, Atlantic",-0.210160439541731
+"9","ridings, Atlantic",31
+"9","r(log Q4 distance, log density), ridings, Quebec",-0.277970424307892
+"9","ridings, Quebec",78
+"9","r(log Q4 distance, log density), ridings, Ontario",0.0613611379719334
+"9","ridings, Ontario",121
+"9","r(log Q4 distance, log density), ridings, Prairies",-0.567170714942273
+"9","ridings, Prairies",62
+"9","r(log Q4 distance, log density), ridings, BC",-0.895376668689339
+"9","ridings, BC",42
+"9","Regional b4 with regional density slopes, main: F, equal slopes, riding clusters",9.5340347538728
+"9","Regional b4 with regional density slopes, main: df2, riding clusters",333
+"9","Regional b4 with regional density slopes, main: p, riding clusters",2.61557668531034e-07
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Atlantic, riding clusters",0.903602741792505
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Quebec, riding clusters",1.5706007314452e-13
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Ontario, riding clusters",1
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Prairies, riding clusters",1
+"9","Regional b4 with regional density slopes, main: Holm p over the five, BC, riding clusters",0.0526619350152316
+"9","Regional b4 with regional density slopes, main: F, equal slopes, nearest-reserve clusters",14.140611689233
+"9","Regional b4 with regional density slopes, main: df2, nearest-reserve clusters",85
+"9","Regional b4 with regional density slopes, main: p, nearest-reserve clusters",6.91561953090989e-09
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Atlantic, nearest-reserve clusters",0.305488100750001
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Quebec, nearest-reserve clusters",8.23273544733237e-20
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","Regional b4 with regional density slopes, main: Holm p over the five, Prairies, nearest-reserve clusters",1
+"9","Regional b4 with regional density slopes, main: Holm p over the five, BC, nearest-reserve clusters",0.0120097519365635
+"9","Regional b4 with regional density slopes, without Montreal: F, equal slopes, riding clusters",7.80890603626375
+"9","Regional b4 with regional density slopes, without Montreal: df2, riding clusters",299
+"9","Regional b4 with regional density slopes, without Montreal: p, riding clusters",5.35561325044123e-06
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Atlantic, riding clusters",0.908717772973028
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Quebec, riding clusters",3.92191340864716e-09
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Ontario, riding clusters",1
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Prairies, riding clusters",1
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, BC, riding clusters",0.0564370539360119
+"9","Regional b4 with regional density slopes, without Montreal: F, equal slopes, nearest-reserve clusters",8.88366018015656
+"9","Regional b4 with regional density slopes, without Montreal: df2, nearest-reserve clusters",85
+"9","Regional b4 with regional density slopes, without Montreal: p, nearest-reserve clusters",4.83422521657162e-06
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Atlantic, nearest-reserve clusters",0.307202246528769
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Quebec, nearest-reserve clusters",3.0615576682512e-09
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, Prairies, nearest-reserve clusters",1
+"9","Regional b4 with regional density slopes, without Montreal: Holm p over the five, BC, nearest-reserve clusters",0.0138954982205128
+"9","Regional b4 with regional density slopes, scenario A: F, equal slopes, riding clusters",3.32218654286479
+"9","Regional b4 with regional density slopes, scenario A: df2, riding clusters",333
+"9","Regional b4 with regional density slopes, scenario A: p, riding clusters",0.0109416785326734
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Atlantic, riding clusters",0.901803030637452
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Quebec, riding clusters",0.0714327091493404
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Ontario, riding clusters",1
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Prairies, riding clusters",1
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, BC, riding clusters",0.0623501407513568
+"9","Regional b4 with regional density slopes, scenario A: F, equal slopes, nearest-reserve clusters",3.75657369739114
+"9","Regional b4 with regional density slopes, scenario A: df2, nearest-reserve clusters",89
+"9","Regional b4 with regional density slopes, scenario A: p, nearest-reserve clusters",0.00717549348314185
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Atlantic, nearest-reserve clusters",0.408080237482963
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Quebec, nearest-reserve clusters",0.408080237482963
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Ontario, nearest-reserve clusters",1
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, Prairies, nearest-reserve clusters",1
+"9","Regional b4 with regional density slopes, scenario A: Holm p over the five, BC, nearest-reserve clusters",0.0133090161148113
+"9","r(log Q4 distance, indshare), ridings",0.285023039464385
+"9","r(log Q1 distance, indshare), ridings",-0.307849062525914
+"9","r(log Q4 distance, logdens), ridings",-0.314306937080152
+"9","r(log Q1 distance, logdens), ridings",0.106876285770909
+"9","r(log Q4 distance, loginc), ridings",-0.125016535318307
+"9","r(log Q1 distance, loginc), ridings",0.00207269141674816
+"9","median Indigenous share, ridings",0.02637
+"9","largest Indigenous share, ridings",0.75574
+"10","Wald F, born in Canada x b4, riding clusters",0.0459421396808009
+"10","Wald df2, riding clusters",333
+"10","Wald p, riding clusters",0.830412201275626
+"10","Wald F, born in Canada x b4, nearest-reserve clusters",0.0358781107298283
+"10","Wald df2, nearest-reserve clusters",85
+"10","Wald p, nearest-reserve clusters",0.850219001226697
+"10","main respondents born in Canada",10916
+"10","main respondents not born in Canada",2074
+"10","ridings with at least one immigrant respondent",302
+"10","placebo respondents",12663
+"10","placebo mean",0.318980494353629
+"10","placebo SD",0.293568927285052
+"10","r(placebo, resentment)",0.447150502073483
+"10","Placebo outcome by region: F, equal slopes, riding clusters",4.56128945891876
+"10","Placebo outcome by region: df2, riding clusters",333
+"10","Placebo outcome by region: p, riding clusters",0.00134063855028087
+"10","Placebo outcome by region: Holm p over the five, Atlantic, riding clusters",1
+"10","Placebo outcome by region: Holm p over the five, Quebec, riding clusters",1.24551698309138e-06
+"10","Placebo outcome by region: Holm p over the five, Ontario, riding clusters",1
+"10","Placebo outcome by region: Holm p over the five, Prairies, riding clusters",0.858788023973104
+"10","Placebo outcome by region: Holm p over the five, BC, riding clusters",1
+"10","Placebo outcome by region: F, equal slopes, nearest-reserve clusters",7.71801433254111
+"10","Placebo outcome by region: df2, nearest-reserve clusters",85
+"10","Placebo outcome by region: p, nearest-reserve clusters",2.3547152367616e-05
+"10","Placebo outcome by region: Holm p over the five, Atlantic, nearest-reserve clusters",1
+"10","Placebo outcome by region: Holm p over the five, Quebec, nearest-reserve clusters",1.70735164641033e-05
+"10","Placebo outcome by region: Holm p over the five, Ontario, nearest-reserve clusters",1
+"10","Placebo outcome by region: Holm p over the five, Prairies, nearest-reserve clusters",0.139279625355449
+"10","Placebo outcome by region: Holm p over the five, BC, nearest-reserve clusters",1
+"10","Resentment by region, the placebo's respondents: F, equal slopes, riding clusters",10.6501663411619
+"10","Resentment by region, the placebo's respondents: df2, riding clusters",333
+"10","Resentment by region, the placebo's respondents: p, riding clusters",3.92229837903241e-08
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Atlantic, riding clusters",0.697697950797342
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Quebec, riding clusters",6.2895188171071e-08
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Ontario, riding clusters",0.930083502179524
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Prairies, riding clusters",0.34149056046204
+"10","Resentment by region, the placebo's respondents: Holm p over the five, BC, riding clusters",0.00326013360053502
+"10","Resentment by region, the placebo's respondents: F, equal slopes, nearest-reserve clusters",10.4763360163037
+"10","Resentment by region, the placebo's respondents: df2, nearest-reserve clusters",85
+"10","Resentment by region, the placebo's respondents: p, nearest-reserve clusters",6.01838318896431e-07
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Atlantic, nearest-reserve clusters",0.188771643016779
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Quebec, nearest-reserve clusters",5.16327525735865e-06
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Ontario, nearest-reserve clusters",0.947597499379307
+"10","Resentment by region, the placebo's respondents: Holm p over the five, Prairies, nearest-reserve clusters",0.0785745012120756
+"10","Resentment by region, the placebo's respondents: Holm p over the five, BC, nearest-reserve clusters",0.00390198237371552
+"10","Resentment minus placebo by region: F, equal slopes, riding clusters",4.1401469223582
+"10","Resentment minus placebo by region: df2, riding clusters",333
+"10","Resentment minus placebo by region: p, riding clusters",0.00274966476087708
+"10","Resentment minus placebo by region: Holm p over the five, Atlantic, riding clusters",1
+"10","Resentment minus placebo by region: Holm p over the five, Quebec, riding clusters",0.00604090700894188
+"10","Resentment minus placebo by region: Holm p over the five, Ontario, riding clusters",1
+"10","Resentment minus placebo by region: Holm p over the five, Prairies, riding clusters",1
+"10","Resentment minus placebo by region: Holm p over the five, BC, riding clusters",0.0282133218867914
+"10","Resentment minus placebo by region: F, equal slopes, nearest-reserve clusters",4.54737218713718
+"10","Resentment minus placebo by region: df2, nearest-reserve clusters",85
+"10","Resentment minus placebo by region: p, nearest-reserve clusters",0.0022376195257993
+"10","Resentment minus placebo by region: Holm p over the five, Atlantic, nearest-reserve clusters",1
+"10","Resentment minus placebo by region: Holm p over the five, Quebec, nearest-reserve clusters",0.000265561260675635
+"10","Resentment minus placebo by region: Holm p over the five, Ontario, nearest-reserve clusters",1
+"10","Resentment minus placebo by region: Holm p over the five, Prairies, nearest-reserve clusters",1
+"10","Resentment minus placebo by region: Holm p over the five, BC, nearest-reserve clusters",0.0356622310446963
+"11","CES respondents before the exclusion",20968
+"11","of these, selected 'Indigenous' (excluded)",633
+"11","left as non-Indigenous",20335
+"11","all: respondents",12990
+"11","all: raw alpha",0.844953073566694
+"11","all: first eigenvalue",2.29307544861149
+"11","all: second eigenvalue",0.396901353188675
+"11","all: mean of the scale",0.431697459584296
+"11","all: loading, item 1 (special favours)",0.757665938786658
+"11","all: loading, item 2 (less than deserved)",0.851233483924169
+"11","all: loading, item 3 (colonialism; French: social and economic conditions)",0.804233027162762
+"11","English: respondents",9640
+"11","English: raw alpha",0.861147026352152
+"11","English: first eigenvalue",2.35123457852122
+"11","English: second eigenvalue",0.361822650328007
+"11","English: mean of the scale",0.42286479944675
+"11","English: loading, item 1 (special favours)",0.777945150318015
+"11","English: loading, item 2 (less than deserved)",0.849537846435263
+"11","English: loading, item 3 (colonialism; French: social and economic conditions)",0.838979793764366
+"11","French: respondents",3350
+"11","French: raw alpha",0.784671659965376
+"11","French: first eigenvalue",2.10058765632295
+"11","French: second eigenvalue",0.543270908693127
+"11","French: mean of the scale",0.457114427860697
+"11","French: loading, item 1 (special favours)",0.673538350722838
+"11","French: loading, item 2 (less than deserved)",0.880721312679986
+"11","French: loading, item 3 (colonialism; French: social and economic conditions)",0.678142631544041
+"11","respondents in the attrition model",19856
+"11","share who stayed",0.721998388396454
+"11","ridings in the attrition model",335
+"11","average marginal effect on staying, log Q4 distance",-0.00574956208779562
+"11","average marginal effect x interquartile range of log Q4 distance",-0.00661998166298138
+"11","average marginal effect on staying, log Q1 distance",0.00691782929063212
+"11","average marginal effect x interquartile range of log Q1 distance",0.0108746792726602
+"11","thermometer respondents",12262
+"11","thermometer: share at exactly 50",0.0618985483607894
+"11","thermometer: share at 100",0.141004730060349
+"11","thermometer: most frequent value",100
+"11","thermometer: second most frequent value",50
+"11","thermometer: share at the second most frequent value",0.0618985483607894
