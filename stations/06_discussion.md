@@ -11,7 +11,7 @@ Respondents in ridings closer to a well-off reserve do not report detectably mor
 H3 is supported, with the label "classification-sensitive".
 The 90% interval of β₄ (−.023 to .002) lies inside the ±.027 band set in the plan, so any association is smaller than the smallest one we said would matter.
 The verdict holds without Montreal; when the 12 unscored communities count as well-off, the estimate stays inside the band but changes sign (+.006), hence the label.
-H1b and H2 are not supported: in the West, distance to a poor reserve is not associated with perceived privilege in either direction (β₁ = .007; 95% CI −.014 to .028).
+H1b and H2 are not supported: in the West, distance to a poor reserve is not detectably associated with perceived privilege (β₁ = .007; 95% CI −.014 to .028).
 This is inconclusive, not evidence of no association: the interval allows small associations of either sign.
 Extrapolation, which needed both H1a and H1b, is not supported.
 On the thermometer, all four distance coefficients have intervals that include zero.
@@ -53,6 +53,7 @@ It is an untested coefficient in a model built for β₁; it needs a second West
 **The urban slope.**
 Among urban respondents, β₄ is −.017 (95% CI −.032 to −.003), in H1a's direction; among rural respondents it is .001.
 The urban–rural difference is −.018 (p = .031), from a secondary comparison with no predicted direction.
+The urban slope depends on the Montreal ridings and is classification-sensitive: without them it is −.008 (95% CI −.020 to .005), and with the unscored communities counted as well-off it is +.003 (95% CI −.013 to .019).
 A test would need a pre-stated urban hypothesis and finer exposure than the riding.
 
 ## Limitations, named first
@@ -60,7 +61,7 @@ A test would need a pre-stated urban hypothesis and finer exposure than the ridi
 **A cross-section.**
 No association here has a direction, and a null cannot rule out associations that cancel out; our claim is descriptive, which a cross-section can support.
 **Riding centroids, not homes.**
-Everyone in a riding gets one distance, from a point that can be tens of kilometres from home; the error biases nulls towards zero and is largest in large rural ridings.
+Everyone in a riding gets one distance, from a point that can be tens of kilometres from home; this adds noise and widens the intervals, and the error is largest in large rural ridings.
 Two centroids that fell outside their riding (Halifax, pulled to sea by Sable Island, and Flamborough–Glanbrook) were moved inside before this section was stamped; no verdict changed.
 The map and the scenario A/B distances still use the water-inclusive Elections Canada boundaries in about 85 coastal ridings, until the StatCan boundary file is on the server.
 **How reserves are classified.**
@@ -87,7 +88,7 @@ With three items (α = .845; eigenvalues 2.29 and .40; parallel analysis retains
 **Reviewer 2, answered inside the section**
 
 - *"Distance is not contact."* Agreed; we do not claim contact (contact paragraph).
-- *"Ecological exposure: riding is the wrong unit."* Agreed it is coarse; it biases towards zero, which is why the nulls are stated as nulls within the band, not as proof of no effect.
+- *"Ecological exposure: riding is the wrong unit."* Agreed it is coarse; one distance per riding adds noise and widens the intervals, which is why the results are stated as estimates inside the band or as inconclusive, not as proof of no effect.
 - *"The French result is your real finding."* It is a pattern from one of fourteen rows, tied to a differently worded item and to Quebec; we state it and say what would test it.
 - *"Holm was dropped."* Each verdict rests on its own pre-named coefficient; the subgroup patterns are labelled as patterns for that reason.
 - *"Power on the poor side."* Said explicitly; the verdict is "inconclusive", never "no effect".
@@ -96,4 +97,5 @@ With three items (α = .845; eigenvalues 2.29 and .40; parallel analysis retains
 
 1. **Centroids.** Checked and corrected 2026-12-14: `stations/notes/centroids_check.md`; before/after in `05_results.md`, Departures item 2. The urban slope moved from −.018 to −.017 (p .018); updated above.
 2. **Citations** are the keys from 02b, checked against 02c on 2026-12-14. Three quotes (Thal2017 p. 401, Enos2017 p. 69, Maxwell2019 p. 457), each verified in 02b; every page number restates a passage 02b or 02c verified. Denis2015 is still not in `02a_corpus.bib`.
-3. **Word count**: 1,200 above the rule (1,159 for the section body without the title and header note), up from 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
+3. **Word count**: 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
+4. **Brought into line with station 7, his calls of 2026-12-14.** Line 14 now says "not detectably associated" (it said "not associated … in either direction", more than an inconclusive interval allows). The centroid limitation and reviewer item 2 now say one distance per riding "adds noise and widens the intervals" (they said it "biases nulls towards zero", which is not checked; reviewer 2 of station 7 argues it is Berkson-type error). Row 14 was run under scenario A and without Montreal (`05_results.md`, under row 14): the urban slope is −.008 (p .249) without Montreal and +.003 (p .705) under A, so the urban-slope paragraph now says it depends on the Montreal ridings and is classification-sensitive.

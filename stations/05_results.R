@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -324,6 +324,50 @@ md(RT, file.path(tab, "t2_robustness.md"), "Table: Robustness rows 1-14 (04c §6
          "OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. Decision rules of 04c §5 shown for information; they do not change any verdict.",
          "Band for b4: ±.027 per log unit."))
 write.csv(RT, file.path(tab, "t2_robustness.csv"), row.names = FALSE)
+
+# Row 14 under scenario A and without Montreal (his call 3 on station 7, 2026-12-14). A check on row 14, not a new row:
+# same model as mi1/mi2 (row 14 formula, controls, province FE, riding clusters), with the condition runs of section 6
+# ((a) Montreal ridings dropped; (b) scenario A: q4_A replaces q4 in the main term and in the interaction).
+# Writes t05_row14_conditions.csv only; rob, t04, t2 and u14 are untouched (new objects are prefixed c14_).
+hr("Row 14 under scenario A and without Montreal (check on row 14)")
+c14_runs <- list(`Main` = list(main, west, "q4"), `(a) without Montreal` = list(nomtl, west %>% filter(montreal == 0), "q4"),
+                 `(b) scenario A` = list(main, west, "q4_A"))
+c14_piece <- function(m, data, a, b, cond, coefname, model) {
+  ct <- coeftable(m); stopifnot(a %in% rownames(ct), b %in% rownames(ct))      # no silent NULL from a misnamed term
+  df <- fixest::degrees_freedom(m, "t"); V <- vcov(m)
+  one <- function(piece, est, se) data.frame(run = cond, model = model, coef = coefname, piece = piece, b = est, se = se,
+    p = 2 * pt(-abs(est / se), df), lo95 = est - qt(.975, df) * se, hi95 = est + qt(.975, df) * se,
+    lo90 = est - qt(.95, df) * se, hi90 = est + qt(.95, df) * se, N = nobs(m), ridings = nrid(m, data))
+  us <- uslope(m, a, b)
+  bind_rows(one("rural slope (urban = 0)", ct[a, 1], ct[a, 2]), one("urban slope (main term + interaction)", us[[1]], us[[2]]),
+            one("difference urban - rural (interaction)", ct[b, 1], ct[b, 2])) }
+c14 <- bind_rows(lapply(names(c14_runs), function(cn) { r <- c14_runs[[cn]]; t4 <- r[[3]]
+  rhs <- f_rhs(d4 = t4, extra = c(paste0("urban:", t4), "urban:q1"))
+  m1 <- fit("priv3", r[[1]], rhs); m2 <- fit("priv3", r[[2]], rhs)
+  i4 <- grep(paste0("^", t4, ":urban$|^urban:", t4, "$"), names(coef(m1)), value = TRUE)
+  i1 <- grep("^q1:urban$|^urban:q1$", names(coef(m2)), value = TRUE); stopifnot(length(i4) == 1, length(i1) == 1)
+  bind_rows(c14_piece(m1, r[[1]], t4, i4, cn, "b4", "M1 version (national)"), c14_piece(m2, r[[2]], "q1", i1, cn, "b1", "M2 version (West)")) }))
+c14$rule <- ifelse(c14$piece == "difference urban - rural (interaction)", "(no rule: interaction)",
+             ifelse(c14$coef == "b4", mapply(rule_b4, c14$lo95, c14$hi95, c14$lo90, c14$hi90), mapply(rule_b1, c14$lo95, c14$hi95)))
+# self-check: the Main condition through this path reproduces row 14 as reported above (rob, u4, u1, vu4, vu1)
+c14_m <- function(cf, pc) c14 %>% filter(run == "Main", coef == cf, piece == pc)
+stopifnot(isTRUE(all.equal(c14_m("b4", "urban slope (main term + interaction)")$b, unname(u4[1]))),
+          isTRUE(all.equal(c14_m("b4", "urban slope (main term + interaction)")$se, unname(u4[2]))),
+          isTRUE(all.equal(c14_m("b1", "urban slope (main term + interaction)")$b, unname(u1[1]))),
+          c14_m("b4", "urban slope (main term + interaction)")$rule == vu4, c14_m("b1", "urban slope (main term + interaction)")$rule == vu1,
+          isTRUE(all.equal(c14_m("b4", "rural slope (urban = 0)")$b, rob$b[rob$row == 14 & rob$term == "b4"])),
+          isTRUE(all.equal(c14_m("b4", "difference urban - rural (interaction)")$p, rob$p[rob$row == 14 & rob$term == "urban x b4"])),
+          isTRUE(all.equal(c14_m("b1", "difference urban - rural (interaction)")$b, rob$b[rob$row == 14 & rob$term == "urban x b1"])))
+cat("Self-check passed: the Main condition reproduces row 14.\n")
+print(c14 %>% mutate(across(c(b, se, lo95, hi95, lo90, hi90), ~round(.x, 4)), p = signif(p, 3)), row.names = FALSE)
+write.csv(c14, file.path(tab, "t05_row14_conditions.csv"), row.names = FALSE)
+# the plan's classification test (04c §5: sign or significance at .05), applied to the urban slope of b4, and the same test without Montreal
+c14_u4 <- c14 %>% filter(coef == "b4", piece == "urban slope (main term + interaction)")
+for (cn in c("(a) without Montreal", "(b) scenario A")) {
+  x0 <- c14_u4 %>% filter(run == "Main"); x1 <- c14_u4 %>% filter(run == cn)
+  cat("Urban slope of b4,", cn, ": sign", sign(x1$b), "(main", sign(x0$b), "); p < .05:", x1$p < .05, "(main", x0$p < .05, ");",
+      if (sig_sign(x0) == sig_sign(x1)) "KEEPS sign and significance" else "CHANGES sign or significance",
+      "| rule:", x1$rule, "(main:", x0$rule, ")\n") }
 
 # ---- 10. Figures (grayscale, style of u01-u12) ------------------------------------------------------------
 theme_set(theme_classic(base_size = 10) + theme(strip.background = element_blank(), strip.text = element_text(face = "bold"),

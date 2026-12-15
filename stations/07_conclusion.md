@@ -28,6 +28,7 @@ In the West (those three provinces), distance to a poor reserve is not detectabl
 Feelings are not detectably colder or warmer closer to either kind of reserve: all four main intervals (two distances, two models) include zero, though two exclude it when unscored communities are reclassified.
 
 Worth remembering, as a pattern, not a finding: closer to a well-off reserve goes with more perceived privilege among respondents who answered in French (β = −.036) and urban (suburb or city) respondents (−.017), and with less in the three Western provinces (+.023).
+The urban pattern depends on the Montreal ridings and is classification-sensitive: without them it is −.008 (95% CI −.020 to .005), and with the unscored communities counted as well-off it is +.003.
 None was a test: the colonialism item differs in French, and most who answered in French live in Quebec; the urban pattern was the project's first, exploratory hypothesis; the Western estimate comes from the poor-side model; none is corrected for multiple comparisons.
 
 The data are one cross-section, explored before the plan was written, with no residential history: people may have chosen where to live by views they already held.
@@ -40,9 +41,9 @@ It would take a survey asking about conditions on reserves that locates responde
 
 ## Notes for him (not part of the section; not counted)
 
-**Word count.** 701 words for the section body (between the rules, without the `## Conclusion` heading); 753 above the second rule counting the title and the DRAFT banner. First draft 816, trimmed, then the fixes from both checks paid for with cuts. These notes are not counted.
+**Word count.** 734 words for the section body by `wc -w` (between the rules, without the `## Conclusion` heading), 787 above the second rule counting the title and the DRAFT banner; up 32 from 702 (`wc -w`; 701 by the earlier count) with the urban-pattern sentence of 2026-12-14 (decision 3). First draft 816, trimmed, then the fixes from both checks paid for with cuts. These notes are not counted.
 
-**Sources of every number.** Hook (45%, 7%, weighted population shares): station 1. N 12,990 / 334 ridings, West 3,255 / 90, α .85: station 4b. β₄ −.011 [−.026, .005], 90% [−.023, .002], band ±.027, without Montreal holds, scenario A +.006, row 4 −.023 [−.040, −.005], French −.036, urban slope −.017, Western β₄ +.023, β₁ .007 [−.014, .028], thermometer (four main intervals include zero; scenario A national β₄ .009 [.002, .016]; scenario B national β₁ .016 [.008, .023]), 4 of 14 rows: station 5 (rerun 2026-12-14, centroids corrected). The thermometer's "two exclude it" was counted in `stations/tables/t02_condition_runs.csv`, all M3 and M4 rows under Montreal, A and B: exactly those two of sixteen exclude zero. Reviewer 2 rechecked every number against 01/04b/05/06: all match. No citations (the brief allows none; the film stays in the introduction, since it is not in `02a_corpus.bib`).
+**Sources of every number.** Hook (45%, 7%, weighted population shares): station 1. N 12,990 / 334 ridings, West 3,255 / 90, α .85: station 4b. β₄ −.011 [−.026, .005], 90% [−.023, .002], band ±.027, without Montreal holds, scenario A +.006, row 4 −.023 [−.040, −.005], French −.036, urban slope −.017, Western β₄ +.023, β₁ .007 [−.014, .028], thermometer (four main intervals include zero; scenario A national β₄ .009 [.002, .016]; scenario B national β₁ .016 [.008, .023]), 4 of 14 rows: station 5 (rerun 2026-12-14, centroids corrected). Urban slope without Montreal −.008 [−.020, .005], under scenario A +.003: station 5, row 14 under scenario A and without Montreal (`stations/tables/t05_row14_conditions.csv`, 2026-12-14). The thermometer's "two exclude it" was counted in `stations/tables/t02_condition_runs.csv`, all M3 and M4 rows under Montreal, A and B: exactly those two of sixteen exclude zero. Reviewer 2 rechecked every number against 01/04b/05/06: all match. No citations (the brief allows none; the film stays in the introduction, since it is not in `02a_corpus.bib`).
 
 ### Stand-alone test (item 2)
 
@@ -59,19 +60,19 @@ A fresh `general-purpose` agent got only the section text (v1, 719 words), with 
 - Why Montreal; what "unscored" means → "12 communities with no well-being score, two of them next to Montreal".
 - Why not Manitoba → wording now 4b's exactly ("the only provinces where people both live near poor reserves and differ much in how near"); the reason Manitoba is out is not in 4b, so not added.
 - "Four" thermometer intervals → "(two distances, national and Western models)".
-- Attenuation makes H3 easier → raised; resolved under reviewer item 5 below (the claim is not added; see call 2).
+- Attenuation makes H3 easier → raised; resolved under reviewer item 5 below (the claim is not added; see decision 2).
 - "Urban" undefined → "urban (suburb or city)".
 - Not fixed (too fine for the conclusion, in 4b): the controls, clustering, weights; why the band is .027 in scale units; the French–urban overlap; no equivalence test on the poor side (the plan has none: H1b/H2 are tested on the 95% CI only).
 
 ### Reviewer 2 (item 3), objections and where each is answered
 
-1. *"Not associated in either direction … inconclusive" contradicts itself.* Fixed: "not detectably associated" (poor-side sentence). The same slip is in `06_discussion.md` line 14 (not touched here).
+1. *"Not associated in either direction … inconclusive" contradicts itself.* Fixed: "not detectably associated" (poor-side sentence). The same slip in `06_discussion.md` line 14 is now fixed there too (decision 2 pass, 2026-12-14).
 2. *The pattern is an overclaim ("most worth remembering"; "sits between subgroups that lean in opposite directions" implies cancellation; it picks its counterweights).* Cancellation claim removed; the pattern is now three coefficients, labelled "as a pattern, not a finding", followed by why none was a test. "Worth remembering" kept because the brief asks for it.
 3. *The robustness sentence omits that only one differing row is full-sample, and double-counts the subgroups.* Fixed: row 4 named with its numbers; "two are the subgroups below".
 4. *"The question it started from" mischaracterises station 1's question (recognition, not knowledge).* Fixed: "the puzzle that motivated it".
-5. *"Pulls estimates towards zero, which makes H3 easier" is wrong for an assigned riding value (Berkson-type error widens intervals, and with two correlated distances the bias has no sure sign); "little power" with no power analysis.* Fixed: "this coarse measure adds noise, and the poor-side estimate is imprecise". Station 6 says "biases nulls towards zero": see call 2.
+5. *"Pulls estimates towards zero, which makes H3 easier" is wrong for an assigned riding value (Berkson-type error widens intervals, and with two correlated distances the bias has no sure sign); "little power" with no power analysis.* Fixed: "this coarse measure adds noise, and the poor-side estimate is imprecise". Station 6 now uses the same neutral wording (decision 2).
 6. *The band is the authors' own.* Fixed: "though a band of ±.023 would leave it inconclusive" (the 90% lower bound is −.0233, so ±.023 is the widest band that would fail; "stricter than ours" was not exact, since ±.025 still passes).
-7. *The tests are not confirmatory; the urban pattern was the April hypothesis and is not run under scenario A or without Montreal.* Fixed in text: "explored before the plan was written" (limits) and "the urban pattern was the project's first, exploratory hypothesis". The missing runs: call 3.
+7. *The tests are not confirmatory; the urban pattern was the April hypothesis and is not run under scenario A or without Montreal.* Fixed in text: "explored before the plan was written" (limits) and "the urban pattern was the project's first, exploratory hypothesis". The missing runs: done (decision 3).
 8. *Causal wording ("sharpens", "makes", mechanisms stated as fact, "follows").* Fixed: "holds that … goes with a sharper line"; "makes" gone; each camp is "holds that"; "follows" → "tracks".
 9. *H1b and H3 mischaracterised.* Fixed: H1b is "less" perceived privilege; H3 is about perceived privilege, not "how the group is seen".
 10. *"Differ in how near" drops 4b's "much".* Fixed.
@@ -81,11 +82,11 @@ A fresh `general-purpose` agent got only the section text (v1, 719 words), with 
 
 Causal-word grep (effect, drive, makes, shape, leads to, because, impact, explain, cause) on the section: no hit except "fixed effects".
 
-### Calls for him (at most three)
+### Decisions (his calls, 2026-12-14)
 
-1. **The "worth remembering" item.** Options: (a) the subgroup pattern (French −.036, urban −.017 in H1a's direction; West +.023 opposite), as drafted; (b) the structural point that so few Canadians live near a poor reserve that the poor side can only be tested in three provinces. **My pick: (a)**: it is the only place the results depart from the verdicts, the urban slope is where the project began, and its caveats fit in one sentence; (b) is already in the design and limits.
-2. **Measurement error, stated two ways.** Station 6 (limitations, "Riding centroids, not homes") says the centroid error "biases nulls towards zero"; reviewer 2 argues that an assigned riding value is Berkson-type error, which mainly widens intervals, so it would make H3 harder, not easier, to support, and with two correlated distances the bias has no sure sign. This conclusion says only "adds noise". **My pick: keep the neutral wording here and align station 6 to it at its next pass**: the neutral sentence is true under either reading, and the stronger claim is not checked.
-3. **The urban slope under scenario A and without Montreal.** The conclusion features the urban slope (−.017), but row 14 was not run under scenario A or without the Montreal ridings, and its exploratory version turned positive (+.0031) under A (03 notes, before the centroid fix). **My pick: run row 14 under A and without Montreal (a few lines in `stations/05_results.R`) before you stamp this**; if it flips, the urban pattern gets the "classification-sensitive" or "Montreal-dependent" label here, or is dropped.
+1. **The "worth remembering" item stays the subgroup pattern (option a), as drafted** (French −.036 and urban −.017 in H1a's direction; West +.023 opposite). Option (b), the structural point that the poor side can only be tested in three provinces, stays in the design and limits.
+2. **Measurement error is described as "adds noise", not "biases nulls towards zero".** This section already said so; station 6 is brought into line (the centroid limitation and its reviewer note now say one distance per riding "adds noise and widens the intervals"; its line 14 slip is fixed too).
+3. **Row 14 was run under scenario A and without the Montreal ridings before he stamps.** Result (`05_results.md`, under row 14): the urban slope of β₄, −.017 (95% CI −.032 to −.003; p = .018) in the main run, is −.008 (95% CI −.020 to .005; p = .249) without Montreal, the same sign but not significant, and +.003 (95% CI −.013 to .019; p = .705) under scenario A, a change of sign. So it is classification-sensitive by the plan's test and depends on the Montreal ridings. **Labelled, not dropped:** the urban pattern stays in the pattern sentence, as his option (a) has it, and a new sentence right after it gives both labels with the two numbers. Dropping it was the alternative; I kept it because the label states what the check shows, and the urban slope is where the project began. If he prefers to drop it, cut "and urban (suburb or city) respondents (−.017)", the new sentence and "the urban pattern was the project's first, exploratory hypothesis;".
 
 ### Other notes
 

@@ -7,7 +7,7 @@
 (about 20 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`; u16–u21 come from `stations/05b_figures.R`, sourced at the end).
 
 Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v2.
-Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t00_sample_check.csv`.
+Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t00_sample_check.csv`.
 Figures: `u13_main_coefficients`, `u14_robustness_coefficients`, `u15_predicted_privilege` (PDF + PNG).
 
 ---
@@ -102,6 +102,17 @@ The rural slopes give the same verdicts as the main models.
 On the urban slopes, β₄ is −.017 (95% CI −.032 to −.003; 90% CI −.029 to −.005), which meets the H1a rule, and β₁ is .021 (95% CI −.005 to .048: inconclusive).
 Judged on the urban slope, the β₄ verdict differs.
 
+**Row 14 under scenario A and without Montreal** (a check on row 14, not a new row; `t05_row14_conditions.csv`; same model, controls, fixed effects and clustering, with the condition runs of the main models).
+Without the 34 Montreal ridings (N = 11,109; 300 ridings), the rural slope of β₄ is .001 (95% CI −.018 to .021; p = .914), the urban slope is −.008 (SE .007; 95% CI −.020 to .005; 90% CI −.018 to .003; p = .249) and the urban–rural difference is −.009 (95% CI −.025 to .008; p = .310).
+Under scenario A, the rural slope of β₄ is .010 (95% CI −.008 to .028; p = .287), the urban slope is .003 (SE .008; 95% CI −.013 to .019; 90% CI −.010 to .016; p = .705) and the urban–rural difference is −.007 (95% CI −.021 to .008; p = .358).
+In the West, which contains no Montreal riding, β₁ without Montreal is the row 14 estimate above.
+Under scenario A, the rural slope of β₁ in the West is −.006 (95% CI −.031 to .018; p = .625), the urban slope is .021 (SE .013; 95% CI −.005 to .048; p = .113) and the urban–rural difference is .027 (95% CI −.002 to .057; p = .067).
+The urban slope of β₄ keeps its sign without Montreal but loses its significance at .05; under scenario A it changes sign and loses its significance.
+By the plan's classification test (a change of sign or of significance at .05 under scenario A), the urban slope of β₄ is classification-sensitive; it also depends on the Montreal ridings.
+Under both conditions the 90% interval of the urban slope lies inside the band, so the rule gives H3 for it there, the main verdict.
+The urban slope of β₁ stays inconclusive under both.
+The robustness count below is from the main runs and does not change.
+
 In 10 of the 14 rows every coefficient keeps the main verdict (rows 1–3, 5, 6 and 8–12), with row 14 judged on the urban slope.
 In four rows the β₄ verdict differs.
 In row 4, β₄ is −.023 (95% CI −.040 to −.005), which meets the H1a rule.
@@ -156,6 +167,7 @@ At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.010
 - Multilevel model (`lmer`), national: riding intercept SD .043, residual SD .281.
 
 ### Decisions (his calls, 2026-12-14)
+- Row 14 run under scenario A and without the Montreal ridings (call 3 on station 7), before he stamps the conclusion: a check on row 14, not a new row, in `t05_row14_conditions.csv` and the log; nothing else in the script's output moved. The urban slope of β₄ (−.017, p = .018) is −.008 (p = .249) without Montreal and +.003 (p = .705) under A: classification-sensitive by the §5 test and dependent on the Montreal ridings. Scenario B was not run for row 14 (not asked; B is the β₁ test, and the β₁ urban slope is inconclusive in all three runs).
 - Row 14 urban slope added as its own lines to Table 2 and to u14, so they match the text (added after the counts, so the counts are unchanged).
 - Row 2 keeps Wald p-values (no `lmerTest`).
 
