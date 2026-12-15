@@ -1,0 +1,68 @@
+"quantity","value"
+"2025 respondents",20180
+"2025 non-Indigenous",19475
+"2025 non-Indigenous in the post-election survey",13654
+"2025 answered at least one item",13379
+"2025 answered all three",12059
+"2025 all three, riding code matches the project's file",11874
+"2025 all three, match rate",0.984658761091301
+"2025 unmatched: in a territory",34
+"2025 unmatched: riding unknown (xx999)",151
+"2025 missing on age",0
+"2025 missing on female",79
+"2025 missing on educ",15
+"2025 missing on born_canada",47
+"2025 missing on urban",79
+"2025 main sample",11661
+"2025 main ridings",334
+"2025 median respondents per riding",34.5
+"2025 West sample",3249
+"2025 West ridings",90
+"2025 Montreal-area respondents",1192
+"2025 share answering in French",0.185147071434697
+"2021 scale mean",0.431697459584296
+"2021 scale SD",0.298627247917141
+"2021 alpha (raw)",0.844953073566694
+"2021 eigenvalue 1",2.29307544861149
+"2021 eigenvalue 2",0.396901353188675
+"2021 eigenvalue 3",0.310023198199832
+"2021 item mean, favors",0.488972286374134
+"2021 item mean, deserve",0.424441878367975
+"2021 item mean, colon",0.381678214010778
+"2021 mean of age",53.9715935334873
+"2021 mean of female",0.524018475750577
+"2021 mean of educ",7.7891454965358
+"2021 mean of born_canada",0.840338722093918
+"2021 mean of urban",0.703310238645112
+"2021 distinct nearest well-off reserves",86
+"2021 distinct nearest poor reserves, West",30
+"2021 interquartile range of log distance to a well-off reserve",1.11220115796682
+"2025 scale mean",0.47578109367407
+"2025 scale SD",0.296363257887273
+"2025 alpha (raw)",0.833551389675787
+"2025 eigenvalue 1",2.25463133972612
+"2025 eigenvalue 2",0.439602402661477
+"2025 eigenvalue 3",0.305766257612406
+"2025 item mean, favors",0.508446959951977
+"2025 item mean, deserve",0.490523968784838
+"2025 item mean, colon",0.428372352285396
+"2025 mean of age",52.7867249807049
+"2025 mean of female",0.502701312065861
+"2025 mean of educ",7.73081210873853
+"2025 mean of born_canada",0.814595660749507
+"2025 mean of urban",0.80687762627562
+"2025 distinct nearest well-off reserves",86
+"2025 distinct nearest poor reserves, West",30
+"2025 interquartile range of log distance to a well-off reserve",1.12258516323783
+"ridings compared across waves",334
+"r of riding urban shares, 2021 and 2025",0.904970237175715
+"r of riding French shares in Quebec, 2021 and 2025",0.929573877597202
+"r of riding mean resentment, 2021 and 2025",0.691194372676978
+"2021 M1 b4 riding clusters: smallest coefficient detectable at 80% power",0.0216371792724364
+"2021 M1 b4 nearest reserve clusters: smallest coefficient detectable at 80% power",0.0335527778677409
+"2021 M2 b1 riding clusters: smallest coefficient detectable at 80% power",0.0301847474928719
+"2021 M2 b1 nearest reserve clusters: smallest coefficient detectable at 80% power",0.0405537010807486
+"2025 M1 b4 riding clusters: smallest coefficient detectable at 80% power",0.0169916566780626
+"2025 M1 b4 nearest reserve clusters: smallest coefficient detectable at 80% power",0.0265791369542323
+"2025 M2 b1 riding clusters: smallest coefficient detectable at 80% power",0.0291661593154685
+"2025 M2 b1 nearest reserve clusters: smallest coefficient detectable at 80% power",0.030383723582072

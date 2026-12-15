@@ -1,6 +1,6 @@
 # Station 9 · Supplement (DRAFT, 2026-12-15)
 
-*DRAFT for him to rewrite. What the cut to length moved out of the text (seventh batch), one sentence per line. The wording and the numbers are those of the sections before the cut (commit 61baf30), except for the numbering, the linking sentences and Tables S2, S7, S9 and S10, which are printed from `stations/tables/`. Not counted in the journal's 9,000 words.*
+*DRAFT for him to rewrite. What the cut to length moved out of the text (seventh batch), one sentence per line. The wording and the numbers are those of the sections before the cut (commit 61baf30), except for the numbering, the linking sentences and Tables S2, S7, S9 and S10, which are printed from `stations/tables/`. S14 is new (eighth batch, 2026-12-15). Not counted in the journal's 9,000 words.*
 
 ---
 
@@ -21,6 +21,7 @@
 | S11 | Subgroup patterns; Tables S9 to S11 | Results |
 | S12 | Other checks, and how each check reads | Results |
 | S13 | The discussion and the limitations at more length | Discussion |
+| S14 | The same models in the 2025 CES; Tables S12 to S14 | Results |
 
 Figures 1 to 4 and Table 1 are in the text.
 
@@ -797,9 +798,7 @@ With six age bands and eleven education categories, β₄ is −.010 (95% CI −
 6.2% of thermometer answers are exactly 50, the most common answer after 100 (14.1%); without them, the national β₄ on coldness is −.001 (95% CI −.009 to .007), against −.002 with them.
 
 **Another CES wave.**
-No replication was run.
-The project's archives hold only harmonised extracts of the 2019 and 2025 CES (37,822 and 20,180 respondents), with none of the three items and no riding, and no codebook for either wave, so the wording of the items in those waves could not be checked.
-Beauvais and Stolle (2022) built an Indigenous-resentment scale from items of the 2019 CES, for 872 White respondents, but their article does not print the items.
+The 2025 CES carries the three items and the ridings, and the 2019 CES does not; the same models on the 2025 wave are in S14.
 
 **Five checks disagree with the analysis plan's reading of the main model, H3 for β₄.**
 The regional slopes of β₄ are not equal (F(4, 333) = 10.98, p < .001; under scenario A, F(4, 333) = 2.74, p = .029): British Columbia's is +.033 and Quebec's −.041, both outside the band, on opposite sides; under scenario A British Columbia's stays there and Quebec's is zero (+.0005).
@@ -833,13 +832,13 @@ The distance bins also do not reproduce the log slope's shape (Supplement S10).
 - Attrition (S12): **agrees**: staying does not vary detectably with either distance.
 - Age and education as categories (S12): **agrees** (H3 with riding clusters; β₁ inconclusive).
 - The thermometer's heap (S12): **agrees**: no association with or without the answers at 50.
-- Another CES wave (S12): **not run**: no usable file.
+- Another CES wave (S14): **agrees** with the plan's reading (H3 for β₄ with either clustering; β₁ inconclusive), and so departs from our verdict on H3, inconclusive in 2021.
 
 ## S13. The discussion and the limitations at more length
 
 **What would test the regional split.**
-Testing the split would take a regional hypothesis stated in advance, another sample, a well-being score for those 12 communities, and a way to separate nearness from density.
-Another wave carrying the same items stays future work; the 2019 CES would have to be obtained first, since an Indigenous-resentment scale has already been built from a module of it [@BeauvaisStolle2022], and its items checked against ours.
+Testing the split would take a regional hypothesis stated in advance, a well-being score for those 12 communities, and a way to separate nearness from density.
+The 2025 CES offers another sample for it; we have not estimated the regional slopes there, though we have seen the Western one (S14).
 
 **The picture in the head (H1a, H1b).**
 Extrapolation rested on Thal's finding that the affluent perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" [@Thal2017, p. 401], and on Mo and Conn's that disadvantage is recognised where its structures are visible [@MoConn2018, p. 724].
@@ -848,7 +847,7 @@ This does not contradict @Thal2017 or @Gilens1996, whose samples are neighbourho
 
 **Subtyping (H3).**
 The subtyping literature expects atypical members to be set apart from the category [@RothbartJohn1985, p. 91; @WeberCrocker1983, p. 976].
-A small association would fit that, but we cannot show that the association is small, and a small one would not separate subtyping from no association at all.
+A small association would fit that, but our rule supports H3 in 2025 and is inconclusive in 2021 (S14), and a small one would not separate subtyping from no association at all.
 Denis's town shows both a picture drawn from nearby members and subtyping [@Denis2015, pp. 229-230]; our data cannot show either at work.
 
 **Threat and salience.**
@@ -907,10 +906,133 @@ Earlier versions of the project modelled these data before the analysis plan fix
 With three items (α = .84; eigenvalues 2.29 and .40; parallel analysis retains one), the one-factor model is just-identified and has no fit test.
 None of the three asks directly about discrimination; on the four-item version that does (row 7), β₄ is −.020 (95% CI −.041 to .001), inconclusive.
 
+## S14. The same models in the 2025 CES
+
+**Which waves carry the items.**
+We looked for the three resentment items in the raw files of the 2019 CES (online and phone) and of the 2025 CES (online).
+Neither 2019 file has any of them: there, Indigenous peoples appear only in questions on ethnicity and language and, online, in a feelings thermometer (`pes19_groups1_1`).
+Some 2019 online respondents also answered extra question modules, which the public file leaves out; their authors may release them, and they can be merged with it by respondent (CES 2019 codebook, 18-19).
+Beauvais and Stolle (2022) built their Indigenous-resentment scale from a module of that survey, for 872 White respondents.
+Their module, with its items and the respondent identifier (`cps19_ResponseId`), is what a 2019 replication would need.
+The 2025 file has all three, asked of everyone in the post-election survey, and a riding for each respondent (Table S12).
+
+**Table S12. The three items and the riding in other CES waves.**
+
+| Wave | Respondents | Items present (variables) | Riding variable | Riding codes found in our file (of 335) | Respondents matched to a riding | Non-Indigenous respondents | of whom answered all three items |
+|---|---|---|---|---|---|---|---|
+| 2019 online | 37,822 | none | `constituencynumber` | 335 | 37,210 (98.4%) | 36,054 | 0 |
+| 2019 phone | 4,021 | none | `feduid` | 331 | 3,392 (84.4%) | 3,856 | 0 |
+| 2025 online | 20,180 | three (`pes25_indig_favors`, `pes25_indig_deserve`, `pes25_indig_col`) | `feduid` | 335 | 19,863 (98.4%) | 19,475 | 12,059 |
+
+*Unmatched respondents live in a territory or have no known riding.*
+*Non-Indigenous: did not report an Indigenous identity (2025, the question of 2021) or ethnicity (2019).*
+
+**The items.**
+In English, the 2025 items are those of 2021 with "Indigenous peoples" in the place of "Aboriginal peoples" (CES 2025 codebook, 251-253):
+"Irish, Italian, Jewish and many other minorities overcame prejudice and worked their way up. Indigenous peoples in Canada should do the same without any special favors";
+"Over the past few years, Indigenous peoples have gotten less than they deserve";
+and "Generations of colonialism and discrimination have created conditions that make it difficult for Indigenous peoples to work their way out of the lower class".
+The French third item again asks whether conditions make it "à peu près impossible" to escape poverty.
+The answers, the coding and the scale are the same; Cronbach's α is .83 (.84 in 2021), the mean .48 (.43) and the standard deviation .30 (.30).
+
+**The ridings.**
+The 2025 election was fought on new boundaries, but the file gives each respondent's riding on the 2013 ones, those of 2019 and 2021, assigned from the postal code (codebook, 207).
+All 335 codes in our riding file appear, and 98.5% of the non-Indigenous respondents who answered all three items match one; the other 185 live in a territory (34) or have no known riding (151).
+The codes denote the same places: the share of respondents in a city or suburb correlates at .90 between the two waves across ridings.
+The distances are therefore those of the main analysis, unchanged.
+
+**Sample.**
+Of 19,475 non-Indigenous respondents, 13,654 took the post-election survey, 12,059 answered all three items, 11,874 of them match a riding, and 11,661 have every control, in the same 334 ridings as in 2021.
+The West has 3,249 respondents in 90 ridings, and the Montreal-area ridings 1,192.
+
+**What differs from 2021.**
+*The urban control.*
+The 2025 survey asks whether respondents live in a city, a suburb or a rural area, not in one of five sizes of place; we code city and suburb as urban.
+People in small towns must choose, and 81% count as urban, against 70% in 2021, so we also run both waves without this control.
+*The order of events.*
+We chose the 2025 models, samples and rules before estimating anything on that wave, but knowing the 2021 results; they are those of the analysis plan, with the standard errors of Table 1.
+*What is new and what is not.*
+The answers are new, but the ridings, the distances and the 86 nearest well-off reserves are the same, and riding means of resentment correlate at .69 between the waves.
+This checks whether the 2021 estimates depend on that sample or that year; it does not test them on other places, and anything about a riding that confounds its distance is likely to do so in both waves.
+The file has no identifier that would show whether some respondents took part in both.
+
+**Results.**
+
+**Table S13. The 2021 and 2025 estimates under the same rules.**
+
+| Coefficient and run | Clusters | 2021: estimate (95% CI; 90% CI) | Rule, 2021 | 2025: estimate (95% CI; 90% CI) | Rule, 2025 |
+|---|---|---|---|---|---|
+| β₄, M1 (H1a, H3) | riding (334) | −.011 (−.026 to .005; −.023 to .002) | H3 supported | −.004 (−.016 to .008; −.014 to .006) | H3 supported |
+| β₄, M1 (H1a, H3) | nearest reserve (86) | −.011 (−.034 to .013; −.030 to .009) | inconclusive | −.004 (−.022 to .015; −.019 to .012) | H3 supported |
+| β₄, M1, without Montreal | riding (300) | −.003 (−.016 to .010; −.014 to .007) | H3 supported | −.0002 (−.012 to .011; −.010 to .009) | H3 supported |
+| β₄, M1, without Montreal | nearest reserve (86) | −.003 (−.021 to .015; −.018 to .012) | H3 supported | −.0002 (−.016 to .016; −.014 to .013) | H3 supported |
+| β₄, M1, scenario A | riding (334) | .006 (−.009 to .021; −.006 to .019) | H3 supported | .003 (−.008 to .014; −.006 to .012) | H3 supported |
+| β₄, M1, scenario A | nearest reserve (90) | .006 (−.015 to .027; −.011 to .024) | H3 supported | .003 (−.012 to .019; −.009 to .016) | H3 supported |
+| β₄, M1, without the urban control | riding (334) | −.005 (−.021 to .010; −.018 to .007) | H3 supported | .001 (−.012 to .013; −.010 to .011) | H3 supported |
+| β₄, M1, without the urban control | nearest reserve (86) | −.005 (−.030 to .019; −.026 to .015) | H3 supported | .001 (−.019 to .020; −.016 to .017) | H3 supported |
+| β₁, West (H1b) | riding (90) | .007 (−.014 to .028; −.011 to .024) | inconclusive | −.003 (−.024 to .017; −.020 to .014) | inconclusive |
+| β₁, West (H1b) | nearest reserve (30) | .007 (−.022 to .035; −.017 to .031) | inconclusive | −.003 (−.025 to .018; −.021 to .015) | inconclusive |
+| β₁, West, scenario B | riding (90) | .007 (−.013 to .027; −.010 to .023) | inconclusive | −.005 (−.026 to .015; −.022 to .012) | inconclusive |
+| β₁, West, scenario B | nearest reserve (31) | .007 (−.020 to .033; −.015 to .029) | inconclusive | −.005 (−.027 to .017; −.023 to .013) | inconclusive |
+| β₁, West, without the urban control | riding (90) | .007 (−.015 to .028; −.011 to .025) | inconclusive | −.003 (−.024 to .017; −.021 to .014) | inconclusive |
+| β₁, West, without the urban control | nearest reserve (30) | .007 (−.022 to .036; −.018 to .031) | inconclusive | −.003 (−.025 to .018; −.021 to .015) | inconclusive |
+| β₁, M1 (not a test) | riding (334) | .003 (−.013 to .018; −.010 to .016) | — | −.004 (−.018 to .011; −.016 to .009) | — |
+| β₁, M1 (not a test) | nearest reserve (48) | .003 (−.021 to .026; −.017 to .022) | — | −.004 (−.020 to .013; −.017 to .010) | — |
+| β₄, West (not a test) | riding (90) | .023 (.004 to .042; .007 to .039) | — | .022 (.006 to .039; .009 to .036) | — |
+| β₄, West (not a test) | nearest reserve (33) | .023 (.007 to .039; .009 to .036) | — | .022 (.008 to .037; .010 to .035) | — |
+
+*Same model, controls and province fixed effects as the main models; unweighted; N = 12,990 and 11,661 (M1), 3,255 and 3,249 (West).*
+*Number of clusters in parentheses; nearest reserve: well-off for β₄, poor for β₁.*
+*H1a and H3 rest on the nearest-reserve rows, H1b on the riding rows (Table 1).*
+
+*H1a: not supported, as in 2021.*
+β₄ is −.004, and its 95% interval includes zero with either clustering (−.022 to .015 with nearest-reserve clusters).
+*H3: supported in 2025, inconclusive in 2021.*
+With standard errors clustered by nearest well-off reserve, the 90% interval is −.019 to .012, inside the band of ±.027; it is also inside without the Montreal ridings, under scenario A and without the urban control.
+With the plan's riding clusters, H3 is supported in both waves.
+The sign of β₄ again changes under scenario A (+.003), so by the plan's rule the result carries the label "classification-sensitive", though no version is distinguishable from zero.
+*H1b: not supported and inconclusive, as in 2021.*
+β₁ in the West is −.003 (95% CI −.024 to .017), and the smallest coefficient detectable at 80% power is .029, still above the band: this repeats an underpowered test, and is not evidence of no association.
+
+*Do the waves differ?*
+Not detectably.
+In one model of both waves, with every term free to differ between them, β₄ is higher by .007 in 2025 (95% CI −.005 to .019; p = .256 with nearest-reserve clusters), and β₁ in the West lower by .010 (95% CI −.027 to .007; p = .252 with riding clusters).
+So the two verdicts on H3 differ because one interval crosses the band's edge and the other does not, not because the association is shown to have changed.
+The 2025 interval is narrower (standard error .009, against .012) and its estimate closer to zero.
+
+*The Western pattern.*
+β₄ in the West, which no hypothesis names, is +.022 in 2025 (95% CI .006 to .039), against +.023 in 2021: resentment is again lower closer to a well-off reserve.
+Its 90% interval (.009 to .036) leaves the band, so H3 at the national level in 2025 does not mean that the association is small in every region.
+In 2021 it was not detectable with the riding's density, income and Indigenous share in the model (S11), and that model was not run on 2025.
+The five regional slopes (S8) were not estimated on 2025 either.
+
+**Table S14. The main models in both waves.**
+
+| | M1, 2021 | M1, 2025 | M2 (West), 2021 | M2 (West), 2025 |
+|---|---|---|---|---|
+| Log distance, nearest well-off reserve, β₄ | −.011 (.008) | −.004 (.006) | .023* (.010) | .022** (.008) |
+| Log distance, nearest poor reserve, β₁ | .003 (.008) | −.004 (.008) | .007 (.011) | −.003 (.010) |
+| Age (years) | .003*** (.000) | .002*** (.000) | .003*** (.000) | .003*** (.000) |
+| Woman | −.079*** (.005) | −.075*** (.005) | −.052*** (.011) | −.066*** (.012) |
+| Education (1-11) | −.019*** (.001) | −.020*** (.002) | −.028*** (.003) | −.026*** (.003) |
+| Born in Canada | −.018* (.008) | −.018* (.007) | −.020 (.013) | −.030* (.013) |
+| Urban | −.055*** (.007) | −.046*** (.008) | −.022 (.017) | −.017 (.014) |
+| Respondents (N) | 12,990 | 11,661 | 3,255 | 3,249 |
+| Ridings (clusters) | 334 | 334 | 90 | 90 |
+| R² | .096 | .079 | .082 | .086 |
+
+*OLS, unweighted; standard errors clustered by riding in parentheses; province fixed effects.*
+*\* p < .05, \*\* p < .01, \*\*\* p < .001 (two-sided).*
+*Urban: suburb or large town or city in 2021; city or suburb in 2025.*
+
 ---
 
 ## Notes for him (not part of the supplement)
 
+- **S14 (2026-12-15, eighth batch).** Script `stations/05c_replication.R`, log `tables/05c_replication_log.txt`. Table S12 is `t11_replication_inventory.csv`, Table S13 `t12_replication_coefficients.csv`, Table S14 `t14_replication_models.md`; every other number is in `t13_replication_quantities.csv`.
+  The script stops unless it first reproduces the 2021 estimates of `t02` and `t07`.
+  The labels in the 2025 file are cut at 80 characters, so the full wording, the French items and the origin of the riding come from the public codebook (Dataverse doi:10.7910/DVN/2YAQ8D, "Technical Report and Codebook v1", pp. 207, 251-253 and 382), which is not in the CES folder. The absence of the items in 2019 was checked the same way, in the online codebook (doi:10.7910/DVN/DUS88V, v1.1, pp. 18-19 and 310-311) and the English phone questionnaires (doi:10.7910/DVN/8RHLG1), because many labels of the 2019 files are cut or generic.
+  S12 and S13 no longer say that no replication was run or that the 2019 wave comes first.
 - **Where it comes from.** S1: 02c and 03. S2: 03's Disclosure and the departures list in 05's notes. S3 and S4: 04 and 04b. S5 to S12: 05. S11 also: 06's three-pattern paragraph and its table. S13: 06.
 - **Moved, not deleted: checked by script.** Of the 666 lines of the sections before the cut, 518 are in the text or here word for word, apart from table, figure and section numbers.
   The other 148 are reworded, renumbered or said elsewhere (most are 06 and 07 repeating 05), or are transitions; no number in them is lost.

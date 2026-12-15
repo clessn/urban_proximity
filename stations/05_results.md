@@ -79,6 +79,12 @@ The first two are classification-sensitive, and the urban one is also Montreal-d
 **Other checks.**
 Adding Manitoba to the West, separating respondents born in Canada from immigrants, modelling who stayed for the post-election survey, and entering age and education as categories change no verdict; they are in Supplement S12, with the placebo outcome.
 
+**The same models in the 2025 CES.**
+The 2025 wave asks the same items; we ran the same models on 11,661 respondents in the same ridings (Supplement S14).
+H1a (β₄ = −.004; 95% CI −.022 to .015, nearest-reserve clusters) and H1b (Western β₁ = −.003; 95% CI −.024 to .017; still underpowered) are again not supported.
+H3 is supported, though classification-sensitive, with either clustering (90% CI −.019 to .012), but the two waves' β₄ do not differ detectably (p = .256).
+The places are the same, so this checks the sample and the year only.
+
 ---
 
 ## Captions (body figures; counted with the captions, not with the section)
@@ -110,6 +116,15 @@ Ticks: ridings.
 ---
 
 ## Notes for him (not part of the section)
+
+### Eighth batch (2026-12-15): the 2025 CES (fix 21)
+
+- **Neither 2019 file has the items; the 2025 file has all three and 2013 ridings.** The 2019 items would be in a researchers' module left out of the public file (Beauvais and Stolle's; mergeable by respondent): ask them if he wants 2019, though their sample is 872 White respondents. This replaces "Wave to obtain first: the 2019 CES" in the fifth batch below. Files read in `~/globales-private/files/can/ces/`, read only; nothing respondent-level is in the repository.
+- **Run:** `Rscript stations/05c_replication.R > stations/tables/05c_replication_log.txt 2>&1`. It writes `t11` to `t14` (Tables S12 to S14) and touches no earlier table or figure.
+- **The verdicts of the paper stay those of 2021.** In 2025 the same rules give: H1a not supported, H3 supported (classification-sensitive, by sign only), H1b inconclusive.
+- **For him to decide:** how much weight H3 gets from 2025, and whether the abstract (01) and Data (04b) name the second wave; neither does yet.
+- **Not run on 2025, to avoid more looks at the data before he decides:** the five regional slopes, the density check, the pooled estimate of both waves.
+- **Length:** the new paragraph takes the section over its 1,300 words; the total stays far below 9,000.
 
 ### Seventh batch (2026-12-15): cut to length, with a supplement
 
@@ -155,6 +170,9 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Table S9 | Table A3 | `t06_patterns_conditions.csv` (French, English and Western β₄ without Montreal and under scenario A) | Supplement S11 |
 | Table S10 | Table A4 | `t05_row14_conditions.csv` (urban and rural slopes, same conditions) | Supplement S11 |
 | Table S11 | (06, notes) | the three subgroup patterns side by side | Supplement S11 |
+| Table S12 | (new) | `t11_replication_inventory.csv` (the items and ridings in the 2019 and 2025 CES) | Supplement S14 |
+| Table S13 | (new) | `t12_replication_coefficients.csv` (2021 and 2025 under the same rules) | Supplement S14 |
+| Table S14 | (new) | `t14_replication_models.md` (M1 and M2 in both waves) | Supplement S14 |
 | Figure 1 | (same) | `u18_map_ridings_reserves` | 04b, Data |
 | Figure 2 | (same) | `u19_outcomes_violin` | 04b, Variables |
 | Figure 3 | (same) | `u13_main_coefficients` (β₄ in M1 with both intervals: riding and nearest-reserve clusters) | 05, Results |
@@ -238,7 +256,7 @@ At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.010
 - **Density** is not a column of `riding_context_2021.csv`: it is that file's 2021 population over `LANDAREA` (km²) in `proximity_fed_v2.csv`.
 - **Core distance:** the only metropolitan file is the CMA boundary file in `data/dl_commerce/cma`. Distance to a boundary is zero for every riding inside, which is another variable, so it was not used in its place.
 - **Variables:** non-Indigenous is `cps21_vismin_4` ≠ 1; the placebo is `pes21_hostile4` ("don't know" missing); staying is a non-missing `pes21_consent`.
-- **Wave to obtain first: the 2019 CES, online** (doi:10.5683/SP3/ZRKSXR), because a published scale of the same name was built from a module of it, and the article says that the file gives each respondent's forward sortation area (Beauvais and Stolle 2022, 70), which could place respondents in ridings; then 2025 (doi:10.7910/DVN/2YAQ8D). Searched: this repository and the sibling project folders (harmonised files in `article_crumbling_center`, whose two older Indigenous items, a thermometer and a "tried harder" item, are empty for 2019 and are not ours; the only CES codebook found is 1993's). Raw files with these names exist elsewhere on this machine, outside the folders this batch could open; they were not opened.
+- *(Superseded by the eighth batch.)* **Wave to obtain first: the 2019 CES, online** (doi:10.5683/SP3/ZRKSXR), because a published scale of the same name was built from a module of it, and the article says that the file gives each respondent's forward sortation area (Beauvais and Stolle 2022, 70), which could place respondents in ridings; then 2025 (doi:10.7910/DVN/2YAQ8D). Searched: this repository and the sibling project folders (harmonised files in `article_crumbling_center`, whose two older Indigenous items, a thermometer and a "tried harder" item, are empty for 2019 and are not ours; the only CES codebook found is 1993's). Raw files with these names exist elsewhere on this machine, outside the folders this batch could open; they were not opened.
 - **Rerun.** Every earlier table is byte-identical, the log only gains lines, and all 21 figure PDFs render pixel-identical (`pdftoppm` at 100 dpi, `compare -metric AE` = 0) and were restored.
 
 ### Third batch (2026-12-15): the regional split under scenario A, loose ends

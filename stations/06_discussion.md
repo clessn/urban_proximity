@@ -11,6 +11,8 @@ Respondents in ridings closer to a well-off reserve do not report detectably mor
 The second is an underpowered test, not evidence of no association.
 H3, that there is no association with distance to a well-off reserve larger than ±.027, is inconclusive.
 It would be supported with the standard errors of our plan; with those clustered by nearest well-off reserve, we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.
+In the 2025 wave of the survey, with the same ridings and reserves, the same rules again support neither H1a nor H1b, but they do support H3 with either clustering (β₄ = −.004; 90% CI −.019 to .012).
+But the two estimates do not differ detectably, the Western slope is again positive (+.022), and we did not estimate the regional slopes in 2025, so we do not take the second wave as showing that the association is small everywhere (Supplement S14).
 
 Nor can we set aside the metropolitan setting.
 With the riding's density, income and Indigenous share in the model, β₄ is −.019, which would meet the rule for H1a.
@@ -28,7 +30,7 @@ British Columbia is an example: resentment is lower there closer to a well-off r
 It is not proof, because it may be a pattern of density rather than of reserves: the ridings near a well-off reserve there are also the dense ones, and the slope is close to zero if density has one slope for the whole country.
 Quebec's slope runs the other way, but it is classification-sensitive: whether Quebec differs from no association depends on how the 12 unscored communities, two of them next to Montreal, are classified, which the index cannot settle.
 The narrower patterns largely restate this split: nearly all French-language respondents live in Quebec, whose slope does not differ detectably by language, and the West includes British Columbia.
-Testing the split would take a regional hypothesis stated in advance, another sample, a well-being score for those 12 communities, and a way to separate nearness from density.
+Testing the split would take a regional hypothesis stated in advance, which the 2025 wave could test, a well-being score for those 12 communities, and a way to separate nearness from density.
 
 ## What this means for each camp
 
@@ -39,7 +41,7 @@ This does not contradict Thal or Gilens, whose samples are neighbourhoods and th
 
 **Subtyping (H3).**
 A small association would fit the claim that atypical members are set apart [@RothbartJohn1985, p. 91; @WeberCrocker1983, p. 976].
-But we cannot show that the association is small, and a small one would not separate subtyping from no association at all.
+But our rule supports H3 in 2025 and is inconclusive in 2021, and a small association would not separate subtyping from no association at all.
 Denis's town shows both a picture drawn from nearby members and subtyping [@Denis2015, pp. 229-230]; our data cannot show either at work.
 
 **Threat, salience and contact.**
@@ -85,6 +87,10 @@ The thermometer is a single item.
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+**Eighth batch (2026-12-15): the 2025 CES**
+
+- Two sentences in "What we found", one changed under Subtyping ("we cannot show that the association is small" is now what the rule gives in each wave), and "another sample" is now the 2025 wave in the regional section: its five regional slopes were not estimated, only the Western β₄ was seen (+.022). Numbers: Supplement S14. "Another wave is future work, 2019 first", below, is superseded: neither 2019 file has the items.
 
 **Seventh batch (2026-12-15): cut to length**
 

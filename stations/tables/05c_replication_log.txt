@@ -1,0 +1,251 @@
+Spherical geometry (s2) switched off
+
+========== Self-check on 2021 ==========
+2021 M1 and M2, conditions and both clusterings: identical to t02_condition_runs.csv and t07_review_checks.csv
+
+========== Inventory ==========
+Variables that name Indigenous peoples or carry the items' words, 2019 online: cps19_ethnicity_23 cps19_ethnicity_33 cps19_language_70 pes19_lang pes19_lang_70_TEXT 
+2019 phone: q66a_15 q66_16 
+2025 online (items and identity): cps25_spend_rec_indi cps25_vismin_4 pes25_indig_favors pes25_indig_deserve pes25_indig_col 
+pes25_indig_favors | Irish, Italian, Jewish and many other minorities overcame prejudice and worked t 
+               1. Strongly disagree                2. Somewhat disagree 
+                                  1                                   2 
+      3. Neither agree nor disagree                   4. Somewhat agree 
+                                  3                                   4 
+                  5. Strongly agree 6. Don't know/ Prefer not to answer 
+                                  5                                   6 
+pes25_indig_deserve | Over the past few years, Indigenous peoples have gotten less than they deserve. 
+               1. Strongly disagree                2. Somewhat disagree 
+                                  1                                   2 
+      3. Neither agree nor disagree                   4. Somewhat agree 
+                                  3                                   4 
+                  5. Strongly agree 6. Don't know/ Prefer not to answer 
+                                  5                                   6 
+pes25_indig_col | Generations of colonialism and discrimination have created conditions that make 
+               1. Strongly disagree                2. Somewhat disagree 
+                                  1                                   2 
+      3. Neither agree nor disagree                   4. Somewhat agree 
+                                  3                                   4 
+                  5. Strongly agree 6. Don't know/ Prefer not to answer 
+                                  5                                   6 
+        wave respondents items_present
+ 2019 online       37822             0
+  2019 phone        4021             0
+ 2025 online       20180             3
+                                                variables    riding_variable
+                                                     none constituencynumber
+                                                     none             feduid
+ pes25_indig_favors; pes25_indig_deserve; pes25_indig_col             feduid
+ riding_codes_matched respondents_matched non_indigenous
+                  335               37210          36054
+                  331                3392           3856
+                  335               19863          19475
+ non_indigenous_all_three_items
+                              0
+                              0
+                          12059
+Labels only. The 2019 online codebook (pp. 310-311) also has an Aboriginal Peoples thermometer, pes19_groups1_1, whose label in the file is generic;
+it has none of the three items (nor do the English phone questionnaires) and says that researchers' modules are not in the file (pp. 18-19).
+
+========== 2025 sample ==========
+2025 respondents : 20180 
+2025 non-Indigenous : 19475 
+2025 non-Indigenous in the post-election survey : 13654 
+2025 answered at least one item : 13379 
+2025 answered all three : 12059 
+2025 all three, riding code matches the project's file : 11874 
+2025 all three, match rate : 0.9846588 
+2025 unmatched: in a territory : 34 
+2025 unmatched: riding unknown (xx999) : 151 
+2025 missing on age : 0 
+2025 missing on female : 79 
+2025 missing on educ : 15 
+2025 missing on born_canada : 47 
+2025 missing on urban : 79 
+2025 main sample : 11661 
+2025 main ridings : 334 
+2025 median respondents per riding : 34.5 
+2025 West sample : 3249 
+2025 West ridings : 90 
+2025 Montreal-area respondents : 1192 
+2025 share answering in French : 0.1851471 
+2021 scale mean : 0.4316975 
+2021 scale SD : 0.2986272 
+2021 alpha (raw) : 0.8449531 
+2021 eigenvalue 1 : 2.293075 
+2021 eigenvalue 2 : 0.3969014 
+2021 eigenvalue 3 : 0.3100232 
+2021 item mean, favors : 0.4889723 
+2021 item mean, deserve : 0.4244419 
+2021 item mean, colon : 0.3816782 
+2021 mean of age : 53.97159 
+2021 mean of female : 0.5240185 
+2021 mean of educ : 7.789145 
+2021 mean of born_canada : 0.8403387 
+2021 mean of urban : 0.7033102 
+2021 distinct nearest well-off reserves : 86 
+2021 distinct nearest poor reserves, West : 30 
+2021 interquartile range of log distance to a well-off reserve : 1.112201 
+2025 scale mean : 0.4757811 
+2025 scale SD : 0.2963633 
+2025 alpha (raw) : 0.8335514 
+2025 eigenvalue 1 : 2.254631 
+2025 eigenvalue 2 : 0.4396024 
+2025 eigenvalue 3 : 0.3057663 
+2025 item mean, favors : 0.508447 
+2025 item mean, deserve : 0.490524 
+2025 item mean, colon : 0.4283724 
+2025 mean of age : 52.78672 
+2025 mean of female : 0.5027013 
+2025 mean of educ : 7.730812 
+2025 mean of born_canada : 0.8145957 
+2025 mean of urban : 0.8068776 
+2025 distinct nearest well-off reserves : 86 
+2025 distinct nearest poor reserves, West : 30 
+2025 interquartile range of log distance to a well-off reserve : 1.122585 
+ridings compared across waves : 334 
+r of riding urban shares, 2021 and 2025 : 0.9049702 
+r of riding French shares in Quebec, 2021 and 2025 : 0.9295739 
+r of riding mean resentment, 2021 and 2025 : 0.6911944 
+
+========== M1 and M2 on 2025 ==========
+                Estimate  Std. Error     t value     Pr(>|t|)
+q4          -0.003659245 0.006047250  -0.6051089 5.455188e-01
+q1          -0.003630264 0.007524140  -0.4824822 6.297804e-01
+age          0.002295159 0.000161033  14.2527183 2.577384e-36
+female      -0.075382736 0.005416607 -13.9169657 5.064926e-35
+educ        -0.019541383 0.001599888 -12.2142220 1.329959e-28
+born_canada -0.017544621 0.006865696  -2.5554032 1.105039e-02
+urban       -0.045627894 0.007517369  -6.0696631 3.489069e-09
+attr(,"vcov_type")
+[1] "Clustered (feduid)"
+                Estimate   Std. Error   t value     Pr(>|t|)
+q4           0.022431980 0.0080971097  2.770369 6.815596e-03
+q1          -0.003172320 0.0102963955 -0.308100 7.587262e-01
+age          0.002963834 0.0002877404 10.300375 7.691535e-17
+female      -0.066251398 0.0116040072 -5.709355 1.474138e-07
+educ        -0.026074667 0.0027802237 -9.378622 6.175734e-15
+born_canada -0.030224839 0.0130502826 -2.316029 2.285453e-02
+urban       -0.016776101 0.0140503910 -1.193995 2.356525e-01
+attr(,"vcov_type")
+[1] "Clustered (feduid)"
+ wave model coef                       run         cluster       b     se      p    lo95   hi95    lo90   hi90     N clusters         rule
+ 2021    M1   b4                      main          riding -0.0106 0.0077 0.1694 -0.0258 0.0045 -0.0233 0.0021 12990      334 H3 supported
+ 2021    M1   b4                      main nearest reserve -0.0106 0.0118 0.3729 -0.0341 0.0129 -0.0303 0.0091 12990       86 inconclusive
+ 2021    M1   b4          without Montreal          riding -0.0034 0.0066 0.6035 -0.0165 0.0096 -0.0144 0.0075 11109      300 H3 supported
+ 2021    M1   b4          without Montreal nearest reserve -0.0034 0.0090 0.7040 -0.0214 0.0145 -0.0184 0.0116 11109       86 H3 supported
+ 2021    M1   b4                scenario A          riding  0.0062 0.0075 0.4100 -0.0086 0.0209 -0.0062 0.0185 12990      334 H3 supported
+ 2021    M1   b4                scenario A nearest reserve  0.0062 0.0106 0.5617 -0.0149 0.0273 -0.0115 0.0238 12990       90 H3 supported
+ 2021    M1   b4 without the urban control          riding -0.0055 0.0078 0.4803 -0.0208 0.0098 -0.0183 0.0073 12990      334 H3 supported
+ 2021    M1   b4 without the urban control nearest reserve -0.0055 0.0121 0.6510 -0.0296 0.0186 -0.0256 0.0146 12990       86 H3 supported
+ 2021    M1   b1                      main          riding  0.0027 0.0080 0.7309 -0.0130 0.0184 -0.0104 0.0159 12990      334    (no test)
+ 2021    M1   b1                      main nearest reserve  0.0027 0.0118 0.8162 -0.0209 0.0264 -0.0170 0.0225 12990       48    (no test)
+ 2021    M2   b1                      main          riding  0.0068 0.0107 0.5265 -0.0144 0.0279 -0.0109 0.0245  3255       90 inconclusive
+ 2021    M2   b1                      main nearest reserve  0.0068 0.0140 0.6317 -0.0218 0.0354 -0.0170 0.0305  3255       30 inconclusive
+ 2021    M2   b1                scenario B          riding  0.0067 0.0100 0.5068 -0.0132 0.0266 -0.0100 0.0233  3255       90 inconclusive
+ 2021    M2   b1                scenario B nearest reserve  0.0067 0.0129 0.6095 -0.0197 0.0331 -0.0153 0.0286  3255       31 inconclusive
+ 2021    M2   b1 without the urban control          riding  0.0067 0.0109 0.5380 -0.0149 0.0283 -0.0113 0.0248  3255       90 inconclusive
+ 2021    M2   b1 without the urban control nearest reserve  0.0067 0.0143 0.6410 -0.0224 0.0359 -0.0175 0.0309  3255       30 inconclusive
+ 2021    M2   b4                      main          riding  0.0229 0.0096 0.0195  0.0038 0.0420  0.0069 0.0388  3255       90    (no test)
+ 2021    M2   b4                      main nearest reserve  0.0229 0.0079 0.0070  0.0067 0.0390  0.0094 0.0363  3255       33    (no test)
+ 2025    M1   b4                      main          riding -0.0037 0.0060 0.5455 -0.0156 0.0082 -0.0136 0.0063 11661      334 H3 supported
+ 2025    M1   b4                      main nearest reserve -0.0037 0.0094 0.6974 -0.0223 0.0150 -0.0193 0.0119 11661       86 H3 supported
+ 2025    M1   b4          without Montreal          riding -0.0002 0.0058 0.9719 -0.0116 0.0112 -0.0097 0.0093 10469      300 H3 supported
+ 2025    M1   b4          without Montreal nearest reserve -0.0002 0.0081 0.9800 -0.0164 0.0160 -0.0137 0.0133 10469       86 H3 supported
+ 2025    M1   b4                scenario A          riding  0.0033 0.0056 0.5482 -0.0076 0.0143 -0.0058 0.0125 11661      334 H3 supported
+ 2025    M1   b4                scenario A nearest reserve  0.0033 0.0077 0.6649 -0.0119 0.0186 -0.0094 0.0161 11661       90 H3 supported
+ 2025    M1   b4 without the urban control          riding  0.0005 0.0063 0.9329 -0.0118 0.0129 -0.0098 0.0109 11661      334 H3 supported
+ 2025    M1   b4 without the urban control nearest reserve  0.0005 0.0099 0.9574 -0.0191 0.0202 -0.0159 0.0170 11661       86 H3 supported
+ 2025    M1   b1                      main          riding -0.0036 0.0075 0.6298 -0.0184 0.0112 -0.0160 0.0088 11661      334    (no test)
+ 2025    M1   b1                      main nearest reserve -0.0036 0.0082 0.6591 -0.0201 0.0128 -0.0174 0.0101 11661       48    (no test)
+ 2025    M2   b1                      main          riding -0.0032 0.0103 0.7587 -0.0236 0.0173 -0.0203 0.0139  3249       90 inconclusive
+ 2025    M2   b1                      main nearest reserve -0.0032 0.0105 0.7643 -0.0246 0.0183 -0.0210 0.0146  3249       30 inconclusive
+ 2025    M2   b1                scenario B          riding -0.0052 0.0103 0.6135 -0.0257 0.0152 -0.0223 0.0119  3249       90 inconclusive
+ 2025    M2   b1                scenario B nearest reserve -0.0052 0.0108 0.6315 -0.0272 0.0168 -0.0235 0.0131  3249       31 inconclusive
+ 2025    M2   b1 without the urban control          riding -0.0034 0.0104 0.7433 -0.0241 0.0173 -0.0207 0.0139  3249       90 inconclusive
+ 2025    M2   b1 without the urban control nearest reserve -0.0034 0.0106 0.7487 -0.0250 0.0182 -0.0214 0.0145  3249       30 inconclusive
+ 2025    M2   b4                      main          riding  0.0224 0.0081 0.0068  0.0063 0.0385  0.0090 0.0359  3249       90    (no test)
+ 2025    M2   b4                      main nearest reserve  0.0224 0.0071 0.0036  0.0079 0.0370  0.0104 0.0345  3249       33    (no test)
+2021 M1 b4 riding clusters: smallest coefficient detectable at 80% power : 0.02163718 
+2021 M1 b4 nearest reserve clusters: smallest coefficient detectable at 80% power : 0.03355278 
+2021 M2 b1 riding clusters: smallest coefficient detectable at 80% power : 0.03018475 
+2021 M2 b1 nearest reserve clusters: smallest coefficient detectable at 80% power : 0.0405537 
+2025 M1 b4 riding clusters: smallest coefficient detectable at 80% power : 0.01699166 
+2025 M1 b4 nearest reserve clusters: smallest coefficient detectable at 80% power : 0.02657914 
+2025 M2 b1 riding clusters: smallest coefficient detectable at 80% power : 0.02916616 
+2025 M2 b1 nearest reserve clusters: smallest coefficient detectable at 80% power : 0.03038372 
+
+========== 2025 minus 2021 (one stacked model, all terms by wave, province-by-wave fixed effects) ==========
+        wave model coef                       run         cluster       b     se      p    lo95   hi95    lo90   hi90     N ridings clusters         rule
+ 2025 - 2021    M1   b4                      main          riding  0.0069 0.0060 0.2486 -0.0049 0.0188 -0.0030 0.0169 24651     334      334 (difference)
+ 2025 - 2021    M1   b4                      main nearest reserve  0.0069 0.0061 0.2562 -0.0051 0.0190 -0.0032 0.0170 24651     334       86 (difference)
+ 2025 - 2021    M2   b1                      main          riding -0.0099 0.0086 0.2522 -0.0271 0.0072 -0.0243 0.0044  6504      90       90 (difference)
+ 2025 - 2021    M2   b1                      main nearest reserve -0.0099 0.0085 0.2533 -0.0274 0.0075 -0.0244 0.0046  6504      90       30 (difference)
+ 2025 - 2021    M1   b4 without the urban control          riding  0.0060 0.0059 0.3054 -0.0055 0.0176 -0.0037 0.0157 24651     334      334 (difference)
+ 2025 - 2021    M1   b4 without the urban control nearest reserve  0.0060 0.0057 0.2945 -0.0053 0.0174 -0.0035 0.0155 24651     334       86 (difference)
+ 2025 - 2021    M2   b1 without the urban control          riding -0.0101 0.0087 0.2483 -0.0275 0.0072 -0.0246 0.0044  6504      90       90 (difference)
+ 2025 - 2021    M2   b1 without the urban control nearest reserve -0.0101 0.0087 0.2536 -0.0279 0.0077 -0.0249 0.0046  6504      90       30 (difference)
+
+========== VERDICTS ==========
+2021 | clusters: riding 
+   b4, H1a against H3: H3 supported [classification-sensitive] (without Montreal: H3 supported; scenario A: H3 supported) 
+   b1, H1b: inconclusive (scenario B: inconclusive) 
+2021 | clusters: nearest reserve 
+   b4, H1a against H3: inconclusive [classification-sensitive] (without Montreal: H3 supported; scenario A: H3 supported) 
+   b1, H1b: inconclusive (scenario B: inconclusive) 
+2025 | clusters: riding 
+   b4, H1a against H3: H3 supported [classification-sensitive] (without Montreal: H3 supported; scenario A: H3 supported) 
+   b1, H1b: inconclusive (scenario B: inconclusive) 
+2025 | clusters: nearest reserve 
+   b4, H1a against H3: H3 supported [classification-sensitive] (without Montreal: H3 supported; scenario A: H3 supported) 
+   b1, H1b: inconclusive (scenario B: inconclusive) 
+| | M1, 2021 | M1, 2025 | M2 (West), 2021 | M2 (West), 2025 |
+|---|---|---|---|---|
+| Log distance, nearest well-off reserve, β₄ | -0.011 (0.008) | -0.004 (0.006) | 0.023* (0.010) | 0.022** (0.008) |
+| Log distance, nearest poor reserve, β₁ | 0.003 (0.008) | -0.004 (0.008) | 0.007 (0.011) | -0.003 (0.010) |
+| Age (years) | 0.003*** (0.000) | 0.002*** (0.000) | 0.003*** (0.000) | 0.003*** (0.000) |
+| Woman | -0.079*** (0.005) | -0.075*** (0.005) | -0.052*** (0.011) | -0.066*** (0.012) |
+| Education (1-11) | -0.019*** (0.001) | -0.020*** (0.002) | -0.028*** (0.003) | -0.026*** (0.003) |
+| Born in Canada | -0.018* (0.008) | -0.018* (0.007) | -0.020 (0.013) | -0.030* (0.013) |
+| Urban | -0.055*** (0.007) | -0.046*** (0.008) | -0.022 (0.017) | -0.017 (0.014) |
+| Respondents (N) | 12,990 | 11,661 | 3,255 | 3,249 |
+| Ridings (clusters) | 334 | 334 | 90 | 90 |
+| R² | 0.096 | 0.079 | 0.082 | 0.086 |
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/Toronto
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] fixest_0.14.0 sf_1.1-0      haven_2.5.5   dplyr_1.2.0  
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.5.3      tidyselect_1.2.1    Rcpp_1.1.2         
+ [4] lattice_0.23-1      readr_2.2.0         R6_2.6.1           
+ [7] generics_0.1.4      classInt_0.4-11     Formula_1.2-5      
+[10] forcats_1.0.1       tibble_3.3.1        units_0.8-5        
+[13] DBI_1.2.3           pillar_1.11.1       tzdb_0.5.0         
+[16] rlang_1.1.7         stringmagic_1.2.0   cli_3.6.5          
+[19] withr_3.0.2         magrittr_2.0.4      class_7.3-24       
+[22] grid_4.5.3          hms_1.1.4           sandwich_3.1-0     
+[25] lifecycle_1.0.5     nlme_3.1-172        vctrs_0.7.2        
+[28] KernSmooth_2.23-27  proxy_0.4-29        glue_1.8.0         
+[31] numDeriv_2016.8-1.1 zoo_1.8-12          e1071_1.7-17       
+[34] dreamerr_1.5.0      tools_4.5.3         pkgconfig_2.0.3    
