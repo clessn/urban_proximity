@@ -11,12 +11,13 @@ Respondents in ridings closer to a well-off reserve do not report detectably mor
 The second is an underpowered test, not evidence of no association.
 H3, that there is no association with distance to a well-off reserve larger than ±.027, is inconclusive.
 It would be supported with the standard errors of our plan; with those clustered by nearest well-off reserve, we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.
-In the 2025 wave, with the same ridings and reserves, the same rules again support neither H1a nor H1b, but do support H3 with either clustering (β₄ = −.004; 90% CI −.019 to .012).
+In the 2025 wave, with the same ridings and reserves, the same rules again support neither H1a nor H1b, but do support H3, though classification-sensitive, with either clustering (β₄ = −.004; 90% CI −.019 to .012).
 But the estimates do not differ detectably, and the slopes again differ across regions (below), so we do not take the second wave as showing that the association is small everywhere (Supplement S14).
 
 Nor can we set aside the metropolitan setting.
-With the riding's density, income and Indigenous share in the model, β₄ is −.019, which would meet the rule for H1a.
-It does not without the Montreal ridings (−.015) or when the 12 unscored communities count as well-off (−.008), so we do not read it as support, but it is one more reason not to conclude that there is no association.
+With the riding's density, income and Indigenous share in the model, β₄ is −.019 in 2021 and −.020 in 2025, which would meet the rule for H1a.
+In 2021 it does not without the Montreal ridings (−.015) or when the 12 unscored communities count as well-off (−.008); in 2025 it passes both conditions.
+This check came after the tests, so we do not read it as support, but it is the strongest reason not to conclude that there is no association.
 
 We cannot say either whether the kind of reserve matters, as against any reserve.
 For 60% of respondents the nearest reserve of any kind is a well-off one, and the placebo does not tell well-off reserves from middling ones.
@@ -24,19 +25,19 @@ Distance bins show no gradient near a well-off reserve, and the small national s
 
 ## A regional split (partly replicated, not a hypothesis of the paper)
 
-The clearest pattern is regional: the slope of resentment on distance to a well-off reserve varies across the country.
+The slope of resentment on distance to a well-off reserve varies across the country.
 In 2021, equal slopes are rejected in every version we ran but one.
 British Columbia is an example: resentment is lower there closer to a well-off reserve, the opposite of what extrapolation predicts; subtyping does not predict it either.
 It is not proof: the ridings near a well-off reserve there are also the dense ones, and the slope is close to zero if density has one national slope.
 Quebec's slope runs the other way, but it is classification-sensitive: it vanishes if the 12 unscored communities, two of them next to Montreal, count as well-off.
-The narrower patterns largely restate this split: nearly all French-language respondents live in Quebec, whose slope does not differ detectably by language, and the West includes British Columbia.
+The French-language and Western patterns largely restate this split (Supplement S11).
 
 By a prediction dated before any regional slope was estimated on the 2025 wave, the pattern is partly replicated.
 The slopes are again unequal, and Quebec's is again below British Columbia's (by .049; 95% CI .014 to .085).
-But Quebec's own slope, predicted to be negative, is not distinguishable from zero (−.024; 95% CI −.050 to .002), and British Columbia's (+.025) is distinguishable with riding clusters only.
+But Quebec's own slope, predicted to be negative, is not distinguishable from zero (−.024; 95% CI −.050 to .002), and British Columbia's (+.025) is distinguishable with riding clusters only, and not with density in the model.
 Nor did we predict Ontario's, which goes from −.003 to −.035, a detectable change.
 The split is thus no longer only exploratory, but it is not one of our hypotheses, and both waves rest on the same places.
-In 2025, the gap between Quebec and British Columbia is not detectable if those 12 communities count as well-off, and we did not run the density models.
+In 2025, the gap between Quebec and British Columbia is not detectable if those 12 communities count as well-off, or if density has one national slope.
 Settling it takes a well-being score for those communities and a way to separate nearness from density.
 
 ## What this means for each camp
@@ -65,7 +66,7 @@ Their objection, that "it is not the places which make the people but rather the
 Following the same people over time, Christensen and colleagues find the opposite sign to the one across people [@Christensen2024, p. 1424].
 With no residential history, we cannot ask whether the place that matters is a past one [@GoldmanHopkins2020, p. 535].
 
-Supplement S13 takes these readings, and the limitations below, at more length.
+Supplement S13 has the longer version.
 
 ## Limitations
 
@@ -94,6 +95,11 @@ The thermometer is a single item.
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+**Tenth batch (2026-12-15): the density check on 2025**
+
+- "Nor can we set aside the metropolitan setting" now gives both waves: the check passes in 2025 the two conditions it failed in 2021. The regional section no longer says that the density models were not run. H3 in 2025 carries its label. Numbers: Supplement S14, Table S16.
+- **Paid for:** why the French-language and Western patterns restate the split (in S11), the regional section's first clause, and a shorter pointer to S13.
 
 **Ninth batch (2026-12-15): the regional pattern tested in 2025**
 

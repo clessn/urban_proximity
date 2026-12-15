@@ -1,6 +1,6 @@
 # Station 9 · Supplement (DRAFT, 2026-12-15)
 
-*DRAFT for him to rewrite. What the cut to length moved out of the text (seventh batch), one sentence per line. The wording and the numbers are those of the sections before the cut (commit 61baf30), except for the numbering, the linking sentences and Tables S2, S7, S9 and S10, which are printed from `stations/tables/`. S14 is new (eighth and ninth batches, 2026-12-15). Not counted in the journal's 9,000 words.*
+*DRAFT for him to rewrite. What the cut to length moved out of the text (seventh batch), one sentence per line. The wording and the numbers are those of the sections before the cut (commit 61baf30), except for the numbering, the linking sentences and Tables S2, S7, S9 and S10, which are printed from `stations/tables/`. S14 is new (eighth to tenth batches, 2026-12-15). Not counted in the journal's 9,000 words.*
 
 ---
 
@@ -21,7 +21,7 @@
 | S11 | Subgroup patterns; Tables S9 to S11 | Results |
 | S12 | Other checks, and how each check reads | Results |
 | S13 | The discussion and the limitations at more length | Discussion |
-| S14 | The same models in the 2025 CES; the regional pattern against a dated prediction; Tables S12 to S15 | Results |
+| S14 | The same models in the 2025 CES; the regional pattern against a dated prediction; the density check; Tables S12 to S16 | Results |
 
 Figures 1 to 4 and Table 1 are in the text.
 
@@ -451,6 +451,7 @@ But there the ridings close to a well-off reserve are also the dense ones (r = �
 Quebec's β₄ stays near −.04 in the main run with either form (−.042 and −.043).
 Under scenario A it is −.018 (p = .136) with one density slope, so it is still classification-sensitive there.
 With regional density slopes it is −.031 (95% CI −.057 to −.005; p = .018; Holm p = .071) and keeps its sign and significance with riding clusters, so it carries no label, but not with reserve clusters (95% CI −.070 to .008; p = .118).
+The same models on the 2025 wave, where the national row passes both conditions, are in S14.
 *Distance to a metropolitan core* was not added: the project holds the boundaries of metropolitan areas, but no file that locates their cores.
 
 ## S7. How many exposures; clustering; power
@@ -480,7 +481,7 @@ The 90% interval of the West β₁, −.011 to .024, lies inside ±.027; the ana
 With β₄ estimated by region in one model, the slopes are −.015 in the Atlantic provinces (95% CI −.044 to .015; 765 respondents, 31 ridings), −.041 in Quebec (−.054 to −.028; 3,878, 78), −.003 in Ontario (−.025 to .018; 4,611, 121), +.014 in the Prairies, Manitoba included (−.006 to .035; 2,321, 62), and +.033 in British Columbia (.014 to .052; 1,415, 42).
 The joint Wald test of equal slopes rejects (F(4, 333) = 10.98, p < .001).
 Holm-adjusted over the five slopes, the p-values are below .001 for Quebec and .003 for British Columbia, and at least .496 for the other three.
-Nothing in the analysis plan asked for this split, so it is a pattern, not a finding; it is also one of the reasons why H3 is inconclusive.
+Nothing in the analysis plan asked for this split, so it is a pattern, not a hypothesis (its test on the 2025 wave is in S14); it is also one of the reasons why H3 is inconclusive.
 We put it through the two checks that the other patterns had (Table S7).
 *What survives both checks: the slopes differ, and British Columbia's is positive.*
 A third check, on the riding's density, is in Supplement S6, and British Columbia's slope does not survive every form of it.
@@ -833,11 +834,12 @@ The distance bins also do not reproduce the log slope's shape (Supplement S10).
 - Age and education as categories (S12): **agrees** (H3 with riding clusters; β₁ inconclusive).
 - The thermometer's heap (S12): **agrees**: no association with or without the answers at 50.
 - Another CES wave (S14): **agrees** with the plan's reading (H3 for β₄ with either clustering; β₁ inconclusive), and so departs from our verdict on H3, inconclusive in 2021.
+- Riding census context on that wave (S14): **disagrees for β₄**: it meets the H1a rule with either clustering, without Montreal too, and keeps its sign and significance under scenario A; **agrees for β₁** (inconclusive).
 
 ## S13. The discussion and the limitations at more length
 
 **What would test the regional split.**
-A prediction of the split, written before its slopes were estimated on the 2025 CES, is partly borne out (S14).
+A prediction of the split, written before its slopes were estimated on the 2025 CES, is partly replicated (S14).
 Settling it would take a well-being score for those 12 communities and a way to separate nearness from density, and other places than those that both waves share.
 
 **The picture in the head (H1a, H1b).**
@@ -987,7 +989,7 @@ The file has no identifier that would show whether some respondents took part in
 
 *H1a: not supported, as in 2021.*
 β₄ is −.004, and its 95% interval includes zero with either clustering (−.022 to .015 with nearest-reserve clusters).
-*H3: supported in 2025, inconclusive in 2021.*
+*H3: supported in 2025 (classification-sensitive), inconclusive in 2021.*
 With standard errors clustered by nearest well-off reserve, the 90% interval is −.019 to .012, inside the band of ±.027; it is also inside without the Montreal ridings, under scenario A and without the urban control.
 With the plan's riding clusters, H3 is supported in both waves.
 The sign of β₄ again changes under scenario A (+.003), so by the plan's rule the result carries the label "classification-sensitive", though no version is distinguishable from zero.
@@ -1003,7 +1005,7 @@ The 2025 interval is narrower (standard error .009, against .012) and its estima
 *The Western pattern.*
 β₄ in the West, which no hypothesis names, is +.022 in 2025 (95% CI .006 to .039), against +.023 in 2021: resentment is again lower closer to a well-off reserve.
 Its 90% interval (.009 to .036) leaves the band, so H3 at the national level in 2025 does not mean that the association is small in every region.
-In 2021 it was not detectable with the riding's density, income and Indigenous share in the model (S11), and that model was not run on 2025.
+In 2021 it was not detectable with the riding's density, income and Indigenous share in the model (S11), nor is it in 2025 (Table S16).
 The five regional slopes are at the end of this section.
 
 **Table S14. The main models in both waves.**
@@ -1055,7 +1057,7 @@ Equal slopes are also rejected in 2025 without the Montreal ridings (F(4, 299) =
 Without Montreal, Quebec remains below British Columbia (−.041; 95% CI −.075 to −.007).
 Under scenario A it does not detectably (−.015; 95% CI −.047 to .016), because Quebec's slope is then +.009: the fourth criterion, and with it the verdict, depends on how the 12 unscored communities are classified.
 In 2021 that difference held under scenario A with riding clusters (−.033; 95% CI −.065 to −.0002) but not with nearest-reserve ones (−.076 to .011).
-The models with density (S6), on which British Columbia's slope depends in 2021, were not run on 2025.
+British Columbia's slope depends on how density enters the model (S6); that check on 2025 is at the end of this section.
 
 *How to read it.*
 Part of the split has now passed a test stated in advance, so it is no longer only exploratory.
@@ -1088,10 +1090,86 @@ It is still not a hypothesis of the paper, and the same ridings and reserves car
 *Last column: respondents, ridings and distinct nearest well-off reserves in the region.*
 *N = 12,990 (2021) and 11,661 (2025); without Montreal, 11,109 and 10,469.*
 
+**The riding's density, income and Indigenous share, on both waves.**
+In 2021, β₄ moves when the riding's log population density, log median household income and Indigenous share are in the model (S6).
+We ran the same models on the 2025 wave (Table S16), with the same 2021 census values, since the ridings are the same.
+We fixed the models and their reading before running them on 2025, but after seeing every other 2025 result.
+As in 2021, this is an additional check: it changes no verdict, and it is outside the dated prediction, whose model has no density.
+Our code first reproduces the 2021 estimates of S6.
+
+*National β₄.*
+It is −.020 in 2025 (95% CI −.031 to −.010 with riding clusters, −.034 to −.006 with nearest-reserve clusters), against −.019 in 2021, and −.004 without these covariates.
+In both waves it would meet the rule for H1a with either clustering.
+In 2021 it passes neither of our two conditions; in 2025 it passes both.
+Without the Montreal ridings it is −.019, and still meets the rule with either clustering.
+Under scenario A it is −.017 and keeps its sign and its significance, so it would not be classification-sensitive; but its 90% interval then lies inside the band (−.025 to −.009; −.027 to −.007 with nearest-reserve clusters, at the band's edge), which the rule reads as H1a's direction, below the smallest association of interest.
+The two waves do not differ detectably (−.001; 95% CI −.012 to .010 with riding clusters; p = .865, and .863 with nearest-reserve clusters).
+Denser ridings again score lower (−.015 per log unit; 95% CI −.018 to −.011).
+So with the riding's census context held constant, resentment is higher closer to a well-off reserve in both waves, and in 2025 this does not rest on Montreal or on the 12 unscored communities.
+We still do not count it as support for H1a: the check was added after the 2021 tests, the dated models say otherwise, and both waves share the same ridings, reserves and densities.
+But it weighs against reading H3's support in 2025 as the absence of an association.
+
+*The West.*
+β₁ is −.001 (95% CI −.020 to .018), still inconclusive, and the Western β₄ falls from +.022 to +.012 (95% CI −.009 to .033), no longer detectable, as in 2021.
+
+*British Columbia.*
+With one density slope for the whole country, its β₄ is −.016 in 2025 (95% CI −.037 to .005), against +.005 in 2021; with one density slope per region it is +.019 (95% CI −.024 to .062), against +.048.
+In 2021 its size depends on how density enters; in 2025 its sign does, and it is not distinguishable from zero in either form, with either clustering.
+The positive slope that met the third criterion of the prediction, with riding clusters, is therefore not detectable once density is in the model.
+
+*The other regions.*
+Quebec's slope, not distinguishable from zero in the predicted model, is with density in either form (−.035; 95% CI −.054 to −.017; and −.038; 95% CI −.056 to −.019).
+Under scenario A it is −.018 (95% CI −.037 to .0002) with one national density slope and −.036 (95% CI −.064 to −.009) with regional ones.
+Ontario's stays negative in both forms (−.025; 95% CI −.042 to −.008; and −.024; 95% CI −.041 to −.007).
+Equal slopes are rejected in the main run in both forms (p = .039 and p = .008), but not under scenario A (p = .430 and p = .082).
+Quebec is below British Columbia with regional density slopes (−.056; 95% CI −.104 to −.009), but not detectably with one national slope (−.019; 95% CI −.046 to .007).
+In 2021 that difference was detectable in both forms in the main run.
+
+**Table S16. The models with the riding's density, income and Indigenous share, in both waves.**
+
+| Coefficient | Run | 2021: estimate (95% CI, riding) | 2021: 95% CI, nearest reserve | 2025: estimate (95% CI, riding) | 2025: 95% CI, nearest reserve |
+|---|---|---|---|---|---|
+| National β₄ | Main | −.019 (−.031 to −.007) | −.037 to −.001 | −.020 (−.031 to −.010) | −.034 to −.006 |
+| National β₄ | Without Montreal | −.015 (−.026 to −.004) | −.030 to .0002 | −.019 (−.030 to −.008) | −.032 to −.006 |
+| National β₄ | Scenario A | −.008 (−.021 to .005) | −.026 to .011 | −.017 (−.027 to −.007) | −.029 to −.005 |
+| National, log density | Main | −.015 (−.019 to −.011) | −.019 to −.011 | −.015 (−.018 to −.011) | −.018 to −.011 |
+| West, β₁ (nearest *poor* reserve clusters) | Main | .006 (−.015 to .027) | −.022 to .034 | −.001 (−.020 to .018) | −.020 to .017 |
+| West, β₄ | Main | .010 (−.020 to .041) | −.017 to .037 | .012 (−.009 to .033) | −.006 to .030 |
+| British Columbia, one national density slope | Main | .005 (−.014 to .023) | −.013 to .022 | −.016 (−.037 to .005) | −.040 to .008 |
+| Quebec, one national density slope | Main | −.042 (−.053 to −.032) | −.051 to −.034 | −.035 (−.054 to −.017) | −.057 to −.013 |
+| Quebec − British Columbia, one national density slope | Main | −.047 (−.069 to −.025) | −.068 to −.026 | −.019 (−.046 to .007) | −.051 to .012 |
+| Equal slopes, one national density slope | Main | F(4, 333) = 7.15, p < .001 | F(4, 85) = 7.82, p < .001 | F(4, 333) = 2.56, p = .039 | F(4, 85) = 2.97, p = .024 |
+| British Columbia, one national density slope | Without Montreal | .008 (−.011 to .027) | −.010 to .026 | −.014 (−.036 to .008) | −.038 to .010 |
+| Quebec, one national density slope | Without Montreal | −.039 (−.051 to −.027) | −.052 to −.026 | −.033 (−.052 to −.013) | −.055 to −.011 |
+| Quebec − British Columbia, one national density slope | Without Montreal | −.047 (−.069 to −.025) | −.069 to −.026 | −.019 (−.046 to .008) | −.050 to .012 |
+| Equal slopes, one national density slope | Without Montreal | F(4, 299) = 6.15, p < .001 | F(4, 85) = 5.88, p < .001 | F(4, 299) = 2.60, p = .036 | F(4, 85) = 3.07, p = .021 |
+| British Columbia, one national density slope | Scenario A | .002 (−.016 to .021) | −.017 to .021 | −.019 (−.040 to .003) | −.043 to .005 |
+| Quebec, one national density slope | Scenario A | −.018 (−.041 to .006) | −.053 to .018 | −.018 (−.037 to .0002) | −.046 to .010 |
+| Quebec − British Columbia, one national density slope | Scenario A | −.020 (−.045 to .006) | −.054 to .014 | .001 (−.024 to .025) | −.033 to .034 |
+| Equal slopes, one national density slope | Scenario A | F(4, 333) = 1.08, p = .366 | F(4, 89) = 1.58, p = .186 | F(4, 333) = 0.96, p = .430 | F(4, 89) = 0.89, p = .472 |
+| British Columbia, one density slope per region | Main | .048 (.010 to .085) | .017 to .079 | .019 (−.024 to .062) | −.021 to .059 |
+| Quebec, one density slope per region | Main | −.043 (−.054 to −.033) | −.050 to −.036 | −.038 (−.056 to −.019) | −.059 to −.016 |
+| Quebec − British Columbia, one density slope per region | Main | −.091 (−.130 to −.052) | −.123 to −.059 | −.056 (−.104 to −.009) | −.102 to −.011 |
+| Equal slopes, one density slope per region | Main | F(4, 333) = 9.53, p < .001 | F(4, 85) = 14.14, p < .001 | F(4, 333) = 3.51, p = .008 | F(4, 85) = 4.17, p = .004 |
+| British Columbia, one density slope per region | Without Montreal | .047 (.010 to .085) | .016 to .078 | .018 (−.025 to .062) | −.021 to .058 |
+| Quebec, one density slope per region | Without Montreal | −.041 (−.054 to −.028) | −.053 to −.029 | −.036 (−.068 to −.004) | −.065 to −.008 |
+| Quebec − British Columbia, one density slope per region | Without Montreal | −.088 (−.128 to −.049) | −.122 to −.055 | −.055 (−.109 to −.001) | −.103 to −.006 |
+| Equal slopes, one density slope per region | Without Montreal | F(4, 299) = 7.81, p < .001 | F(4, 85) = 8.88, p < .001 | F(4, 299) = 2.49, p = .044 | F(4, 85) = 3.32, p = .014 |
+| British Columbia, one density slope per region | Scenario A | .048 (.010 to .085) | .017 to .079 | .019 (−.024 to .063) | −.020 to .059 |
+| Quebec, one density slope per region | Scenario A | −.031 (−.057 to −.005) | −.070 to .008 | −.036 (−.064 to −.009) | −.070 to −.003 |
+| Quebec − British Columbia, one density slope per region | Scenario A | −.079 (−.125 to −.034) | −.129 to −.029 | −.056 (−.107 to −.004) | −.108 to −.004 |
+| Equal slopes, one density slope per region | Scenario A | F(4, 333) = 3.32, p = .011 | F(4, 89) = 3.76, p = .007 | F(4, 333) = 2.08, p = .082 | F(4, 89) = 1.94, p = .110 |
+
+*M1 (or M2 in the West) with log population density, log median household income and Indigenous share of the riding (2021 census), the controls and province fixed effects; unweighted.*
+*National and Western rows: one density slope for the sample.*
+*Regional rows: β₄ by region in one model; equal slopes: joint Wald test, with riding and with nearest-reserve clusters.*
+*N as in Tables S13 and S15; the other three regions are in the data file.*
+
 ---
 
 ## Notes for him (not part of the supplement)
 
+- **S14, the density check on 2025 (2026-12-15, tenth batch).** Section 12 of `stations/05c_replication.R`; Table S16 is printed from `t16_replication_density.csv`, which also has the other three regions, p and Holm p, 90% intervals, the rule's reading and the differences between waves by region. Under scenario A with nearest-reserve clusters the 90% interval of the national β₄ starts at −.0269997, so "inside the band" holds by a hair.
 - **S14, the regional pattern (2026-12-15, ninth batch).** Section 11 of `stations/05c_replication.R`; Table S15 is `t15_replication_regional.csv` (both clusterings for 2021 too, p and Holm p, the differences between waves); the criteria, the verdict and the joint test between waves are printed in `tables/05c_replication_log.txt`. The prediction is `notes/2026-12-15_regional_prediction_2025.md`, unchanged (commit 4131fc9). S13 no longer says that the slopes were not estimated.
 - **S14 (2026-12-15, eighth batch).** Script `stations/05c_replication.R`, log `tables/05c_replication_log.txt`. Table S12 is `t11_replication_inventory.csv`, Table S13 `t12_replication_coefficients.csv`, Table S14 `t14_replication_models.md`; every other number is in `t13_replication_quantities.csv`.
   The script stops unless it first reproduces the 2021 estimates of `t02` and `t07`.

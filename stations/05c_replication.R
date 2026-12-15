@@ -4,7 +4,7 @@
 # Reads the raw CES files of 2019 (online, phone) and 2025 (online) in ~/globales-private/files/can/ces/, READ ONLY (his approval,
 # 2026-12-15). No respondent-level row is written anywhere: the phone file is unzipped in R's temporary folder, deleted at the end.
 # Writes aggregates only, all new files: stations/tables/t11_replication_inventory.csv, t12_replication_coefficients.csv,
-# t13_replication_quantities.csv, t14_replication_models.md, t15_replication_regional.csv. It does not run or source 05_results.R and changes none of its outputs.
+# t13_replication_quantities.csv, t14_replication_models.md, t15_replication_regional.csv, t16_replication_density.csv. It does not run or source 05_results.R and changes none of its outputs.
 #
 # Fixed on 2026-12-15, after the inventory and before any model was run on 2025 data (the 2021 results were known):
 #  - wave: 2025 online, the only one with the three items; same samples, M1, M2 and rules as 04c, same distances, same band (+-.027);
@@ -19,6 +19,10 @@
 # stations/notes/2026-12-15_regional_prediction_2025.md) and before any regional model was run on 2025. Fixed before that run, because the
 # prediction leaves it open: its criteria 2 to 4 are judged on riding clusters, those of the 2021 slopes it quotes, with the
 # nearest-reserve clusters printed beside them. Without Montreal, scenario A and the test between waves are run too, but outside the prediction.
+# Section 12 (the riding's density, income and Indigenous share) was added on 2026-12-15, after every 2025 result of sections 7 to 11 was known and
+# before any model with these covariates was run on 2025. Fixed before that run: the models are those of 05_results.R (item 9), with the same 2021
+# census values for both waves (same ridings); the same three runs (main, without Montreal, scenario A) and both clusterings; the rule of
+# section 4 is printed for the national b4, but, as in 2021, this is an additional check: it changes no verdict and is outside the dated prediction.
 # Sections 1, 2 and 4 are copied from 05_results.R; section 3 stops the script unless they give the published 2021 estimates.
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(haven); library(sf); library(fixest)})
@@ -211,8 +215,8 @@ hr("The regional pattern in 2025, against its dated prediction")
 REG <- c("Atlantic", "Quebec", "Ontario", "Prairies", "BC")
 reg <- function(d) { d$region <- factor(ifelse(d$prov %in% 10:13, "Atlantic", ifelse(d$prov == 24, "Quebec", ifelse(d$prov == 35, "Ontario",
   ifelse(d$prov %in% 46:48, "Prairies", "BC")))), REG); stopifnot(!anyNA(d$region)); d }
-regional <- function(data, wave, run, t4 = "q4", id4 = "id4") bind_rows(lapply(c("riding", "nearest well-off community"), function(k) {
-  cl <- if (k == "riding") "feduid" else id4; v <- as.formula(paste0("~", cl)); rest <- paste(c("q1", ctl), collapse = " + ")
+regional <- function(data, wave, run, t4 = "q4", id4 = "id4", extra = NULL) bind_rows(lapply(c("riding", "nearest well-off community"), function(k) {
+  cl <- if (k == "riding") "feduid" else id4; v <- as.formula(paste0("~", cl)); rest <- paste(c("q1", ctl, extra), collapse = " + ")
   m <- feols(as.formula(paste0("priv3 ~ i(region, ", t4, ") + ", rest, " | prov")), data, cluster = v)
   tn <- paste0("region::", REG, ":", t4); ct <- coeftable(m)[tn, ]; ci <- confint(m)[tn, ]; df2 <- fixest::degrees_freedom(m, "t")
   C <- cbind(-1, diag(4)); dd <- C %*% ct[, 1]; Fs <- as.numeric(t(dd) %*% solve(C %*% vcov(m)[tn, tn] %*% t(C)) %*% dd) / 4
@@ -224,7 +228,8 @@ regional <- function(data, wave, run, t4 = "q4", id4 = "id4") bind_rows(lapply(c
     hi95 = c(ci[, 2], b + qt(.975, df2) * se), p = c(ct[, 4], 2 * pt(-abs(b / se), df2)), holm5 = c(p.adjust(ct[, 4], "holm"), NA),
     respondents = c(table(data$region), NA), ridings = c(tapply(data$feduid, data$region, n_distinct), NA), clusters_region = c(tapply(data[[cl]], data$region, n_distinct), NA),
     N = nobs(m), clusters = n_distinct(data[[cl]]), equal_slopes_F = Fs, df1 = 4, df2 = df2, equal_slopes_p = pf(Fs, 4, df2, lower.tail = FALSE), row.names = NULL) }))
-three <- function(d, wave) bind_rows(regional(d, wave, "Main"), regional(d %>% filter(montreal == 0), wave, "(a) without Montreal"), regional(d, wave, "(b) scenario A", "q4_A", "id4_A"))
+three <- function(d, wave, extra = NULL) bind_rows(regional(d, wave, "Main", extra = extra), regional(d %>% filter(montreal == 0), wave, "(a) without Montreal", extra = extra),
+  regional(d, wave, "(b) scenario A", "q4_A", "id4_A", extra = extra))
 main21 <- reg(main21); main25 <- reg(main25)
 G21 <- three(main21, "2021"); t8 <- read.csv(file.path(tab, "t08_regional_conditions.csv")); g8 <- G21 %>% filter(region != "Quebec - BC")
 stopifnot(identical(g8$run, t8$run), identical(g8$cluster, t8$cluster), identical(g8$region, t8$region)); same(g8[, names(t8)[4:17]], t8[, 4:17])
@@ -250,4 +255,53 @@ judge <- function(k) { x <- G25 %>% filter(run == "Main"); r <- x %>% filter(clu
   cat("   VERDICT:", if (all(a)) "replicated" else if (a[[1]] && a[[4]]) "partly replicated" else "not replicated", "\n") }
 judge("riding"); judge("nearest well-off community")
 write.csv(G, file.path(tab, "t15_replication_regional.csv"), row.names = FALSE)
+
+# ---- 12. The riding's density, income and Indigenous share (05_results.R, remaining checks, item 9), on both waves ------------------
+hr("The census covariates of the riding, 2021 and 2025")
+cx <- read.csv("data-clean/riding_context_2021.csv"); cx <- cx[match(geo$feduid, cx$FEDUID), ]; stopifnot(!anyNA(cx$FEDUID), all(v2$FEDUID == geo$feduid))
+gx <- data.frame(feduid = geo$feduid, indshare = cx$indig_share, logdens = log(cx$pop21 / v2$LANDAREA), loginc = log(cx$med_hh_inc))
+cv <- c("indshare", "logdens", "loginc"); X21 <- main21 %>% left_join(gx, by = "feduid"); X25 <- main25 %>% left_join(gx, by = "feduid")
+stopifnot(nrow(X21) == 12990, nrow(X25) == 11661, !anyNA(X21[, cv]), !anyNA(X25[, cv]))
+forms <- list(`one national density slope` = cv, `one density slope per region` = c("i(region, logdens)", "indshare", "loginc"))
+KL <- c("riding", "nearest well-off community")
+nat <- function(d, wave) { nm <- d %>% filter(montreal == 0); we <- d %>% filter(prov %in% WEST); o <- list()      # M1 with the covariates, three runs; M2 (West), not a test of b4
+  one <- function(model, coef, run, data, t4, term, ids) for (k in seq_along(ids)) { r <- grab(fit(data, f_rhs(t4, "q1", c(ctl, cv)), ids[k]), data, term, ids[k])
+    r$rule <- if (model == "M1" && coef == "b4") rule_b4(r$lo95, r$hi95, r$lo90, r$hi90) else if (coef == "b1") rule_b1(r$lo95, r$hi95) else "(no test)"
+    o[[length(o) + 1]] <<- cbind(data.frame(wave = wave, model = model, density = names(forms)[1], run = run, cluster = if (k == 1) "riding" else if (coef == "b1") "nearest poor community" else KL[2], coef = coef), r) }
+  i4 <- c("feduid", "id4"); iA <- c("feduid", "id4_A")
+  one("M1", "b4", "Main", d, "q4", "q4", i4); one("M1", "b4", "(a) without Montreal", nm, "q4", "q4", i4); one("M1", "b4", "(b) scenario A", d, "q4_A", "q4_A", iA)
+  one("M1", "log density", "Main", d, "q4", "logdens", i4)
+  one("M2 (West)", "b1", "Main", we, "q4", "q1", c("feduid", "id1")); one("M2 (West)", "b4", "Main", we, "q4", "q4", i4); bind_rows(o) }
+byreg <- function(d, wave) bind_rows(lapply(names(forms), function(f) three(d, wave, forms[[f]]) %>% mutate(model = "M1, b4 by region", density = f, coef = paste0("b4, ", region)) %>% select(-region)))
+N21 <- nat(X21, "2021"); B21 <- byreg(X21, "2021")
+# self-check, before anything is run on 2025: the 2021 runs must be those of t09 and t10
+t9 <- read.csv(file.path(tab, "t09_remaining_checks.csv")); t10 <- read.csv(file.path(tab, "t10_remaining_quantities.csv")); rl <- c(Main = "main", `(a) without Montreal` = "without Montreal", `(b) scenario A` = "scenario A")
+old9 <- function(sp, tm, k) { r <- t9 %>% filter(spec == sp, term == tm, cluster == k); stopifnot(nrow(r) == 1); r }; nc <- 0
+for (i in seq_len(nrow(N21))) { r <- N21[i, ]; sp <- if (r$model == "M1") paste0("M1 + riding census covariates", if (r$run != "Main") paste0(", ", rl[[r$run]])) else "M2 (West) + riding census covariates"
+  if (r$coef == "log density" && r$cluster != "riding") next
+  same(r[, cc], old9(sp, if (r$coef == "log density") "logdens" else if (r$model != "M1" && r$coef == "b4") "b4 (Western)" else r$coef, r$cluster)[, cc]); nc <- nc + 1 }
+for (i in seq_len(nrow(B21))) { r <- B21[i, ]; if (r$coef == "b4, Quebec - BC") next
+  sp <- paste0(if (r$density == names(forms)[1]) "M1 + riding census covariates by region, " else "Regional b4 with regional density slopes, ", rl[[r$run]])
+  same(r[, cc[1:4]], old9(sp, r$coef, r$cluster)[, cc[1:4]]); kl <- if (r$cluster == "riding") "riding" else "nearest-reserve"
+  q <- function(x) { v <- t10$value[t10$quantity == paste0(sp, ": ", x, ", ", kl, " clusters")]; stopifnot(length(v) == 1); v }
+  same(c(r$equal_slopes_F, r$df2, r$equal_slopes_p), c(q("F, equal slopes"), q("df2"), q("p"))); nc <- nc + 1 }
+cat("2021 with the covariates:", nc, "estimates and their tests of equal slopes identical to t09_remaining_checks.csv and t10_remaining_quantities.csv\n\n")
+N25 <- nat(X25, "2025"); B25 <- byreg(X25, "2025")
+# 2025 minus 2021: stacked models, every term free to differ between waves (national b4; b4 by region under each form of density)
+S <- S %>% left_join(gx, by = "feduid"); for (g in REG) S[[paste0("l_", g)]] <- S$logdens * (S$region == g)
+stk <- function(lead, rest, k) { cl <- if (k == "riding") "feduid" else "id4"; x <- c(lead, rest)
+  for (v in x) S[[paste0("D_", v)]] <- S[[v]] * S$w
+  m <- feols(as.formula(paste("priv3 ~", paste(c(x, paste0("D_", x)), collapse = " + "), "| pw")), S, cluster = as.formula(paste0("~", cl)))
+  bind_rows(lapply(paste0("D_", lead), function(t) cbind(data.frame(wave = "2025 - 2021", run = "Main", cluster = k), grab(m, S, t, cl), rule = "(difference)"))) }
+DD <- bind_rows(lapply(KL, function(k) { a <- stk("q4", c("q1", ctl, cv), k) %>% mutate(model = "M1", density = names(forms)[1], coef = "b4")
+  same(a$b, N25$b[N25$model == "M1" & N25$coef == "b4" & N25$run == "Main" & N25$cluster == k] - N21$b[N21$model == "M1" & N21$coef == "b4" & N21$run == "Main" & N21$cluster == k])
+  b <- bind_rows(lapply(names(forms), function(f) { z <- stk(paste0("s_", REG), c("q1", ctl, "indshare", "loginc", if (f == names(forms)[1]) "logdens" else paste0("l_", REG)), k) %>%
+    mutate(model = "M1, b4 by region", density = f, coef = paste0("b4, ", REG))
+    pk <- function(B) B$b[B$density == f & B$run == "Main" & B$cluster == k][1:5]; same(z$b, pk(B25) - pk(B21)); z$holm5 <- p.adjust(z$p, "holm"); z }))
+  bind_rows(a, b) }))
+K <- bind_rows(N21, N25, B21, B25, DD) %>% select(wave, model, density, run, cluster, coef, b, se, p, lo95, hi95, lo90, hi90, rule, holm5, N, clusters, equal_slopes_F, df1, df2, equal_slopes_p)
+print(K %>% filter(model != "M1, b4 by region") %>% select(wave, model, run, cluster, coef, b, se, p, lo95, hi95, lo90, hi90, rule) %>% mutate(across(b:hi90, ~round(.x, 4))), row.names = FALSE, width = 220)
+print(K %>% filter(model == "M1, b4 by region") %>% select(wave, density, run, cluster, coef, b, se, p, lo95, hi95, holm5) %>% mutate(across(b:holm5, ~round(.x, 4))), row.names = FALSE, width = 220)
+print(K %>% filter(!is.na(equal_slopes_F)) %>% distinct(wave, density, run, cluster, N, clusters, F = round(equal_slopes_F, 2), df1, df2, p = signif(equal_slopes_p, 3)), row.names = FALSE, width = 220)
+write.csv(K, file.path(tab, "t16_replication_density.csv"), row.names = FALSE)
 sessionInfo()

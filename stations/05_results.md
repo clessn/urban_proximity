@@ -60,7 +60,7 @@ No check overrides a verdict, by the plan's own rule.
 With distance to the nearest reserve of any kind in the model, the two distances point in opposite directions: resentment is higher closer to a well-off reserve (β₄ = −.023; 95% CI −.040 to −.005), which by itself would meet the rule for H1a, and lower closer to a reserve of any kind (+.019; 95% CI .004 to .033).
 But a placebo, distance to the nearest reserve in the middle half of the index in place of the well-off one, has the same sign and about two-thirds of the size (−.007; 95% CI −.018 to .004), so the data do not separate well-off reserves from middling ones (Supplement S10).
 
-**A regional pattern, not a finding.**
+**A regional pattern, not a hypothesis.**
 No hypothesis named it, and we looked for it after the tests.
 Estimated by region in one model, β₄ is −.041 in Quebec, −.015 in the Atlantic provinces, −.003 in Ontario, +.014 in the Prairies and +.033 in British Columbia.
 Equal slopes are rejected in the main run (F(4, 333) = 10.98, p < .001) and under scenario A (F(4, 333) = 2.74, p = .029), with either clustering.
@@ -83,9 +83,10 @@ Adding Manitoba to the West, separating respondents born in Canada from immigran
 The 2025 wave asks the same items; we ran the same models on 11,661 respondents in the same ridings (Supplement S14).
 H1a (β₄ = −.004; 95% CI −.022 to .015, nearest-reserve clusters) and H1b (Western β₁ = −.003; 95% CI −.024 to .017; still underpowered) are again not supported.
 H3 is supported, though classification-sensitive, with either clustering (90% CI −.019 to .012), but the two waves' national β₄ do not differ detectably (p = .256).
+With density, income and Indigenous share in the model, β₄ is −.020 in 2025 (95% CI −.034 to −.006, nearest-reserve clusters) and, unlike in 2021, meets the rule for H1a without the Montreal ridings too and keeps its sign and significance under scenario A; this is again a check, so no verdict changes, but it is a reason not to read H3's support in 2025 as no association.
 By a prediction dated before any regional run on 2025, the regional pattern is partly replicated: equal slopes are again rejected (F(4, 333) = 6.92, p < .001) and Quebec's slope is again below British Columbia's (by .049; 95% CI .014 to .085; classification-sensitive), but Quebec's own is not distinguishable from zero (−.024; 95% CI −.050 to .002).
-British Columbia's is (+.025; 95% CI .003 to .047), but with riding clusters only, and Ontario's, near zero in 2021, is now negative (−.035; 95% CI −.055 to −.014).
-The places are the same, so this checks the sample and the year only.
+British Columbia's is (+.025; 95% CI .003 to .047), but with riding clusters only and not with density in the model, and Ontario's, near zero in 2021, is now negative (−.035; 95% CI −.055 to −.014).
+The pattern is thus no longer only exploratory, but it is not one of our hypotheses, and the places are the same, so this checks the sample and the year only.
 
 ---
 
@@ -118,6 +119,14 @@ Ticks: ridings.
 ---
 
 ## Notes for him (not part of the section)
+
+### Tenth batch (2026-12-15): the density check on 2025
+
+- **It changes what the section says, so one sentence is added.** National β₄ with density, income and Indigenous share: −.019 in 2021, −.020 in 2025 (difference −.001, p = .863 with nearest-reserve clusters). In 2021 it fails both conditions; in 2025 it meets the H1a rule with and without Montreal, with either clustering, and keeps its sign and significance under scenario A (−.017), where it is below the smallest association of interest, by a hair with nearest-reserve clusters (90% CI from −.0269997).
+- **No verdict changes:** it is an additional check, after the tests, as in 2021.
+- **British Columbia in 2025:** −.016 (95% CI −.037 to .005) with one national density slope, +.019 (−.024 to .062) with one per region; neither is detectable. A clause says so. Quebec's is negative and detectable in both forms (−.035, −.038).
+- **Wording aligned with 06 and 07:** "not a finding" is now "not a hypothesis" for the regional pattern, with its status since 2025. The narrower patterns stay "not findings": they were not predicted.
+- **Files:** section 12 of `05c_replication.R`; `t16_replication_density.csv` (Table S16). It stops unless it first reproduces the 2021 runs of `t09` and `t10`. `t00` to `t15` and every figure are unchanged. This replaces "Still not run on 2025" in the ninth batch below.
 
 ### Ninth batch (2026-12-15): the regional pattern tested in 2025
 
@@ -184,6 +193,7 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Table S13 | (new) | `t12_replication_coefficients.csv` (2021 and 2025 under the same rules) | Supplement S14 |
 | Table S14 | (new) | `t14_replication_models.md` (M1 and M2 in both waves) | Supplement S14 |
 | Table S15 | (new) | `t15_replication_regional.csv` (β₄ by region in both waves, three runs, both clusterings; the difference between waves) | Supplement S14 |
+| Table S16 | (new) | `t16_replication_density.csv` (the models with density, income and Indigenous share in both waves: national β₄, the West, β₄ by region under two forms of density; the difference between waves) | Supplement S14 |
 | Figure 1 | (same) | `u18_map_ridings_reserves` | 04b, Data |
 | Figure 2 | (same) | `u19_outcomes_violin` | 04b, Variables |
 | Figure 3 | (same) | `u13_main_coefficients` (β₄ in M1 with both intervals: riding and nearest-reserve clusters) | 05, Results |

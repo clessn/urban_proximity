@@ -96,7 +96,7 @@ The plan sets fourteen checks, among them a multilevel model, survey weights, ot
 The main models are unweighted because the four margins behind the survey weights (province, gender, age and education) are all in the model.
 
 **Replication.**
-We run the dated models on the 2025 CES (11,661 respondents, same ridings; only the urban question differs), where H1a and H1b are again not supported, H3 is supported, and the 2021 regional pattern, predicted in writing beforehand, is partly replicated (Supplement S14).
+We run the dated models on the 2025 CES (11,661 respondents, same ridings; only the urban question differs), where H1a and H1b are again not supported, H3 is supported (classification-sensitive), and the 2021 regional pattern, predicted in writing beforehand, is partly replicated (Supplement S14).
 Our verdicts stay those of 2021.
 
 **What the design cannot do.**
