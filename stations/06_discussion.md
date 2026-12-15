@@ -1,126 +1,97 @@
 # Station 6 · Discussion and limitations (DRAFT, 2026-12-14; rewritten 2026-12-15)
 
-*DRAFT for him to rewrite. AI-drafted, one sentence per line. Numbers from `stations/05_results.md` and `stations/tables/05_results_log.txt` (rerun 2026-12-15). Citations checked against `stations/02c_literature.md`; quotes verified in 02b. No new sources.*
+*DRAFT for him to rewrite; cut to length 2026-12-15 (seventh batch), the longer version in Supplement S13. AI-drafted, one sentence per line. Numbers from `stations/05_results.md` and `stations/tables/05_results_log.txt` (rerun 2026-12-15). Citations checked against `stations/02c_literature.md`; quotes verified in 02b. No new sources.*
 
 ---
 
-## What we found, hypothesis by hypothesis
+## What we found
 
-H1a is not supported.
-Respondents in ridings closer to a well-off reserve do not report detectably more Indigenous resentment (β₄ = −.011; 95% CI −.026 to .005).
-H3, that there is no association larger than the smallest one of interest (±.027), is inconclusive.
-With standard errors clustered by riding, as our plan had it, the 90% interval (−.023 to .002) lies inside that band, and H3 would be supported.
-But the 334 ridings share only 86 nearest well-off reserves, and with standard errors clustered by those reserves the interval is −.030 to .009: it leaves the band on H1a's side, so we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.
-The national slope also pools regional slopes that are not equal, and leaving out one province at a time changes the reading in three of ten runs.
-Clustering by reserve is a departure from the plan, made after the tests; here it can only weaken our claim.
-The estimate is also classification-sensitive: it changes sign when 12 communities without a well-being score count as well-off (+.006).
-H1b is not supported: in the West, distance to a poor reserve is not detectably associated with resentment (β₁ = .007; 95% CI −.014 to .028).
-This is an underpowered test, not evidence of no association: the smallest slope it could detect at 80% power is .030, above the .027 we set as the smallest of interest.
-On the well-off side that figure is .022 with riding clusters, below the band, but .034 with reserve clusters, above it.
 Extrapolation, which needed both H1a and H1b, is not supported.
-On the thermometer, all four distance coefficients have intervals that include zero.
+Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β₄ = −.011; 95% CI −.026 to .005), and those closer to a poor one do not report detectably less (β₁ = .007; 95% CI −.014 to .028).
+The second is an underpowered test, not evidence of no association.
+H3, that there is no association with distance to a well-off reserve larger than ±.027, is inconclusive.
+It would be supported with the standard errors of our plan; with those clustered by nearest well-off reserve, we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.
 
-## Which reserve?
-
-We cannot say whether the kind of reserve matters, as against any reserve.
-For 60% of respondents the nearest reserve of any kind is a well-off one, and the two log distances correlate at .73.
-With both in the model, the two point in opposite directions (Table A2, row 4; Table A5).
-Closer to a well-off reserve, resentment is higher (β₄ = −.023; 95% CI −.040 to −.005), which by itself would meet the rule for H1a; closer to a reserve of any kind, it is lower (+.019; 95% CI .004 to .033).
-Robustness rows do not override the main verdicts, and we do not read this one as support for H1a.
-A placebo does not settle the matter: distance to the nearest reserve in the middle half of the index, in place of the well-off one, has the same sign and about two-thirds of the size (−.007; 95% CI −.018 to .004), so the design cannot separate well-off reserves from middling ones.
-Distance bins show no gradient near a well-off reserve: against respondents 100 km or more away, resentment is flat within 50 km (+.001 at 0–25 km, −.003 at 25–50 km) and lower only at 50–100 km (−.031; 95% CI −.059 to −.004).
-Between ridings, β₄ is −.012 when ridings are weighted by their number of respondents (95% CI −.027 to .003) and +.001 when they count equally (95% CI −.010 to .012), so the small national slope rests on the ridings with the most respondents.
 Nor can we set aside the metropolitan setting.
-Dense ridings lie closer to well-off reserves and score lower on resentment, so density hides part of the slope: with the riding's density, income and Indigenous share in the model, β₄ is −.019 (95% CI −.031 to −.007), which by itself would also meet the rule for H1a (Table A8).
-With these measures beside both distances, nearness to a reserve of any kind no longer has a detectable association (+.008; 95% CI −.004 to .020), and only the well-off one remains (−.024; 95% CI −.038 to −.010).
-The first of these slopes does not meet it without the Montreal ridings (−.015) or when the 12 unscored communities count as well-off (−.008), so we do not read it as support either, but it is one more reason not to conclude that there is no association.
+With the riding's density, income and Indigenous share in the model, β₄ is −.019, which would meet the rule for H1a.
+It does not without the Montreal ridings (−.015) or when the 12 unscored communities count as well-off (−.008), so we do not read it as support, but it is one more reason not to conclude that there is no association.
+
+We cannot say either whether the kind of reserve matters, as against any reserve.
+For 60% of respondents the nearest reserve of any kind is a well-off one, and the placebo does not tell well-off reserves from middling ones.
+Distance bins show no gradient near a well-off reserve, and the small national slope rests on the ridings with the most respondents (Supplement S7 and S10).
 
 ## A regional split (a pattern to examine, not a finding)
 
 The clearest pattern in the data is regional: the slope of resentment on distance to a well-off reserve is not the same across the country.
-No hypothesis named it, and we looked for it after the tests.
-Estimated by region in one model, equal slopes are rejected (F(4, 333) = 10.98, p < .001), and they are still rejected when the 12 unscored communities count as well-off (F(4, 333) = 2.74, p = .029; Table A7).
-Both rejections hold with standard errors clustered by nearest well-off reserve (p < .001 and p = .010), the clustering on which the H3 verdict rests.
-**What holds under the reclassification is British Columbia.**
-There, resentment is lower closer to a well-off reserve: β₄ is +.033 (95% CI .014 to .052) in the main run, the same under that reclassification (95% CI .014 to .052), and +.036 without the Montreal ridings.
-After a Holm adjustment over the five slopes, its p-value is .003 in the main run and under the reclassification.
-This is the opposite of what extrapolation predicts, and subtyping does not predict it either.
-But it may be a pattern of density rather than of reserves: in British Columbia the ridings near a well-off reserve are also the dense ones (r = −.90).
-With density, income and Indigenous share in the model, the slope is +.005 (95% CI −.014 to .023) if density is given one slope for the whole country, and +.048 (95% CI .010 to .085) if each region has its own; with the first, the reclassification also leaves no detectable difference between regions (p = .366).
-It is not a general pattern of attitudes: agreement that women exaggerate problems at work, our placebo outcome, does not vary detectably with that distance there (+.006; 95% CI −.013 to .024).
-**What is classification-sensitive is Quebec.**
-There, resentment is higher closer to a well-off reserve in the main run (−.041; 95% CI −.054 to −.028; Holm p < .001) and without the Montreal ridings (−.029), but the slope vanishes (+.0005; 95% CI −.028 to .029) when the 12 unscored communities, two of them next to Montreal, count as well-off.
-Whether Quebec differs from no association therefore depends on how those communities are classified, which the index cannot settle.
-With regional density slopes, Quebec's slope stays negative under that reclassification (−.031; 95% CI −.057 to −.005), though not detectably so with reserve clusters (95% CI −.070 to .008).
-Part of it is also not about Indigenous peoples: the placebo outcome has about half of it (−.019; 95% CI −.026 to −.012).
-In the Atlantic provinces, Ontario and the Prairies the intervals include zero in every run with riding clusters.
-With reserve clusters, the Prairies' interval lies just above zero in the main run (Holm p = .145) and without the Montreal ridings (Holm p = .0496), but includes zero under the reclassification.
+Equal slopes are rejected in every version we ran but one.
+British Columbia is an example: resentment is lower there closer to a well-off reserve, which is the opposite of what extrapolation predicts and which subtyping does not predict either.
+It is not proof, because it may be a pattern of density rather than of reserves: the ridings near a well-off reserve there are also the dense ones, and the slope is close to zero if density has one slope for the whole country.
+Quebec's slope runs the other way, but it is classification-sensitive: whether Quebec differs from no association depends on how the 12 unscored communities, two of them next to Montreal, are classified, which the index cannot settle.
+The narrower patterns largely restate this split: nearly all French-language respondents live in Quebec, whose slope does not differ detectably by language, and the West includes British Columbia.
 Testing the split would take a regional hypothesis stated in advance, another sample, a well-being score for those 12 communities, and a way to separate nearness from density.
-Another wave carrying the same items stays future work; the 2019 CES would have to be obtained first, since an Indigenous-resentment scale has already been built from a module of it (BeauvaisStolle2022), and its items checked against ours.
-
-**Three narrower patterns.**
-Three subgroup patterns, also found after the fact, are reported in the appendix (Tables A1 to A4): β₄ runs in H1a's direction among French-language respondents and among urban ones, and against it in the West.
-All three stay below .05 after a Holm adjustment over the three, but the French and urban ones are classification-sensitive, and the urban one also depends on the Montreal ridings; the Western one is no longer detectable once the riding's census context is in the model (+.010; 95% CI −.020 to .041).
-Two of them largely restate the regional split: nearly all French-language respondents live in Quebec, whose slope is classification-sensitive too and does not differ detectably by language, and the West includes British Columbia.
-The French version of the third item also asks a different question (CES codebook, p. 257).
 
 ## What this means for each camp
 
 **The picture in the head (H1a, H1b).**
-Extrapolation rested on Thal's finding that the affluent perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" (Thal2017, p. 401), and on Mo and Conn's that disadvantage is recognised where its structures are visible (MoConn2018, p. 724).
+Extrapolation rested on Thal's finding that the affluent perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" [@Thal2017, p. 401], and on Mo and Conn's that disadvantage is recognised where its structures are visible [@MoConn2018, p. 724].
 Measured by riding and well-being score, the well-off side shows no detectable extrapolation and the poor side is too imprecise to tell.
-This does not contradict Thal2017 or Gilens1996, whose samples are neighbourhoods and the news.
-**Subtyping (H3).**
-The subtyping literature expects atypical members to be set apart from the category (RothbartJohn1985, p. 91; WeberCrocker1983, p. 976).
-A small association would fit that, but we cannot show that the association is small, and a small one would not separate subtyping from no association at all.
-Denis's town shows both a picture drawn from nearby members and subtyping (Denis2015, pp. 229-230); our data cannot show either at work.
-**Threat and salience.**
-Salience expects colder feelings nearer a reserve (Enos2014, p. 3700), and convergence reads them as a sharper category near a poor one, where "the boundaries of race converge with the boundaries of income" (Enos2017, p. 69).
-Feelings are not detectably colder nearer either kind of reserve.
-Distance is this literature's kind of exposure, but far coarser than its strongest designs (Enos2014; Enos2016), so our results say little against it.
-**Contact.**
-Distance is not contact (PettigrewTropp2006, p. 755; Enos2016, p. 139); we did not measure interaction.
-**Group position: not knowing, or not granting?**
-Our results cannot speak to the claim that denying disadvantage varies less with contact and information than feelings do (Blumer1958; Bobo1999; Denis2015): distance is neither.
-The resentment scale records an attitude, not knowledge, and cannot by itself tell an information gap (MoConn2018; BeauvaisWilliamson2026) from a position (Denis2015, p. 218; DixonDurrheimTredoux2005, p. 706).
-**The place sceptics: place, or the people in it?**
-Their objection, that "it is not the places which make the people but rather the people who make the places" (Maxwell2019, p. 457), applies to our verdicts and patterns alike.
-Their own design shows the risk: following the same people over time, Christensen and colleagues find the opposite sign to the one across people, which they attribute to self-selection (Christensen2024, p. 1424).
-With no residential history, we cannot ask whether the place that matters is a past one (GoldmanHopkins2020, p. 535).
+This does not contradict Thal or Gilens, whose samples are neighbourhoods and the news.
 
-## Limitations, named first
+**Subtyping (H3).**
+A small association would fit the claim that atypical members are set apart [@RothbartJohn1985, p. 91; @WeberCrocker1983, p. 976].
+But we cannot show that the association is small, and a small one would not separate subtyping from no association at all.
+Denis's town shows both a picture drawn from nearby members and subtyping [@Denis2015, pp. 229-230]; our data cannot show either at work.
+
+**Threat, salience and contact.**
+Salience expects colder feelings nearer a reserve [@Enos2014, p. 3700], and convergence reads them as a sharper category near a poor one [@Enos2017, p. 69].
+Feelings are not detectably colder nearer either kind of reserve.
+But our measure is far coarser than this literature's strongest designs [@Enos2014; @Enos2016], so the results say little against it, and they say nothing about contact, which distance is not [@PettigrewTropp2006, p. 755].
+
+**Group position: not knowing, or not granting?**
+Our results cannot speak to the claim that denying disadvantage varies less with contact and information than feelings do [@Blumer1958; @Bobo1999; @Denis2015]: distance is neither.
+The resentment scale records an attitude, not knowledge, and cannot by itself tell an information gap [@MoConn2018; @BeauvaisWilliamson2026] from a position [@Denis2015, p. 218; @DixonDurrheimTredoux2005, p. 706].
+
+**The place sceptics.**
+Their objection, that "it is not the places which make the people but rather the people who make the places" [@Maxwell2019, p. 457], applies to our verdicts and patterns alike.
+Following the same people over time, Christensen and colleagues find the opposite sign to the one across people [@Christensen2024, p. 1424].
+With no residential history, we cannot ask whether the place that matters is a past one [@GoldmanHopkins2020, p. 535].
+
+Supplement S13 takes these readings, and the limitations below, at more length.
+
+## Limitations
 
 **A cross-section.**
 No association here has a direction, and a null cannot rule out associations that cancel out; our claim is descriptive, which a cross-section can support.
 **Few distinct exposures.**
 The 334 ridings share 86 nearest well-off reserves, and the 90 Western ridings 30 nearest poor ones, so the data hold less information about reserves than the number of respondents suggests.
 **Riding centroids, not homes.**
-Everyone in a riding gets one distance, from a point that can be tens of kilometres from home.
-This is measurement error, largest in large rural ridings, and its direction is not known.
-Two centroids that fell outside their riding (Halifax, pulled to sea by Sable Island, and Flamborough–Glanbrook) were moved inside it; no reading changed.
-The map and the scenario A and B distances use Elections Canada boundaries, which include water and place the centroid differently from the main distances in about 85 ridings, mostly coastal.
+Everyone in a riding gets one distance, from a point that can be tens of kilometres from home; this is measurement error, largest in large rural ridings, and its direction is not known.
 **Indigenous neighbours off reserve.**
 Many Indigenous people live off reserve, and respondents' contact with them is a channel we do not measure; the Indigenous share of a riding's population does not separate it from the reserves themselves.
 **How reserves are classified.**
-The groups are quartiles of the CWB (the 2016 score, or the 2021 and then the 2011 one where it is missing), and 12 communities have neither a score nor a census population; we report both bounds (scenarios A and B), hence the "classification-sensitive" label.
-**The French item.**
-One item differs by language; without it (row 12) the readings of the main models are the same.
+The groups are quarters of one index, and 12 communities have neither a score nor a census population; we report both bounds, hence the "classification-sensitive" label.
 **The poor side rests on the West.**
-79% of the variation in distance to a poor reserve lies between provinces, so the test is in Saskatchewan, Alberta and British Columbia (N = 3,255, 90 ridings), which is why it is underpowered.
-**An opt-in online sample, unweighted models.**
-The CES panel is not a probability sample; weighted models (row 5) give the same readings.
+Because 79% of the variation in distance to a poor reserve lies between provinces, the test uses 3,255 respondents in 90 ridings, which is why it is underpowered.
+**An opt-in online sample.**
+The CES panel is not a probability sample; weighted models give the same readings.
 **The band is ours.**
-H3 is judged against a band of ±.027, chosen before the main estimates; both intervals are printed so that anyone can apply their own.
+We chose ±.027 before the main estimates, and print both intervals so that anyone can apply their own.
 **Exploratory runs before the plan.**
-Earlier versions of the project modelled these data before the analysis plan fixed the hypotheses, models and rules (see the Disclosure); every departure is listed.
-**The thermometer is one item,** a second outcome with no hypothesis; all its main intervals include zero.
-**A three-item scale.**
-With three items (α = .84; eigenvalues 2.29 and .40; parallel analysis retains one), the one-factor model is just-identified and has no fit test.
-None of the three asks directly about discrimination; on the four-item version that does (row 7), β₄ is −.020 (95% CI −.041 to .001), inconclusive.
+We had modelled these data before the plan fixed the hypotheses, models and rules (see the Disclosure).
+**Short measures.**
+The scale has three items, none of which asks directly about discrimination and one of which differs in French; without that one the readings are the same.
+The thermometer is a single item.
 
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+**Seventh batch (2026-12-15): cut to length**
+
+- **Results are no longer repeated here:** the numbers of "Which reserve?", of the regional split and of the three patterns are in 05 and in Supplement S7, S8, S10 and S11. The pattern table below is now Table S11.
+- **The camps and the limitations in full** are in Supplement S13; every limitation is still named here.
+- **Citations** are now Pandoc keys (`[@Thal2017, p. 401]`), as in 01 to 04.
+- Older notes below keep the old numbers (Table A2, "additional check 9"); the mapping is in the notes of `05_results.md`.
 
 **Reviewer 2, answered inside the section**
 

@@ -1,4 +1,4 @@
-# Station 1 · Title, abstract and introduction (DRAFT v4, 2026-12-15)
+# Station 1 · Title, abstract and introduction (DRAFT v5, 2026-12-15)
 
 **DRAFT for him to rewrite: the front of the paper, AI-drafted, one sentence per line.**
 
@@ -43,20 +43,18 @@ It is an attitude, not knowledge, which our survey did not measure: the film mot
 The attitude has political weight: among White Canadians, it goes with opposition to welfare spending and, outside Quebec, with voting Conservative [@BeauvaisStolle2022, p. 59].
 
 How it varies with nearness to reserves is largely unknown, for two reasons.
-First, in the journals we searched, no study relates attitudes to proximity to reserves; Canadian work stops at region, Quebec or a rural flag [@BeauvaisStolle2022, p. 70], and the closest study is an ethnography of a single Ontario town beside a reserve [@Denis2015].
+First, in the journals we searched, no study relates attitudes to proximity to reserves; the closest is an ethnography of a single Ontario town beside one [@Denis2015].
 Second, none of the studies we reviewed varies the condition of the nearby group; its poverty is taken as given.
 Enos, who studied white voters near public housing in Chicago, asks the question himself: "Would the effect have been different had the residents of the housing projects (implausibly) not been poor?" [@Enos2016, p. 139].
+For readers outside Canada, the case offers the variation that such studies lack: reserves have known boundaries, differ widely in living conditions, and are scored on one public index.
+We can therefore ask not only how near a group is, but which of its communities is near.
 
 Two literatures suggest opposite answers.
-In the first, people's picture of a group follows the members they happen to see: affluent Americans' perceptions of national conditions track those of their own neighbourhoods [@Thal2017, p. 401], and disadvantage is recognised where the structures behind it are visible [@MoConn2018, p. 724].
+In the first, people's picture of a group follows the members they happen to see: affluent Americans' perceptions of national conditions track those of their own neighbourhoods [@Thal2017, p. 401].
 On this account, which we call extrapolation, resentment should be higher near a well-off reserve, where little disadvantage is in view, and lower near a poor one.
 In the second, members who do not fit the image of their group are set apart from it [@RothbartJohn1985, p. 91; @WeberCrocker1983, p. 976].
 On this account, subtyping, distance to a well-off reserve should have no association with resentment larger than the smallest one of interest.
 The Ontario town shows signs of both: many whites there assume that people on nearby reserves "are as well off as whites", and call them "Our Indians", apart from northern First Nations [@Denis2015, pp. 229-230].
-
-For readers outside Canada, the case offers the variation that studies of nearby groups lack.
-Reserves have known boundaries, they differ widely in living conditions, and a public index scores those conditions on one scale.
-We can therefore ask not only how near a group is, but which of its communities is near, and test the two accounts against each other.
 
 We place 12,990 non-Indigenous respondents to the 2021 Canadian Election Study in 334 federal ridings and measure the distance from each riding's centre to the nearest well-off and the nearest poor reserve, the top and bottom quarters of the Community Well-Being index.
 We relate resentment to both distances at once, within provinces, under decision rules written before these tests were run, though after exploratory work on the same data.
@@ -64,17 +62,22 @@ We relate resentment to both distances at once, within provinces, under decision
 Neither account is supported.
 In ridings closer to a well-off reserve, respondents do not report detectably more resentment (β = −.011 on a 0–1 scale, per log unit of distance; 95% CI −.026 to .005; a negative sign means more resentment closer to the reserve).
 With the riding's population density, income and Indigenous share in the model, the association is larger (−.019; 95% CI −.031 to −.007) and would meet our rule for extrapolation, but not without the Montreal ridings, or if 12 communities with no well-being score count as well-off, so the verdict does not change.
-Subtyping is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.^[With standard errors clustered by riding, as in our analysis plan, it would be supported; we cluster by nearest well-off reserve, a change made after the tests, because ridings that share a reserve share much of their exposure.]
 In the three western provinces where the poor side can be tested, respondents closer to a poor reserve do not report detectably less resentment (β = .007; 95% CI −.014 to .028); that test is underpowered, not evidence of no association.
-One pattern stands out, found after the tests and so not a finding: the association with distance to a well-off reserve differs across regions, in every version we ran but one.^[Equal slopes are not rejected when the 12 unscored communities count as well-off and population density has a single national slope.]
+Subtyping is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.^[With standard errors clustered by riding, as in our analysis plan, it would be supported; we cluster by nearest well-off reserve, a change made after the tests, because ridings that share a reserve share much of their exposure.]
+One pattern stands out, found after the tests and so not a finding: the association with distance to a well-off reserve differs across regions, in every version we ran but one.
 In British Columbia, for example, resentment is lower closer to a well-off reserve in the main run, but whether it is detectably so depends on how population density is modelled.
 
-We first review the literature and derive hypotheses.
-We then describe reserves and the index that scores them, the data and the tests, and report the results, before a discussion and a conclusion.
+The paper reviews the literature, derives the hypotheses, describes reserves and the data, and reports the results before a discussion and a conclusion.
 
 ---
 
 ## Notes for him (not part of the text; not counted)
+
+### Seventh batch (2026-12-15): cut to length
+
+- **Cut:** Mo and Conn's visibility point (in 02c and Supplement S1), the "stops at region, Quebec or a rural flag" clause (in 02c), the footnote naming the one exception to the regional pattern (in 05), and most of the roadmap. The hook, the question, the verdicts and the density result are as they were. Nothing here points to the supplement.
+- **Title and abstract:** unchanged, and not counted by the journal.
+- **Count:** `scratch/21_count_words.py`. Older notes below keep the old numbers (Table A2, "additional check 9"); the mapping is in the notes of `05_results.md`.
 
 ### Sixth batch (2026-12-15): title, abstract, introduction
 

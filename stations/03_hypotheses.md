@@ -1,12 +1,14 @@
-# Station 3 · Hypotheses (DRAFT v4, 2026-12-15)
+# Station 3 · Hypotheses (DRAFT v5, 2026-12-15)
 
-*Draft for his stamp, not for circulation. Derived from the stamped literature section (`02c_literature.md`, stamped 2026-12-11) and the factions map (`02b_factions.md`): no new source, camp or claim. Citation keys from `02a_corpus.bib`; page numbers only where 2b or 2c already verified the passage. The hypothesis prose is AI-drafted (this project's setting), one sentence per line; everything else is notes. No data, models or results here: specifications are station 4's.*
+*DRAFT for his stamp, not for circulation. Derived from the stamped literature section (`02c_literature.md`, stamped 2026-12-11) and the factions map (`02b_factions.md`): no new source, camp or claim. Citation keys from `02a_corpus.bib`; page numbers only where 2b or 2c already verified the passage. The hypothesis prose is AI-drafted (this project's setting), one sentence per line; everything else is notes. No data, models or results here: specifications are station 4's.*
 
 *v2 follows his calls on the first draft (2026-12-12): the salience hypothesis on the nearest reserve of any kind is dropped; his original hunch (extrapolation) is the main hypothesis, with convergence and subtyping as its rivals; the scale is called **perceived privilege**; the Indigenous feelings thermometer comes in as a second outcome, to tell "negative" from "privileged".*
 
 *v3 follows his call of 2026-12-15: H2 (convergence) is dropped as a hypothesis and kept as a reading of the thermometer; H1a and H1b are worded as higher and lower scores; the Disclosure is now in the text. H3 keeps its number and its wording.*
 
 *v4 follows the calls of 2026-12-15 (second batch): the main outcome is renamed **Indigenous resentment**; H3 is restated as "no association larger than the smallest one of interest"; the labels H1a, H1b and H3 stay as the dated plan has them. See "Decisions, 2026-12-15 (second batch)" in the notes.*
+
+*v5 (seventh batch, 2026-12-15) cuts the section to length; the hypotheses are word for word the same.*
 
 **Outcomes and sign convention (fixed for the whole file).**
 - Main outcome: the 3-item **Indigenous resentment** scale (mean; 0–1; **higher = more resentment towards Indigenous peoples**). Items (PES): agree they should work their way up "without special favours" (`pes21_ab_favors`); disagree they have "gotten less than they deserve" (`pes21_ab_deserve`); disagree that colonialism explains their conditions (`pes21_ab_col`). The 4-item scale is robustness only (his decision).
@@ -17,62 +19,49 @@
 
 ---
 
-## Hypotheses (prose, draft)
+## Hypotheses
 
-People rarely see the conditions of a whole group; they see the members who live near them.
-A literature on judgement holds that people's picture of a group's conditions follows the members they happen to see [@TverskyKahneman1973]: affluent Americans' perceptions of national conditions track the conditions of their own neighbourhoods [@Thal2017, p. 401].
-Disadvantage, in turn, is recognised where the structures that produce it are visible [@MoConn2018, p. 724].
-On this reading, what matters is not how near a reserve is but which reserve is near.
-Most Canadians who live near a reserve live near a comparatively well-off one, and few live near a poor one.
-If the picture of Indigenous peoples' conditions is drawn from the communities people live near, a well-off reserve nearby should go with seeing little disadvantage, and a poor one with seeing more.
-Indigenous resentment, as we measure it, is the view that Indigenous peoples should get ahead without special favours, have not received less than they deserve, and are not held back by what colonialism and discrimination created.
-The step from seeing little disadvantage to more resentment follows from how this scale is defined: its items ask whether Indigenous peoples get more, or less, than they deserve, and answering that they have not received less, or are not held back, counts as more resentment.
-On this scale, then, scores should be higher near a well-off reserve and lower near a poor one:
+**Extrapolation.**
+If people's picture of a group follows the members they happen to see, what matters is not how near a reserve is but which reserve is near.
+A well-off reserve nearby should go with seeing little disadvantage, and a poor one with seeing more.
+The step to resentment follows from how our scale is defined: its items ask whether Indigenous peoples get more, or less, than they deserve, and answering that they have not received less, or are not held back, counts as more resentment (Supplement S1).
 
 > **H1a.** Non-Indigenous Canadians who live closer to a well-off reserve have higher scores on Indigenous resentment.
 
 > **H1b.** Non-Indigenous Canadians who live closer to a poor reserve have lower scores on Indigenous resentment.
 
-Another literature predicts otherwise on the well-off side.
-
 **Subtyping.**
-The subtyping literature expects better-off members to leave the picture of the group untouched: the more atypical a member, the less that member is associated with the category [@RothbartJohn1985, p. 91], and high-status members of a stigmatised group are set apart as unrepresentative [@WeberCrocker1983, p. 976].
-The one study on our ground fits this reading.
-In Denis's Ontario town, whites recognise that remote northern reserves have few job opportunities, while assuming that people on nearby reserves "are as well off as whites" and calling them "Our Indians", set apart from northern First Nations [@Denis2015, pp. 229-230].
-If well-off neighbours are treated as exceptions, then the view of Indigenous peoples as a whole should not track them:
+If well-off neighbours are instead treated as exceptions, the view of Indigenous peoples as a whole should not track them:
 
 > **H3.** Distance to a well-off reserve has no association with Indigenous resentment larger than the smallest one of interest.
 
-The smallest association of interest was set before the tests (see Design).
-H3 and H1a make opposite predictions about the well-off reserve: an association too small to matter, against one large enough to matter.
+That smallest association was set before the tests (see Design).
+H3 and H1a make opposite predictions: an association too small to matter, against one large enough to matter.
 
-**Resentment is not coldness.**
-Low resentment towards a group is not the same as feeling warmly towards it.
-Denial of a group's disadvantage and affect towards it need not move together [@Blumer1958; @Bobo1999; @Denis2015], and the salience literature expects colder feelings near a nearby out-group whatever its conditions [@Enos2014, p. 3700].
-Extrapolation speaks to what people believe about a group's conditions, not to how they feel about it.
-So H1b can hold while people near a poor reserve feel no warmer, or colder, towards Indigenous peoples.
-The salience literature gives colder feelings near a poor reserve a reading of their own, convergence: when a nearby group is mostly poor, "the boundaries of race converge with the boundaries of income" [@Enos2017, p. 69] and the category sharpens.
-We therefore report the same comparisons on feelings towards Indigenous peoples, with no hypothesis of their own: they show whether lower resentment near poor reserves comes with warmer feelings or with colder ones.
+**Feelings.**
+Denial of a group's disadvantage and affect towards it need not move together [@Blumer1958; @Bobo1999; @Denis2015].
+We therefore report the same comparisons on feelings towards Indigenous peoples, with no hypothesis of their own.
 
 ### Disclosure
 
-All three hypotheses concern relationships we had already examined, in exploratory analyses of the same data, before deriving them from the literature.
-Between April and December 2026, we estimated associations between these attitude items, and feelings towards Indigenous peoples, and distance to the nearest reserve, to the nearest best-off and worst-off reserves, and the condition of the nearest reserve, among urban and rural respondents, including on the three-item scale used here.
-Those analyses informed the choice of the research question.
-The hypotheses and their directions are drawn from the literature reviewed above, and the analysis plan was written and dated in the project repository before the tests reported below were run.
-That plan also named a rival to H1b, drawn from the threat and salience literature: higher scores closer to a poor reserve.
-We dropped it after the tests were run, because that literature does not say why a sharper line around a poor group should go with more resentment of the kind we measure; the coefficient it rested on is the one reported for H1b.
-That hypothesis was H2; we keep the labels H1a, H1b and H3 for the others, so that the paper matches the dated plan.
-We made three other changes after the tests were run.
-The plan calls the main outcome "perceived privilege"; the items, the coding and the scores are the same.
-The plan words H3 as "not associated"; we now word it as what its test examines, no association larger than the smallest one of interest, and the band is unchanged.
-And the plan clusters standard errors by riding; we rest the verdict on H3 on standard errors clustered by nearest well-off reserve, because ridings that share one share much of the exposure.
-Under the plan's own standard errors H3 would be supported; under ours it is inconclusive.
-Because the data are the same, these tests are not confirmatory in the strict sense; we report every pre-specified test, whatever its result, along with checks on the classification of two unscored reserves near Montreal on which some of the exploratory patterns depended.
+We had already examined all three relationships in exploratory analyses of the same data, including on this scale, before deriving the hypotheses from the literature, and those analyses informed the choice of the question.
+The analysis plan was written and dated on 12 December 2026, before the tests reported below were run, but it is not a pre-registration, and these tests are not confirmatory in the strict sense.
+We made four changes after the tests were run.
+We dropped H2, a rival to H1b from the threat literature (higher scores closer to a poor reserve), because that literature does not say why a sharper line around a poor group should go with more resentment; the coefficient it rested on is the one reported for H1b, and the other labels stay as in the plan.
+We renamed the outcome, "perceived privilege" in the plan; the items, the coding and the scores are the same.
+We reworded H3, "not associated" in the plan, to say what its test examines; the band is unchanged.
+And we rest the verdict on H3 on standard errors clustered by nearest well-off reserve, not by riding, because ridings that share a reserve share much of the exposure: under the plan's standard errors H3 would be supported; under ours it is inconclusive.
+We report every test in the plan, whatever its result; Supplement S2 lists every departure from it.
 
 ---
 
 ## Notes for him (not part of the section)
+
+### Seventh batch (2026-12-15): cut to length
+
+- **Moved to Supplement S1:** the derivation in full, Denis's town and the paragraph on coldness with convergence (02c keeps one sentence on why convergence gives no hypothesis).
+- **The Disclosure stays,** shortened: the exploration, the dated plan, the four changes made after the tests, and what the plan's standard errors would give for H3. The list of what was explored and every other departure are in Supplement S2.
+- Older notes below keep the old numbers (Table A2, "additional check 9"); the mapping is in the notes of `05_results.md`.
 
 ### Third batch (2026-12-15): the step from seeing little disadvantage to more resentment
 

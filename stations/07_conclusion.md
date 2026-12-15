@@ -1,53 +1,58 @@
 # Station 7 · Conclusion (DRAFT, 2026-12-14; rewritten 2026-12-15)
 
-*DRAFT for him to rewrite. AI-drafted, one sentence per line. Every number is from `stations/01_story_and_question.md` (the population figures of the introduction, weighted), `stations/04b_data_methods.md` (N, ridings, α, the band) or `stations/05_results.md` (rerun 2026-12-15). No citations; no new source.*
+*DRAFT for him to rewrite; cut to length 2026-12-15 (seventh batch). AI-drafted, one sentence per line. Every number is from `stations/01_story_and_question.md` (the population figures of the introduction, weighted), `stations/04b_data_methods.md` (N, ridings, α, the band) or `stations/05_results.md` (rerun 2026-12-15). No citations; no new source.*
 
 ---
 
 ## Conclusion
 
 Weighted to the population, 45% of non-Indigenous Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7% within 50 km of one in the worst-off quarter.
-We asked whether living near reserves, and near which reserves, is associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples.
+We asked whether living near reserves, and near which, is associated with non-Indigenous Canadians' resentment towards Indigenous peoples.
 
-Extrapolation holds that people picture a group's conditions from the members they live near: those near a well-off reserve should see less disadvantage, and those near a poor one more.
-On our scale, that means more resentment near a well-off reserve (H1a) and less near a poor one (H1b).
+Extrapolation holds that people picture a group from the members they live near: they should see less disadvantage, and express more resentment, near a well-off reserve (H1a), and the reverse near a poor one (H1b).
 Subtyping holds that well-off members are set apart as exceptions: distance to a well-off reserve should have no association with resentment larger than the smallest one of interest (H3).
 
-We used the 2021 Canadian Election Study: 12,990 non-Indigenous respondents in 334 federal ridings.
-The main outcome, Indigenous resentment, is an attitude, not knowledge: a three-item scale (Indigenous peoples should do without special favours; they have not gotten less than they deserve; colonialism and discrimination do not hold them back), from 0 to 1 (α = .84), where higher means more resentment.
-A feelings thermometer is a second outcome, with no hypothesis.
-One regression, with controls and province fixed effects, includes the log distances from each riding to the nearest well-off and nearest poor reserve (top and bottom quarters of the Community Well-Being index).
-For the poor side, we run the same regression in Saskatchewan, Alberta and British Columbia alone, the only provinces where people both live near poor reserves and differ much in how near.
+Indigenous resentment is an attitude, not knowledge: a 0–1 scale, higher meaning more, of three items (Indigenous peoples should do without special favours, have not received less than they deserve, and are not held back by colonialism and discrimination).
+Among 12,990 non-Indigenous respondents to the 2021 Canadian Election Study, in 334 federal ridings, a regression relates it to the log distances from each riding to the nearest well-off and nearest poor reserve, with controls and province fixed effects.
 
-A negative coefficient (β, per unit of log distance) means more resentment closer to the reserve.
-Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011; 95% CI −.026 to .005): H1a is not supported, with either clustering described below.
-With the riding's population density, income and Indigenous share in the model, a check added after the tests, the association is larger (β = −.019; 95% CI −.031 to −.007) and would meet our rule for H1a; it does not without the Montreal ridings (−.015), or if 12 communities with no well-being score, two next to Montreal, count as well-off (−.008), so the verdict does not change.
-H3 is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest, set before the tests at ±.027 (about .03 on the scale between the first and third quartiles of distance).
-Under our analysis plan, with standard errors clustered by riding, the 90% interval (−.023 to .002) fits inside that band, and H3 would be supported.
-But the 334 ridings share only 86 nearest well-off reserves, and so much of their exposure; our verdict therefore rests on standard errors clustered by those, a change made after the tests, and that interval (−.030 to .009) does not fit.
-The main estimate also changes sign, to +.006, if those 12 communities count as well-off.
-Of the plan's fourteen robustness checks, which by the plan change no verdict, ten read as its main models do (H3 supported, the reading we set aside), three support H1a, and one supports neither.
-In the three western provinces, distance to a poor reserve is not detectably associated with resentment (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): H1b is not supported.
-That test is underpowered, not evidence of no association: the smallest slope it could reliably detect, .030, exceeds .027.
-In the main models, feelings are not detectably colder or warmer near either kind of reserve.
+Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011 per log unit of distance, negative meaning more resentment closer by; 95% CI −.026 to .005): H1a is not supported, with either clustering below.
+With the riding's population density, income and Indigenous share in the model, a later check, the association is larger (−.019; 95% CI −.031 to −.007) and would meet our rule for H1a, but not without the Montreal ridings (−.015, failing the rule with either clustering), or if 12 communities with no well-being score count as well-off (−.008), so the verdict stands.
+In Saskatchewan, Alberta and British Columbia alone, where the poor side can be tested, respondents closer to a poor reserve do not report detectably less (β = .007; 95% CI −.014 to .028): H1b is not supported, but that test is underpowered, not evidence of no association.
+H3 is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest, set before the tests at ±.027.
+With standard errors clustered by riding, as planned, H3 would be supported: the 90% interval (−.023 to .002) fits inside that band.
+But the 334 ridings share only 86 nearest well-off reserves; clustered by those, a change made after the tests, the interval (−.030 to .009) does not fit, and our verdict rests on it.
 
-Two things are worth remembering.
-The first is a pattern, found after the tests and so not a finding: the association with distance to a well-off reserve is not the same in every region.
-Equal slopes across five regions are rejected in the main run (p < .001) and if the 12 unscored communities count as well-off (p = .029), with either clustering (riding-clustered figures shown).
-They are also rejected with density in the model, in every version but one: that reclassification with a single density slope for the whole country (p = .366).
-British Columbia is an example, not proof: resentment is lower there closer to a well-off reserve (β = +.033; 95% CI .014 to .052), the opposite of H1a, but the ridings near one are also the dense ones, and the slope is +.005 if density has one national slope and +.048 if each region has its own.
-In Quebec, resentment is higher closer to one in the main run (−.041; 95% CI −.054 to −.028), but that slope is classification-sensitive: it falls to zero if those 12 communities count as well-off.
-The second is the geography: far more Canadians live near a well-off reserve than a poor one, and the poor side can be tested in three provinces only.
+Beside the shares above, one pattern is worth remembering, found after the tests and so not a finding: the association with distance to a well-off reserve differs across regions, in every version we ran but one.
+In the main run, resentment in British Columbia is lower closer to a well-off reserve (+.033; 95% CI .014 to .052), the opposite of H1a, but the slope is +.005 if density has one national slope.
+In Quebec it is higher (−.041; 95% CI −.054 to −.028), but that slope falls to zero if those 12 communities count as well-off.
 
-The data are one cross-section, explored before the plan was written, with no residential history: people may have chosen where to live by views they already held.
-Distance runs from the riding's centre, not the home, and is not contact; the direction of the resulting error is not known.
+The data are one cross-section, explored before the plan was written; people may have chosen where to live by views they already held, and distance is not contact.
 
-The paper leaves open the puzzle that motivated it, which an attitude scale cannot settle: whether what Canadians know of Indigenous peoples' conditions tracks the reserves they live, or once lived, near.
-It would take a survey that asks about conditions on reserves, records where respondents live and have lived, and reaches enough people near poor reserves.
+An attitude scale cannot settle the puzzle that motivated the paper: whether what Canadians know of Indigenous peoples' conditions tracks the reserves they live, or once lived, near.
+It would take a survey that asks about those conditions and records where respondents live and have lived.
 
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+### Seventh batch (2026-12-15): cut to length
+
+- **Cut:** the second outcome and its result, the ten-of-fourteen count, the p-values of the regional tests, British Columbia's slope with regional density slopes, the sign change of the main estimate (all in 05), the band in scale units and the sign of the measurement error (04b, 06).
+- **Kept:** the three verdicts with their intervals, the density result beside H1a, the change of clustering beside H3, and the regional pattern with its labels. The geography is no longer a second item to remember: the opening sentence states it, and "beside the shares above" points back to it.
+
+**Stand-alone test on the cut text** (fresh `general-purpose` agent, text only, told to open nothing; no tool used; it said that its session had loaded the project's notes by itself and that it set them aside, so it is not a perfectly blind reader).
+It restated the question, the design, the three verdicts and the pattern's status without a misreading.
+*What it missed or questioned, and the fix:*
+- the scale's direction was only implied → "higher meaning more";
+- "not less than they deserve" hard to read as an item → the three items are clauses again;
+- why −.015 fails the rule when it is larger than −.011 → "failing the rule with either clustering" (with riding clusters its 90% interval lies inside the band; with reserve clusters its 95% interval includes zero, −.0298 to .0002, `t09_remaining_checks.csv`);
+- which clustering H1a's interval uses → "with either clustering below";
+- which western provinces → named;
+- what happens to British Columbia's slope → "+.005 if population density has one national slope".
+*Not fixed, for length (in 03, 04b or 05):* which version is the exception, why ±.027 and its size on the scale, why the poor side is tested in three provinces only, what the well-being score is.
+*Second run, on the text with those fixes:* question, design, verdicts and pattern restated correctly again. Its four remaining questions that fit the length were fixed and not tested again (nor was the wording on −.015, changed once more after a last check of the table): the geography is named as "the shares above", the three provinces are "alone" (so a separate run), the reason −.015 fails is in plain words, and British Columbia's slope is "in the main run". It also warned that "H3 would be supported" and "would meet our rule for H1a" can be quoted alone; both stay, because each is followed by why it does not decide the verdict.
+
+- Older notes below keep the old numbers (Table A2, "additional check 9"); the mapping is in the notes of `05_results.md`.
 
 ### Sixth batch (2026-12-15): aligned with 05 and 06
 
