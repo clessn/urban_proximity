@@ -9,29 +9,33 @@
 Weighted to the population, 45% of Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7% within 50 km of one in the worst-off quarter.
 We asked whether living near reserves, and near which reserves, is associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples.
 
-Extrapolation holds that people picture a group's conditions from the members they live near: those near a well-off reserve should see less disadvantage and resent more (H1a), those near a poor one the reverse (H1b).
+Extrapolation holds that people picture a group's conditions from the members they live near: those near a well-off reserve should see less disadvantage, and those near a poor one more.
+On our scale, that means more resentment near a well-off reserve (H1a) and less near a poor one (H1b).
 Subtyping holds that well-off members are set apart as exceptions: distance to a well-off reserve should have no association with resentment larger than the smallest one of interest (H3).
 
 We used the 2021 Canadian Election Study: 12,990 non-Indigenous respondents in 334 federal ridings.
 The main outcome, Indigenous resentment, is an attitude, not knowledge: a three-item scale (Indigenous peoples should do without special favours; they have not gotten less than they deserve; colonialism and discrimination do not hold them back), from 0 to 1 (α = .84), where higher means more resentment.
 A feelings thermometer is a second outcome, with no hypothesis.
 One regression, with controls and province fixed effects, includes the log distances from each riding to the nearest well-off and nearest poor reserve (top and bottom quarters of the Community Well-Being index).
-We tested the poor side in Saskatchewan, Alberta and British Columbia, the only provinces where people live near poor reserves at widely varying distances.
+For the poor side, we run the same regression in Saskatchewan, Alberta and British Columbia alone, the only provinces where people both live near poor reserves and differ much in how near.
 
-A negative coefficient on log distance means more resentment closer to the reserve.
-Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011; 95% CI −.026 to .005): H1a is not supported.
+A negative coefficient (β, per unit of log distance) means more resentment closer to the reserve.
+Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011; 95% CI −.026 to .005): H1a is not supported, with either clustering described below.
 H3 is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest, set before the tests at ±.027 (about .03 on the scale between the first and third quartiles of distance).
 Under our analysis plan, with standard errors clustered by riding, the 90% interval (−.023 to .002) fits inside that band, and H3 would be supported.
-But the 334 ridings share only 86 nearest well-off reserves; with standard errors clustered by those, a change made after the tests, the interval (−.030 to .009) does not fit.
-The estimate also changes sign (+.006) if 12 communities with no well-being score, two next to Montreal, count as well-off.
-Robustness checks do not override these verdicts; in four of fourteen, the analysis plan's rule applied to each alone reads the well-off side differently (three for H1a, one inconclusive).
+But the 334 ridings share only 86 nearest well-off reserves, and so much of their exposure; our verdict therefore rests on standard errors clustered by those, a change made after the tests, and that interval (−.030 to .009) does not fit.
+The estimate also changes sign, to +.006, if 12 communities with no well-being score, two next to Montreal, count as well-off.
+Of the plan's fourteen robustness checks, which by the plan change no verdict, ten read as its main models do (H3 supported, the reading we set aside), three support H1a, and one supports neither.
 In the three western provinces, distance to a poor reserve is not detectably associated with resentment (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): H1b is not supported.
 That test is underpowered, not evidence of no association: the smallest slope it could reliably detect, .030, exceeds .027.
 In the main models, feelings are not detectably colder or warmer near either kind of reserve.
 
-One pattern, found after the tests and so not a finding, is worth remembering: the well-off slope differs across regions (p < .001), and the national one pools opposites.
-Closer to a well-off reserve, resentment is higher in Quebec (β = −.041) and lower in British Columbia (+.033); Quebec's slope, but not British Columbia's, falls to zero if the 12 unscored communities count as well-off.
-The geography is too: far more Canadians live near a well-off reserve than a poor one, and the poor side can be tested in three provinces only.
+Two things are worth remembering.
+The first is a pattern, found after the tests and so not a finding: the association with distance to a well-off reserve is not the same in every region.
+Equal slopes across five regions are rejected in the main run (p < .001) and if the 12 unscored communities count as well-off (p = .029), with either clustering (riding-clustered figures shown).
+In British Columbia, resentment is lower closer to a well-off reserve (β = +.033; 95% CI .014 to .052), the opposite of H1a, and that holds under the reclassification and with either clustering.
+In Quebec, resentment is higher closer to one in the main run (−.041; 95% CI −.054 to −.028), but that slope is classification-sensitive: it falls to zero if those 12 communities count as well-off.
+The second is the geography: far more Canadians live near a well-off reserve than a poor one, and the poor side can be tested in three provinces only.
 
 The data are one cross-section, explored before the plan was written, with no residential history: people may have chosen where to live by views they already held.
 Distance runs from the riding's centre, not the home, and is not contact; the direction of the resulting error is not known.
@@ -42,6 +46,25 @@ It would take a survey that asks about conditions on reserves, records where res
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+### Third batch (2026-12-15): the regional split as what survives
+
+- **"Worth remembering":** equal regional slopes are rejected in the main run and under scenario A; British Columbia's slope holds; the Quebec sentence carries its label, classification-sensitive. The geography stays as the second item. "The national one pools opposites" is cut: under scenario A it no longer does. Numbers: `05_results.md`, additional check 2, and Table A7.
+- **H1a and H1b** are worded through the scale's definition, as in 03.
+- **Word count:** 816 words for the section body, heading included (`wc -w`), up from 700 in the second batch; to be cut at assembly.
+
+**Stand-alone test, rerun three times on 2026-12-15** (fresh `general-purpose` agents, text only, no tool used; the first said that its session had loaded `AGENTS.md` by itself and that it set it aside, so none is a perfectly blind reader). All three restated the question, the outcome and its direction, the three verdicts and the pattern (unequal slopes and British Columbia hold, Quebec does not) without a misreading.
+*First run, what it missed or questioned, and the fix:*
+- Which clustering the regional tests use, and whether they survive the one that moved H3. **Computed and added to Table A7:** they do (p < .001 in the main run; p = .010 under scenario A); the text now says "with either clustering".
+- H1b's predicted direction not stated → "less near a poor one (H1b)".
+- British Columbia not tied to a hypothesis → "the opposite of H1a".
+- "Four of fourteen" had no clear baseline → the baseline is named, the plan's own reading.
+- Which H3 verdict is ours → "our verdict rests on".
+- One regression or two → "we run the same regression in ... alone".
+- No intervals for the two regional slopes → added. "One pattern" and then a second item → "Two things".
+*Second run, on the text with those fixes:* "none overrides" seemed to hide the three checks that support H1a → sentence reworded; which clustering the H1a and regional intervals use → said.
+*Third run, on that text:* the ten agreeing checks could be taken as backing our "inconclusive" → "H3 supported, the reading we set aside"; the change of clustering looked like a robustness check overriding the plan → "therefore", tied to the shared exposure; British Columbia under reserve clusters not stated → "with either clustering" (Holm p = .003 and .005, Table A7). These three wording fixes came after the third run and were not tested again.
+*Not fixed, for length (in 03, 04b, 05 or 06):* why there is no H2; why the 12 are unscored; the well-off side's own minimum detectable slope (.034 with reserve clusters, 06); why .027.
 
 ### Second batch (calls of 2026-12-15) and what changed
 

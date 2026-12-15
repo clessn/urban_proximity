@@ -1,10 +1,10 @@
-# Station 2 (c) · The literature section (DRAFT, 2026-12-03)
+# Station 2 (c) · The literature section (DRAFT, 2026-12-03; aligned 2026-12-15)
 
-*Draft for his stamp, not for circulation. Turns the stamped factions map (`02b_factions.md`) into prose: no new camp, source or claim, and no hypotheses (station 3). One sentence per line. Citations are Pandoc keys from `02a_corpus.bib` plus Denis2015. Checklist below the `---` line.*
+*Draft for his stamp, not for circulation: the version he stamped on 2026-12-11 was reworded on 2026-12-15 (outcome renamed Indigenous resentment, H2 dropped, H3 restated; see the checklist). Turns the factions map (`02b_factions.md`) into prose: no new camp, source or claim; the hypotheses themselves are in station 3, and the last subsection says which quarrel they come from. One sentence per line. Citations are Pandoc keys from `02a_corpus.bib` plus Denis2015. Checklist below the `---` line.*
 
 ## Living Near a Group, and Seeing It
 
-Four literatures speak to whether living near reserves goes with recognising Indigenous disadvantage, and they point in different directions.
+Four literatures speak to whether living near reserves goes with how much resentment non-Indigenous Canadians express towards Indigenous peoples, and they point in different directions.
 The first holds that contact with a group goes with warmer views of it [@Allport1954; @PettigrewTropp2006].
 The second finds that a group's nearby presence, without interaction, goes with exclusion [@Quillian1995; @Enos2017].
 The third holds that people's picture of a group's conditions tracks the members they happen to see [@TverskyKahneman1973; @Gilens1996; @Thal2017].
@@ -38,7 +38,7 @@ Any cross-sectional association with distance to reserves carries this objection
 
 ### Not knowing, or not granting?
 
-The third quarrel concerns what non-recognition is.
+The third quarrel concerns what it means when people do not recognise a group's disadvantage.
 On one side, it is a gap in information.
 Mo and Conn find that advantaged Americans come to see others' disadvantage in settings where the structures that keep people disadvantaged are visible to them [@MoConn2018, p. 724].
 In Canada, Beauvais and Williamson find that denial of residential-school history goes with a widespread lack of awareness, not only with animus [@BeauvaisWilliamson2026, p. 538].
@@ -49,7 +49,7 @@ In Denmark the quarrel has become explicit.
 Dinesen and colleagues find that both an audit statistic and a personal story raise perceptions of discrimination, and present this as a replication of Schaeffer and colleagues [@Dinesen2025, pp. 2-3].
 Schaeffer and colleagues report that the same kind of evidence corrects misperceptions "but does not change recognition of the problem" [@Schaeffer2026, p. 1].^[Our page numbers for Schaeffer and colleagues are those of the submitted version, the one we read; Dinesen and colleagues cite the in-press version, so part of the difference may lie between versions.]
 By their own definition, rating items like Dinesen's measure "the subjective recognition of ethno-racial discrimination as a significant problem, rather than knowledge of its actual extent" [@Schaeffer2026, p. 11].
-Our three items are recognition items in this sense, and the literature reads items like them in other ways too: as attributions [@KamBurge2018], as beliefs about injustice [@MoConn2018], as one Aboriginal policy agenda [@White2015], and as ideology [@Hale2023; @PeytonHuber2021].
+Our outcome, which we call Indigenous resentment after Beauvais and Stolle [@BeauvaisStolle2022, p. 69], is likewise an attitude rather than knowledge, and the literature reads items like its three in several ways: as attributions [@KamBurge2018], as beliefs about injustice [@MoConn2018], as one Aboriginal policy agenda [@White2015], and as ideology [@Hale2023; @PeytonHuber2021].
 Barlow and colleagues score a near-identical item, that Aboriginal Australians should work their way up without special favours, as prejudice [@Barlow2012, p. 1633].
 No reading treats them as a measure of knowledge, so items like these cannot by themselves tell a gap from a position.
 
@@ -78,13 +78,17 @@ Each camp nonetheless describes the nearby group's condition in its own terms.
 For Gilens and Thal, the members people see become the picture of the group; for Mo and Conn, disadvantage must be visible to be recognised; for Enos, when a group is mostly poor, the boundaries of race and income converge and the category sharpens [@Enos2017, p. 69]; for the subtyping literature, better-off members are set apart; for Denis, nearby reserves are assumed to be well off.
 Canada offers the variation these studies lack: reserves differ widely in condition, and the ones most Canadians live near are, on the whole, the better-off ones.
 Our question sits on the last quarrel, using the second camp's kind of exposure, and it takes up Denis's call to ask "how these processes play out in other contexts, including urban settings" [@Denis2015, p. 237].
-Relating recognition to distance from reserves of different conditions can show which of these descriptions the pattern resembles; it cannot show that any of them is at work.
+That quarrel gives us our hypotheses.
+If the members people see become the picture of the group, resentment should be higher near a well-off reserve and lower near a poor one; if better-off members are set apart, distance to a well-off reserve should have no association with resentment larger than the smallest one of interest.
+Enos does not say why a sharper category should go with more resentment of the kind we measure, so we draw no hypothesis from convergence and use it only to read feelings towards Indigenous peoples, our second outcome.
+Relating resentment to distance from reserves of different conditions can show which of these descriptions the pattern resembles; it cannot show that any of them is at work.
 
 ---
 
 ## Checklist (not part of the section)
 
-- **Word count:** 1,340 words of prose, one footnote included (headings and `[@...]` brackets excluded); 1,460 with the citation brackets. Budget 1,200–1,500. Counted by `stations/scratch/14_verify_literature_quotes.py`.
+- **Aligned 2026-12-15 (third batch), his literature section, so it needs his stamp again.** (1) The outcome is Indigenous resentment in the opening line, the T3 paragraph and the last subsection; "our three items are recognition items" is gone, and "recognition" stays only where it describes other authors' work. (2) H2 is dropped: convergence stays as Enos's description of a nearby poor group, used only to read the thermometer. (3) H3 has its new wording, "no association larger than the smallest one of interest". Three sentences added at the end say which quarrel the hypotheses come from. No source added (BeauvaisStolle2022, p. 69, was already cited in 04b). All 12 quotes found again, 0 failures, no causal word.
+- **Word count (2026-12-15, after the alignment):** 1,495 words of prose, 1,618 with the citation brackets, same method. Before it, in the stamped version: 1,340 words of prose, one footnote included (headings and `[@...]` brackets excluded); 1,460 with the citation brackets. Budget 1,200–1,500. Counted by `stations/scratch/14_verify_literature_quotes.py`.
 - **Tensions from 2b and where they appear:**
   - T1 (A vs B, closer = warmer or colder): "Closer, warmer or colder?", with Barlow's caveat, the common ground (distance is not contact) and why our measure is B's kind.
   - T4 (every camp vs the sceptics): "Place, or the people in it?", placed second because it bears on every camp.

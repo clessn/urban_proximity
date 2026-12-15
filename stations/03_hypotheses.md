@@ -26,7 +26,8 @@ On this reading, what matters is not how near a reserve is but which reserve is 
 Most Canadians who live near a reserve live near a comparatively well-off one, and few live near a poor one.
 If the picture of Indigenous peoples' conditions is drawn from the communities people live near, a well-off reserve nearby should go with seeing little disadvantage, and a poor one with seeing more.
 Indigenous resentment, as we measure it, is the view that Indigenous peoples should get ahead without special favours, have not received less than they deserve, and are not held back by what colonialism and discrimination created.
-People who see little disadvantage have more reason to hold that view, so resentment should be higher near a well-off reserve and lower near a poor one:
+The step from seeing little disadvantage to more resentment follows from how this scale is defined: its items ask whether Indigenous peoples get more, or less, than they deserve, and answering that they have not received less, or are not held back, counts as more resentment.
+On this scale, then, scores should be higher near a well-off reserve and lower near a poor one:
 
 > **H1a.** Non-Indigenous Canadians who live closer to a well-off reserve have higher scores on Indigenous resentment.
 
@@ -73,11 +74,18 @@ Because the data are the same, these tests are not confirmatory in the strict se
 
 ## Notes for him (not part of the section)
 
+### Third batch (2026-12-15): the step from seeing little disadvantage to more resentment
+
+It now follows from the definition of the scale (the items ask whether Indigenous peoples get more, or less, than they deserve), with no citation and no claim beyond that. Texts in `docs/literature/urban2b/txt/` were searched for a source; the closest, and why none is cited for it:
+- **MoConn2018** (pp. 730, 734): two years of teaching in low-income schools go with "a decrease in both class-based and racial resentment". But their battery, which includes our three items, is itself their measure of seeing injustice, so it does not show a step from one to the other; and the exposure is two years of contact, not a nearby community.
+- **White2015** (p. 294): in Saskatchewan, seeing discrimination as an obstacle to Aboriginal economic success is "negatively associated" with the no-special-favours view. These are two items of the kind our scale adds up, so the correlation is the scale's coherence, not evidence for the step.
+- **Schaeffer2026** (p. 1): evidence of discrimination corrects misperceptions "but does not change recognition of the problem", which if anything cautions against a causal reading of the step.
+
 ### Decisions, 2026-12-15 (second batch)
 
 He delegated the drafting calls ("S-tier methodology, classical only") and said yes to the H3 wording.
 - **Outcome renamed "Indigenous resentment"** (v2 to v3: "perceived privilege"). No item names privilege (the review's M6). The name follows BeauvaisStolle2022, who build an Indigenous resentment scale from CES items (p. 69; read in `docs/literature/urban2b/txt/Beauvais2022.txt`). Same items, same scores.
-- **One linking step rewritten because of the rename.** H1a and H1b went from the picture of conditions to "the view that Indigenous peoples are privileged"; they now go from seeing little disadvantage to more resentment. That step is ours and carries no citation. His to check.
+- **One linking step rewritten because of the rename.** H1a and H1b went from the picture of conditions to "the view that Indigenous peoples are privileged"; they now go from seeing little disadvantage to more resentment. Reworded in the third batch, below.
 - **H3 restated**, "no association larger than the smallest one of interest" (was "not associated"), so that the wording and the equivalence test say the same thing. The band (±.027) does not move.
 - **H3's verdict is now "inconclusive"** (`05_results.md`). The plan's main-model reading, inside the band with SEs clustered by riding, is reported as what the dated plan gives. Three reasons: with SEs clustered by nearest well-off reserve (86 clusters) the 90% interval, −.030 to .009, leaves the band; equal regional slopes are rejected; three of ten leave-one-province-out runs change the reading.
 - **Reserve-level clustering is a departure from the plan**, made after the results were known, and disclosed here, in 04b and in 05. It reverses his rule of 2026-12-12, for the H3 verdict only. For β₄ nationally it widens the interval, so here it can only weaken our claim; that is not true of every coefficient (the Western β₄'s SE goes down, .010 to .007).

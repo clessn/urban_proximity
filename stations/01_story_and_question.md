@@ -50,7 +50,7 @@ paper's tests are specified at stations 3 and 4.
 
 - **The outcome is now "Indigenous resentment"** (it was "perceived privilege" in the other stations and "recognition of Indigenous disadvantage" here). The items, the coding and the scores are the same.
 - **The question changed with it.** "Recognise Indigenous disadvantage" no longer matches the measure: the second and third items are about disadvantage, but the first (no special favours) is about what Indigenous peoples should do, not about whether they are disadvantaged. The question now names the attitude measured.
-- The literature section (`02c`, stamped) and the factions map (`02b`) still say "recognise Indigenous disadvantage", in their opening lines and elsewhere. They were not in this job's list and are not edited: to align at assembly.
+- The literature section (`02c`) was aligned with the new name later the same day; the factions map (`02b`) keeps its dated wording, with a pointer at its top.
 
 ### Sources for the hook (opened 2026-12-02)
 

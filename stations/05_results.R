@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8) and stations/figures/u13-u15, plus u02, u12 and u16-u21 via stations/05b_figures.R (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8; t08_regional_conditions.csv: the regional slopes of b4 without Montreal and under scenario A, with Holm p-values) and stations/figures/u13-u15, plus u02, u12 and u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -207,6 +207,7 @@ write.csv(T1, file.path(tab, "t1_main_models.csv"), row.names = FALSE)
 etable(M1, M2, M3, M4, tex = TRUE, file = file.path(tab, "t1_main_models.tex"), replace = TRUE, dict = c(lab, priv3 = "Indigenous resentment", therm_cold = "Coldness"),
        extralines = list("Ridings (clusters)" = unname(mapply(function(m, dd) nrid(m, dd), mods, dats))),
        headers = c("Resentment, national", "Resentment, West", "Coldness, national", "Coldness, West"),
+       signif.code = c("***" = .001, "**" = .01, "*" = .05),      # the Markdown version's thresholds (fixest's default is .01/.05/.1)
        fitstat = ~ n + r2 + wr2, digits = 3, digits.stats = 3)
 
 # ---- 9. Robustness rows 1-14 (04c §6) ---------------------------------------------------------------------
@@ -522,9 +523,11 @@ local({
   Rb <- coef(md0)[dn]; Vd <- vcov(md0)[dn, dn]; Fm <- as.numeric(t(Rb) %*% solve(Vd) %*% Rb) / 4
   stopifnot(isTRUE(all.equal(Fm, wd$stat)))
   qy("2", "Wald F, equal b4 across the five regions", wd$stat); qy("2", "Wald df1", wd$df1); qy("2", "Wald df2", wd$df2); qy("2", "Wald p", wd$p)
-  # Printed to the log only (2026-12-15, batch 3), in no table: the same model without Montreal and under scenario A (section 6),
-  # and Holm-adjusted p-values over the five regional slopes. The Main run must reproduce the slopes and the Wald F above.
-  cat("\nRegional slopes of b4: main, without Montreal, scenario A (log only)\n")
+  # 2026-12-15: the same model without Montreal and under scenario A (section 6), with Holm-adjusted p-values over the five
+  # regional slopes of each run and the Wald test of equal slopes. Written to t08_regional_conditions.csv (Table A7).
+  # The Main run must reproduce the slopes and the Wald F above.
+  RG <- list()
+  cat("\nRegional slopes of b4: main, without Montreal, scenario A (t08_regional_conditions.csv)\n")
   for (cn in c("Main", "(a) without Montreal", "(b) scenario A")) {
     dd <- if (cn == "(a) without Montreal") X %>% filter(montreal == 0) else X; tq4 <- if (cn == "(b) scenario A") "q4_A" else "q4"
     mc <- feols(as.formula(paste0("priv3 ~ i(region, ", tq4, ") + ", rhs_c, " | prov")), dd, cluster = ~feduid)
@@ -533,7 +536,24 @@ local({
     if (cn == "Main") stopifnot(isTRUE(all.equal(unname(cc[, 1]), unname(coef(mr)[tc]))), isTRUE(all.equal(Fc, wd$stat)))
     cat("--", cn, ": N", nobs(mc), "; equal slopes: F(4,", dfc, ") =", round(Fc, 2), ", p =", signif(pf(Fc, 4, dfc, lower.tail = FALSE), 3), "\n")
     print(data.frame(region = levels(X$region), b = round(cc[, 1], 4), se = round(cc[, 2], 4), lo95 = round(c5[, 1], 4), hi95 = round(c5[, 2], 4),
-                     p = signif(cc[, 4], 3), holm5 = signif(p.adjust(cc[, 4], "holm"), 3)), row.names = FALSE) }
+                     p = signif(cc[, 4], 3), holm5 = signif(p.adjust(cc[, 4], "holm"), 3)), row.names = FALSE)
+    # the same slopes with SEs clustered by nearest well-off community (the H3 verdict's clusters; scenario A: the 12 unscored included)
+    dd$idc <- if (cn == "(b) scenario A") { ia <- c(i4, tr_idx); near_k(ia)$id[match(dd$feduid, fc$FEDUID)] } else dd$id4
+    mk <- feols(as.formula(paste0("priv3 ~ i(region, ", tq4, ") + ", rhs_c, " | prov")), dd, cluster = ~idc)
+    for (kl in c("riding", "nearest well-off community")) { mm <- if (kl == "riding") mc else mk
+      ck_ <- coeftable(mm)[tc, ]; ci_ <- confint(mm)[tc, ]; df_ <- fixest::degrees_freedom(mm, "t"); dk <- Rm %*% ck_[, 1]
+      Fk <- as.numeric(t(dk) %*% solve(Rm %*% vcov(mm)[tc, tc] %*% t(Rm)) %*% dk) / 4; stopifnot(isTRUE(all.equal(ck_[, 1], cc[, 1])))
+      if (kl == "riding") stopifnot(isTRUE(all.equal(Fk, Fc)))
+      clv <- if (kl == "riding") dd$feduid else dd$idc
+      RG[[paste(cn, kl)]] <- data.frame(run = cn, cluster = kl, region = levels(X$region), b = ck_[, 1], se = ck_[, 2], lo95 = ci_[, 1], hi95 = ci_[, 2],
+        p = ck_[, 4], holm5 = p.adjust(ck_[, 4], "holm"), respondents = as.vector(table(dd$region)), ridings = as.vector(tapply(dd$feduid, dd$region, n_distinct)),
+        clusters_region = as.vector(tapply(clv, dd$region, n_distinct)), N = nobs(mm), clusters = n_distinct(clv),
+        equal_slopes_F = Fk, df1 = 4, df2 = df_, equal_slopes_p = pf(Fk, 4, df_, lower.tail = FALSE)) } }
+  RG <- bind_rows(RG); stopifnot(nrow(RG) == 30, !anyNA(RG))
+  cat("-- The same slopes, SEs clustered by nearest well-off community\n")
+  print(RG %>% filter(cluster != "riding") %>% transmute(run, region, b = round(b, 4), se = round(se, 4), lo95 = round(lo95, 4), hi95 = round(hi95, 4), p = signif(p, 3),
+          holm5 = signif(holm5, 3), clusters_region, clusters, F = round(equal_slopes_F, 2), df2, F_p = signif(equal_slopes_p, 3)), row.names = FALSE)
+  write.csv(RG, file.path(tab, "t08_regional_conditions.csv"), row.names = FALSE)
   for (pv in sort(unique(main$prov))) { dd <- main %>% filter(prov != pv); m <- fit("priv3", dd)
     ck("2", paste0("Leave one province out: without ", pv), m, dd, "q4", "b4", paste0("province dropped: ", pv, " (", sum(main$prov == pv), " respondents)")) }
   qc <- X %>% filter(prov == 24) %>% mutate(fr = as.numeric(lang == "French"))
@@ -701,26 +721,37 @@ save <- function(p, name, w = 6.5, h = 3.6) {
   ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h)
   ggsave(file.path(out, paste0(name, ".png")), p, width = w, height = h, dpi = 300); cat("wrote", name, "\n") }
 
-# U13. Main distance coefficients, M1-M4, 95% (thin) and 90% (thick) CIs; band for b4
+# U13. Main distance coefficients, M1-M4, 95% (thin) and 90% (thick) CIs; band for b4. For b4 in M1, a second interval just below
+# the first: the same estimate with SEs clustered by nearest well-off reserve, on which the H3 verdict rests (2026-12-15).
 k13 <- key %>% mutate(side = ifelse(grepl("b4", term), "b4: well-off reserve (Q4)", "b1: poor reserve (Q1)"),
                       side = factor(side, c("b4: well-off reserve (Q4)", "b1: poor reserve (Q1)")),
                       who = factor(paste0(model, ", ", sample), rev(c("M1, National", "M2, West", "M3, National", "M4, West"))),
                       outcome = factor(outcome, c("Indigenous resentment", "Coldness (thermometer)")))
 r4c <- read.csv(file.path(tab, "t07_review_checks.csv")) %>% filter(spec == "M1, SEs clustered by nearest Q4 community", term == "b4"); stopifnot(nrow(r4c) == 1)
+k13$cl <- "By riding"
+r13 <- k13 %>% filter(model == "M1", grepl("^b4", term)); stopifnot(nrow(r13) == 1, isTRUE(all.equal(r13$b, r4c$b)))
+r13b <- r13; r13[c("lo95", "hi95", "lo90", "hi90")] <- r4c[c("lo95", "hi95", "lo90", "hi90")]; r13$cl <- "By nearest well-off reserve (H3 verdict)"
+nd <- position_nudge(y = -.27)
 p <- ggplot(k13, aes(b, who)) +
   geom_rect(data = data.frame(side = factor("b4: well-off reserve (Q4)", levels(k13$side))), inherit.aes = FALSE,
             aes(xmin = -BAND, xmax = BAND, ymin = -Inf, ymax = Inf), fill = "grey90") +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40") +
-  geom_errorbar(aes(xmin = lo95, xmax = hi95), width = 0, orientation = "y", linewidth = .4) +
-  geom_errorbar(aes(xmin = lo90, xmax = hi90), width = 0, orientation = "y", linewidth = 1.1) +
+  geom_errorbar(aes(xmin = lo95, xmax = hi95, colour = cl), width = 0, orientation = "y", linewidth = .4) +
+  geom_errorbar(aes(xmin = lo90, xmax = hi90, colour = cl), width = 0, orientation = "y", linewidth = 1.1) +
+  geom_errorbar(data = r13, aes(xmin = lo95, xmax = hi95, colour = cl), width = 0, orientation = "y", linewidth = .4, position = nd) +
+  geom_errorbar(data = r13, aes(xmin = lo90, xmax = hi90, colour = cl), width = 0, orientation = "y", linewidth = 1.1, position = nd) +
   geom_point(aes(shape = outcome), size = 2.2, fill = "white") + scale_shape_manual(values = c(16, 21), name = NULL) +
+  geom_point(data = r13, aes(shape = outcome), colour = "grey50", size = 2.2, position = nd, show.legend = FALSE) +
+  scale_colour_manual(values = c("By riding" = "black", "By nearest well-off reserve (H3 verdict)" = "grey50"),
+                      breaks = c("By riding", "By nearest well-off reserve (H3 verdict)"), name = "SEs clustered:") +
   facet_wrap(~side, ncol = 2) + labs(x = "Coefficient on log(km + 1) (outcome 0-1; negative = higher closer to the reserve)", y = NULL,
-  caption = wrap(paste0("OLS with province fixed effects and controls; riding-clustered SEs. Thin bars: 95% CI; thick bars: 90% CI. ",
-    "Shaded: the H3 band (±.027). H1a/H3 rest on b4 in M1; H1b on b1 in M2; the H3 verdict uses SEs clustered by nearest well-off reserve (90% CI ",
-    fmt(r4c$lo90), " to ", fmt(r4c$hi90), ", not drawn); coldness models (M3, M4) are reported, not tested. ",
+  caption = wrap(paste0("OLS with province fixed effects and controls. Thin bars: 95% CI; thick bars: 90% CI. Black: SEs clustered by riding. ",
+    "Grey (b4 in M1 only): the same estimate with SEs clustered by nearest well-off reserve (", r4c$clusters, " clusters). Shaded: the H3 band (±.027). ",
+    "H1a/H3 rest on b4 in M1; H1b on b1 in M2. The H3 verdict rests on the grey 90% CI (", fmt(r4c$lo90), " to ", fmt(r4c$hi90),
+    "), which leaves the band; the black one (", fmt(r13b$lo90), " to ", fmt(r13b$hi90), ") does not. Coldness models (M3, M4) are reported, not tested. ",
     "N: M1 ", format(nobs(M1), big.mark = ","), ", M2 ", format(nobs(M2), big.mark = ","), ", M3 ", format(nobs(M3), big.mark = ","),
-    ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top")
-save(p, "u13_main_coefficients", h = 3.8)
+    ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top", legend.box = "vertical", legend.spacing.y = unit(0, "pt"), legend.margin = margin(0, 0, 0, 0), legend.title = element_text(size = rel(.8)))
+save(p, "u13_main_coefficients", h = 4.3)
 
 # U14. Robustness rows: does it hold up
 r14 <- rob %>% filter(term %in% c("b4", "b1", "b4 urban slope", "b1 urban slope"), !(row == 1)) %>%

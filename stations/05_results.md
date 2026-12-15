@@ -7,7 +7,7 @@
 (about 20 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`, u02 and u12; u16–u21, u02 and u12 come from `stations/05b_figures.R`, sourced at the end).
 
 Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v4 (H2 dropped, outcome renamed and H3 restated 2026-12-15).
-Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t07_review_checks.csv` and `t07_review_quantities.csv` (the checks added after the hostile review), `t00_sample_check.csv`.
+Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t07_review_checks.csv` and `t07_review_quantities.csv` (the checks added after the hostile review), `t08_regional_conditions.csv` (regional slopes of β₄ in the main run, without Montreal and under A, with Holm p-values), `t00_sample_check.csv`.
 Figure and table numbers, with the file behind each: "Numbering and files" in the notes.
 
 ---
@@ -20,7 +20,7 @@ The mean of the Indigenous-resentment scale is .432 (SD .299) in the main sample
 ## Results (draft text)
 
 Table A1 reports the four main models: Indigenous resentment in the national sample (M1) and in the West (M2), and coldness in the national sample (M3) and in the West (M4).
-Figure 3 shows the two distance coefficients from each.
+Figure 3 shows the two distance coefficients from each; for β₄ in M1 it shows two intervals, one with standard errors clustered by riding and one with standard errors clustered by nearest well-off reserve, beside the ±.027 band.
 
 **H1a and H3 (well-off side, β₄ in M1).**
 In the national model, each additional log unit of distance to the nearest well-off reserve is associated with an Indigenous-resentment score lower by .011 (SE .008; 95% CI −.026 to .005; p = .169).
@@ -29,7 +29,8 @@ H3 says that there is no association larger than the smallest one of interest, �
 With standard errors clustered by riding, as in the analysis plan, the 90% interval of β₄ is −.023 to .002, inside the band: by the analysis plan's main model alone, H3 would be supported.
 We do not rest the verdict on that interval, for three reasons.
 First, the 334 ridings share 86 nearest well-off reserves, and standard errors clustered by those reserves are larger (.012): the 95% interval becomes −.034 to .013 and the 90% interval −.030 to .009, which leaves the band.
-Second, the national slope pools regional slopes that are not equal (F(4, 333) = 10.98, p < .001): it is −.041 in Quebec and +.033 in British Columbia.
+Second, the national slope pools regional slopes that are not equal: equal slopes are rejected in the main run (F(4, 333) = 10.98, p < .001) and under scenario A (F(4, 333) = 2.74, p = .029).
+In the main run the slope is +.033 in British Columbia and −.041 in Quebec; the first holds under scenario A, and the second is classification-sensitive (additional check 2).
 Third, when one province at a time is left out, three of the ten runs give another reading.
 **H3 is therefore inconclusive:** we detect no association, and we cannot rule out one as large as the smallest one of interest in H1a's direction (the interval does exclude one that large in the opposite direction).
 Clustering by nearest reserve is a departure from the plan, made after the tests were run; here it widens the interval, so it can only weaken our claim.
@@ -149,14 +150,14 @@ In row 14, the urban slope of β₄ is −.017 (95% CI −.032 to −.003; 90% C
 
 ## Additional checks
 
-These checks were added after the tests above (Tables A5 and A6).
+These checks were added after the tests above (Tables A5 to A7).
 The main model, its estimates and the verdicts on H1a and H1b stay as they are; the verdict on H3 rests on checks 2 and 3 (inconclusive).
 They use the same OLS, controls, province fixed effects and riding clusters as the main models unless the paragraph says otherwise.
 The new distances (to the nearest middle-quartile community, and which community is nearest, for the clustering) come from the Elections Canada riding centroids, as the scenario distances do, not from the Statistics Canada centroids behind the main distances.
 The two sets of centroids differ by more than .5 km on at least one distance in 100 of the 334 ridings.
 
 **Four checks disagree with the analysis plan's reading of the main model, H3 for β₄.**
-The regional slopes of β₄ are not equal (F(4, 333) = 10.98, p < .001): Quebec's is −.041 and British Columbia's +.033, both outside the band, on opposite sides.
+The regional slopes of β₄ are not equal (F(4, 333) = 10.98, p < .001; under scenario A, F(4, 333) = 2.74, p = .029): British Columbia's is +.033 and Quebec's −.041, both outside the band, on opposite sides; under scenario A British Columbia's stays there and Quebec's is zero (+.0005).
 With standard errors clustered by nearest well-off community (86 clusters), the 90% interval of β₄ is −.030 to .009, no longer inside ±.027, so the H3 rule gives "inconclusive"; this is the standard error on which the verdict rests.
 Leaving out one province at a time, three of ten runs give another reading: "inconclusive" without Ontario, and the H1a rule without Alberta or without British Columbia.
 With distance to the nearest reserve of any kind in the model, β₄ meets the H1a rule; this is row 4, already in Table A2.
@@ -180,11 +181,18 @@ With β₄ estimated by region in one model, the slopes are −.015 in the Atlan
 The joint Wald test of equal slopes rejects (F(4, 333) = 10.98, p < .001).
 Holm-adjusted over the five slopes, the p-values are below .001 for Quebec and .003 for British Columbia, and at least .496 for the other three.
 Nothing in the analysis plan asked for this split, so it is a pattern, not a finding; it is also one of the reasons why H3 is inconclusive.
-We put it through the two checks that the other patterns had.
-Without the 34 Montreal ridings, the slope is −.029 in Quebec (95% CI −.044 to −.014; p < .001) and +.036 in British Columbia (.018 to .055; p < .001), and equal slopes are rejected (F(4, 299) = 8.01, p < .001).
-Under scenario A, Quebec's slope is +.0005 (95% CI −.028 to .029; p = .974) and British Columbia's is +.033 (.014 to .052; p < .001); equal slopes are still rejected, less clearly (F(4, 333) = 2.74, p = .029).
-So the Quebec slope is classification-sensitive: it depends on not counting the 12 unscored communities, two of them next to Montreal, as well-off.
-The British Columbia slope is not.
+We put it through the two checks that the other patterns had (Table A7).
+*What survives both checks: the slopes differ, and British Columbia's is positive.*
+Under scenario A, equal slopes are still rejected, less clearly (F(4, 333) = 2.74, p = .029), and British Columbia's slope is +.033 (95% CI .014 to .052; p < .001; Holm p = .003).
+Without the 34 Montreal ridings, equal slopes are rejected (F(4, 299) = 8.01, p < .001), and British Columbia's slope is +.036 (.018 to .055; p < .001; Holm p < .001).
+British Columbia's slope keeps its sign and its significance at .05 under both, so it carries no label.
+*What does not survive scenario A: the Quebec slope.*
+It is −.029 without the Montreal ridings (95% CI −.044 to −.014; p < .001; Holm p < .001), but +.0005 under scenario A (−.028 to .029; p = .974; Holm p = 1.000).
+By the classification rule, the Quebec slope is classification-sensitive: it depends on not counting the 12 unscored communities, two of them next to Montreal, as well-off; it does not depend on the Montreal ridings.
+With riding clusters, the slopes in the Atlantic provinces, Ontario and the Prairies have intervals that include zero in all three runs (Holm p at least .290).
+With standard errors clustered by nearest well-off reserve, as for the H3 verdict, the reading is the same: equal slopes are rejected in the main run (F(4, 85) = 10.86, p < .001), without Montreal (F(4, 85) = 7.49, p < .001) and under scenario A (F(4, 89) = 3.54, p = .010); British Columbia's slope has a Holm p of .003, .001 and .005 in the three runs; Quebec's has one of 1.000 under scenario A.
+One slope moves: the Prairies' interval then excludes zero in the main run (95% CI .0001 to .029; Holm p = .145) and without Montreal (.003 to .032; Holm p = .0496), but not under scenario A (−.002 to .034; Holm p = .295).
+These clusters are few within a region (25 in British Columbia, 13 in Quebec, 10 in the Prairies in the main run), so these standard errors are a check, not a replacement.
 Leaving out one province at a time, β₄ runs from −.018 (without British Columbia; 95% CI −.034 to −.003; p = .017) to +.012 (without Quebec; 95% CI −.0001 to .024; p = .052).
 The rule gives H3 in seven of the ten runs: the six where β₄ stays between −.011 and −.010, and the run without Quebec; "inconclusive" without Ontario (−.016; 90% CI −.030 to −.002); and the H1a rule without Alberta (−.017; 95% CI −.032 to −.001) and without British Columbia.
 In Quebec alone, β₄ is −.036 among French respondents (95% CI −.051 to −.022; 3,208 respondents, 78 ridings) and −.052 among English respondents (95% CI −.101 to −.003; 670 respondents, 68 ridings); the French − English difference, from one Quebec model with both distances interacted with language, is +.010 (95% CI −.046 to .066; p = .716).
@@ -233,7 +241,7 @@ The 90% interval of the West β₁, −.011 to .024, lies inside ±.027; the ana
 **Does each check agree with the analysis plan's reading of the main model (H3 for β₄, inconclusive for β₁)?**
 - Nearest reserve of any kind (1): **disagrees**, as row 4 already did: with it in the model, β₄ meets the H1a rule.
 - Middle-quartile placebo (1): **does not discriminate**: same sign as β₄, smaller, not significant; it neither supports nor rules out "which reserve".
-- Regional slopes (2): **disagrees**: equal slopes are rejected; Quebec and British Columbia lie outside the band on opposite sides; under scenario A only British Columbia does.
+- Regional slopes (2): **disagrees**: equal slopes are rejected, in the main run and under scenario A; British Columbia's slope lies outside the band in both; Quebec's does, on the other side, in the main run only (classification-sensitive).
 - Leave one province out (2): **disagrees in three of ten runs** (without Ontario: inconclusive; without Alberta or British Columbia: the H1a rule).
 - Quebec by language (2): **agrees with no language difference in Quebec**: the French pattern is a Quebec pattern, which this split cannot separate from Montreal.
 - Between-riding regressions (3): **agrees** for β₄ (inside the band) and β₁ (inconclusive); the Western β₄ is not significant there.
@@ -262,9 +270,10 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Table A4 | `t05_row14_conditions.csv` (urban and rural slopes, same conditions) | 05, Robustness |
 | Table A5 | `t07_review_checks.csv` (coefficients of the additional checks) | 05, Additional checks |
 | Table A6 | `t07_review_quantities.csv` (their other quantities) | 05, Additional checks |
+| Table A7 | `t08_regional_conditions.csv` (regional slopes of β₄: main run, without Montreal, scenario A; Holm over the five; test of equal slopes) | 05, Additional checks |
 | Figure 1 | `u18_map_ridings_reserves` | 04b, Data |
 | Figure 2 | `u19_outcomes_violin` | 04b, Variables |
-| Figure 3 | `u13_main_coefficients` | 05, Results |
+| Figure 3 | `u13_main_coefficients` (β₄ in M1 with both intervals: riding and nearest-reserve clusters) | 05, Results |
 | Figure 4 | `u15_predicted_privilege` | 05, Results |
 | Figure A1 | `u10_montreal` | 04b, Sample |
 | Figure A2 | `u02_privilege_items` | 04b, Variables |
@@ -280,7 +289,7 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Figure A12 | `u09_robustness_controls` | 04b, Variables |
 | Figure A13 | `u14_robustness_coefficients` (with the row 14 urban slope) | 05, Robustness |
 
-- Tables A3 to A6 got their numbers on 2026-12-15; they are still CSV files, to be typeset at assembly. The regional slopes without Montreal and under scenario A, Holm over the five slopes, and the minimum detectable effects with reserve clusters are in the log only.
+- Tables A3 to A7 got their numbers on 2026-12-15; they are still CSV files, to be typeset at assembly. The minimum detectable effects with reserve clusters are in the log only.
 - File names keep "privilege" (u02, u15, u16, u17): only the labels changed.
 - **Retired:** u01 and u03 (replaced by u19), u04 and u06 (by u20), the age panel of u08 (by u21). Bars stay for categorical variables; u05 is already a boxplot.
 - No interaction plot; row 14 is shown as rural and urban slopes in u14.
@@ -336,10 +345,18 @@ At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.010
 - Mean resentment .432 (SD .299); Q4 distance interquartile range 28 to 87 km (log 3.36 to 4.47); West Q1 distance 10 to 336 km.
 - Multilevel model (`lmer`), national: riding intercept SD .043, residual SD .281.
 
+### Third batch (2026-12-15): the regional split under scenario A, loose ends
+
+- **The regional split stays the lead pattern, stated as what survives:** equal slopes rejected in the main run and under scenario A; British Columbia's slope holds; Quebec's is classification-sensitive. Same wording in 06 and 07.
+- **New table:** `t08_regional_conditions.csv` (Table A7), written by the block of `05_results.R` that used to print to the log only. The script stops if its main run does not reproduce the slopes and the Wald F of Tables A5 and A6. No estimate changed. It also has every slope and test with SEs clustered by nearest well-off reserve, added because the stand-alone reader of 07 asked whether the split survives the clustering that moved H3: it does (under scenario A, p = .010 instead of .029).
+- **Figure 3 redrawn:** β₄ in M1 now has both intervals, riding-clustered (black) and nearest-reserve-clustered (grey, 90% CI −.030 to .009), with the band.
+- **Table A1, LaTeX version:** its stars used `fixest`'s default thresholds (.1, .05, .01); they now use the Markdown version's (.05, .01, .001), printed in its note. All 28 coefficient cells carry the same stars in both files (compared by script). The Western β₄ (p = .019) goes from two stars to one.
+- **Rerun.** Every other table is byte-identical; the log changes in the regional block (one heading, and the reserve-clustered slopes added); every figure PDF except u13 renders pixel-identical and was restored.
+
 ### Second batch (2026-12-15): rename, H3 inconclusive
 
 - **Calls recorded:** outcome renamed Indigenous resentment; H3 restated and its verdict "inconclusive"; the regional split is the lead pattern (06, 07), not a finding; α is the raw one (.84495, given as .84).
-- **Scripts.** `05_results.R`: labels and notes, plus two blocks that print to the log only (regional slopes under the two conditions with Holm over five; minimum detectable effects with reserve clusters). `05b_figures.R`: labels, raw α, and u02 and u12, whose code moved here from `scratch/17_univariate.R` because they carried the old name. With the old labels the moved code gave the committed u02 and u12 pixel for pixel. Rerunning `scratch/17` would bring the old labels back.
+- **Scripts.** `05_results.R`: labels and notes, plus two blocks that printed to the log only (regional slopes under the two conditions with Holm over five, in Table A7 since the third batch; minimum detectable effects with reserve clusters). `05b_figures.R`: labels, raw α, and u02 and u12, whose code moved here from `scratch/17_univariate.R` because they carried the old name. With the old labels the moved code gave the committed u02 and u12 pixel for pixel. Rerunning `scratch/17` would bring the old labels back.
 - **Rerun.** No estimate changed. Tables that moved, in labels, titles or notes only: `t01_key_coefficients.csv`, `t1_main_models.md/.csv/.tex`, `t2_robustness.md`. Figures that changed, in labels or captions only: u02, u12, u13 (its caption now gives the reserve-clustered interval), u15, u16, u17, u19. u14, u18, u20 and u21 render pixel-identical and were restored.
 - **The Quebec half of the lead pattern does not survive scenario A** (−.041 to +.0005). It had not been checked before; it is in item 2 of the additional checks, and 06 and 07 say it.
 - The Holm p-values that existed (item 7) cover the French, urban and Western patterns, not the regional slopes; the regional ones are new.

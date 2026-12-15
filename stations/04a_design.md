@@ -1,5 +1,7 @@
 # Station 4a · Design options and decisions (DRAFT, 2026-12-12)
 
+> **Dated working station, kept as written; superseded in part on 2026-12-15:** the outcome "perceived privilege" is now Indigenous resentment (`03_hypotheses.md` v4; same items, same scores); H2 is dropped (`03_hypotheses.md`); H3 is "no association larger than the smallest one of interest" and its verdict rests on standard errors clustered by nearest well-off reserve, not by riding (`04b_data_methods.md`; `05_results.md`, Departures 3, 5 and 7).
+
 *For his stamp. Part (a) only: the design and the choices to make before the data-and-methods section (4b) is written. No model here has the outcome on distance. Descriptive facts are from `stations/scratch/16_design_descriptives.R` (runs in ~10 s). Methods references come from `stations/scratch/16b_resolve_methods_dois.py`, which resolves each DOI from Crossref and gets citation counts from OpenAlex; none was typed from memory. Sign convention as in station 3: outcomes are 0–1, higher = more perceived privilege (or colder); β < 0 on log distance means more of the outcome closer to the reserve.*
 
 ---

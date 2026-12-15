@@ -33,20 +33,25 @@ Between ridings, β₄ is −.012 when ridings are weighted by their number of r
 
 ## A regional split (a pattern to examine, not a finding)
 
-The clearest pattern in the data is regional.
+The clearest pattern in the data is regional: the slope of resentment on distance to a well-off reserve is not the same across the country.
 No hypothesis named it, and we looked for it after the tests.
-Estimated by region in one model, β₄ is −.041 in Quebec (95% CI −.054 to −.028) and +.033 in British Columbia (95% CI .014 to .052); in the Atlantic provinces, Ontario and the Prairies the intervals include zero.
-Closer to a well-off reserve, then, resentment is higher in Quebec and lower in British Columbia.
-Equal slopes are rejected (F(4, 333) = 10.98, p < .001), and after a Holm adjustment over the five slopes the p-values are below .001 for Quebec and .003 for British Columbia.
-The two halves are not equally solid.
-If the 12 unscored communities, two of them next to Montreal, count as well-off, Quebec's slope disappears (+.0005; 95% CI −.028 to .029), while British Columbia's does not move (+.033; 95% CI .014 to .052) and equal slopes are still rejected (p = .029).
-Without the Montreal ridings both slopes remain (−.029 and +.036).
+Estimated by region in one model, equal slopes are rejected (F(4, 333) = 10.98, p < .001), and they are still rejected when the 12 unscored communities count as well-off (F(4, 333) = 2.74, p = .029; Table A7).
+Both rejections hold with standard errors clustered by nearest well-off reserve (p < .001 and p = .010), the clustering on which the H3 verdict rests.
+**What holds is British Columbia.**
+There, resentment is lower closer to a well-off reserve: β₄ is +.033 (95% CI .014 to .052) in the main run, the same under that reclassification (95% CI .014 to .052), and +.036 without the Montreal ridings.
+After a Holm adjustment over the five slopes, its p-value is .003 in the main run and under the reclassification.
+This is the opposite of what extrapolation predicts, and subtyping does not predict it either.
+**What is classification-sensitive is Quebec.**
+There, resentment is higher closer to a well-off reserve in the main run (−.041; 95% CI −.054 to −.028; Holm p < .001) and without the Montreal ridings (−.029), but the slope vanishes (+.0005; 95% CI −.028 to .029) when the 12 unscored communities, two of them next to Montreal, count as well-off.
+Whether Quebec differs from no association therefore depends on how those communities are classified, which the index cannot settle.
+In the Atlantic provinces, Ontario and the Prairies the intervals include zero in every run with riding clusters.
+With reserve clusters, the Prairies' interval lies just above zero in the main run (Holm p = .145) and without the Montreal ridings (Holm p = .0496), but includes zero under the reclassification.
 Testing the split would take a regional hypothesis stated in advance, another sample, and a well-being score for those 12 communities.
 
 **Three narrower patterns.**
 Three subgroup patterns, also found after the fact, are reported in the appendix (Tables A1 to A4): β₄ runs in H1a's direction among French-language respondents and among urban ones, and against it in the West.
 All three stay below .05 after a Holm adjustment over the three, but the French and urban ones are classification-sensitive, and the urban one also depends on the Montreal ridings.
-Two of them largely restate the regional split: nearly all French-language respondents live in Quebec, where the slope does not differ detectably by language, and the West includes British Columbia.
+Two of them largely restate the regional split: nearly all French-language respondents live in Quebec, whose slope is classification-sensitive too and does not differ detectably by language, and the West includes British Columbia.
 The French version of the third item also asks a different question (CES codebook, p. 257).
 
 ## What this means for each camp
@@ -124,6 +129,10 @@ None of the three asks directly about discrimination; on the four-item version t
 
 The slope by language within Quebec: −.036 French, −.052 English, difference +.010 (p = .716), Table A5.
 
+**Third batch (2026-12-15): the regional split as what survives**
+
+- The section now leads with what holds under scenario A (unequal slopes, British Columbia's slope) and labels Quebec's slope classification-sensitive; numbers in Table A7 (`t08_regional_conditions.csv`). It replaces the wording "higher in Quebec and lower in British Columbia" without a label, and the "to check in his reading" note below is settled.
+
 **Calls of 2026-12-15 (second batch) and what changed**
 
 - **Outcome renamed Indigenous resentment; H3 "inconclusive"** (it read "supported, classification-sensitive"), with the plan's reading reported beside it and the clustering disclosed as a departure.
@@ -138,7 +147,7 @@ The slope by language within Quebec: −.036 French, −.052 English, difference
 
 1. **Centroids.** Checked and corrected 2026-12-14: `stations/notes/centroids_check.md`; before/after in `05_results.md`, Departures item 2. The urban slope moved from −.018 to −.017 (p .018); updated above.
 2. **Citations** are the keys from 02b, checked against 02c on 2026-12-14. Three quotes (Thal2017 p. 401, Enos2017 p. 69, Maxwell2019 p. 457), each verified in 02b; every page number restates a passage 02b or 02c verified. Denis2015 is in `02a_corpus.bib` (from Crossref; re-resolved 2026-12-15).
-3. **Word count**: 1,674 words between the rules after the second batch of 2026-12-15 (two new sections; to be cut at assembly). Before it, 1,287 between the rules on 2026-12-15 after the fixes of note 6 (1,253 the same way before them). Earlier counts: 1,293 above the rule by `wc -w` on 2026-12-15, up 56 with the two check sentences of note 5 (the same command gives 1,237 for the 2026-12-14 version); before that, 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
+3. **Word count**: 1,817 words between the rules after the third batch of 2026-12-15; 1,674 after the second batch (two new sections; to be cut at assembly). Before it, 1,287 between the rules on 2026-12-15 after the fixes of note 6 (1,253 the same way before them). Earlier counts: 1,293 above the rule by `wc -w` on 2026-12-15, up 56 with the two check sentences of note 5 (the same command gives 1,237 for the 2026-12-14 version); before that, 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
 4. **Brought into line with station 7, his calls of 2026-12-14.** Line 14 now says "not detectably associated" (it said "not associated … in either direction", more than an inconclusive interval allows). The centroid limitation and reviewer item 2 now say one distance per riding "adds noise and widens the intervals" (they said it "biases nulls towards zero", which is not checked; reviewer 2 of station 7 argues it is Berkson-type error). Row 14 was run under scenario A and without Montreal (`05_results.md`, under row 14): the urban slope is −.008 (p .249) without Montreal and +.003 (p .705) under A, so the urban-slope paragraph now says it depends on the Montreal ridings and is classification-sensitive.
 5. **The French and Western patterns under the same checks, his call of 2026-12-15** (`05_results.md`, under row 13 and in the H1b paragraph; `stations/tables/t06_patterns_conditions.csv`). French β₄: −.027 (p .002) without Montreal, −.011 (p .419) under A, so classification-sensitive; one sentence added to the French paragraph. Western β₄: +.023 (p .010) under A, no Montreal riding in the West; one sentence added to the Western paragraph. The three pattern paragraphs now each give their check result, as 05 and 07 do.
 6. **Mechanical fixes, 2026-12-15** (`08_review_and_journal.md`, fixes 4, 7, 9 and 25, and his call to drop H2). H2 is out as a verdict; convergence stays as a reading of the thermometer. Christensen2024 moved from the salience camp's designs to the sceptics', as in 02c. Project language, variable names and the CWB year corrected. What then waited for his calls (the measurement-error wording, the "2019 or 2025 CES" sentence, the tests the French paragraph asked for) is settled or cut by the second batch above.

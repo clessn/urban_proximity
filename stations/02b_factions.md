@@ -1,5 +1,7 @@
 # Station 2 (b) · The factions map (2026-12-02)
 
+> **Dated working station, kept as written; superseded in part on 2026-12-15:** the question and the outcome are now worded as Indigenous resentment, not recognition of Indigenous disadvantage (`01_story_and_question.md`, `03_hypotheses.md` v4); convergence (H2) is no longer a hypothesis and only reads the thermometer (`03_hypotheses.md`); H3, from the subtyping camp, is "no association larger than the smallest one of interest" (`03_hypotheses.md`). The paper's literature section is `02c_literature.md`.
+
 *Draft for his stamp. Map only: no section (2c), no hypotheses (3). Question (station 1, stamped): **Is living
 near reserves, and near which reserves, associated with whether non-Indigenous Canadians recognise
 Indigenous disadvantage?** Corpus: `02a_corpus.md` (56 sources + Denis 2015).*

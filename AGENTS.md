@@ -1,7 +1,7 @@
 # urban_proximity — Project State (2026-04-05)
 
 ## What This Project Is
-**Research question:** Does geographic proximity to Indian Reserves affect non-Indigenous Canadians' perceptions of Indigenous peoples? Specifically: do urban Canadians living near *prosperous* (high-CWB) reserves develop a distorted perception of Indigenous privilege?
+**Research question:** Is living near reserves, and near which reserves, associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples? (Outcome: Indigenous resentment, a three-item attitude scale; `stations/01_story_and_question.md`.)
 
 **Repo:** `clessn/urban_proximity`
 **Authors:** Laurence-Olivier M. Foisy + Camille Pelletier (capel201)
@@ -27,8 +27,9 @@
 
 **Step 2 — Analysis**
 - Key finding (current state, 2026-12-15; the urban × well-off-reserve finding of April is no longer the key finding; details in `stations/05_results.md`):
-  1. **Verdicts (outcome: Indigenous resentment):** H1a not supported (β₄ −.011, 95% CI −.026 to .005); H3 supported, classification-sensitive (90% CI −.023 to .002 inside ±.027; sign changes under scenario A); H1b not supported, inconclusive (West β₁ .007, 95% CI −.014 to .028).
-  2. **Subgroup patterns (not findings), with their checks:** urban slope of β₄ −.017 depends on the Montreal ridings and is classification-sensitive (−.008 without Montreal, +.003 under scenario A); French-respondent β₄ −.036 is classification-sensitive (−.011, p .419 under scenario A; −.027, p .002 without Montreal); Western β₄ +.023 holds under scenario A (+.023, p .010; no Montreal riding in the West).
+  1. **Verdicts (outcome: Indigenous resentment):** H1a not supported (β₄ −.011, 95% CI −.026 to .005); H3 (no association larger than ±.027) inconclusive (90% CI −.030 to .009 with SEs clustered by nearest well-off reserve, which leaves the band; the plan's riding clusters give −.023 to .002, inside it); H1b not supported, inconclusive and underpowered (West β₁ .007, 95% CI −.014 to .028).
+  2. **Lead pattern (not a finding), the regional split:** equal regional slopes of β₄ are rejected in the main run (p < .001) and under scenario A, where the 12 unscored communities count as well-off (p = .029); British Columbia's slope holds (+.033 in both); Quebec's is classification-sensitive (−.041 in the main run, +.0005 under scenario A; −.029 without the Montreal ridings).
+  3. **Narrower subgroup patterns (not findings):** French-respondent β₄ −.036 (classification-sensitive) and urban slope of β₄ −.017 (classification-sensitive and Montreal-dependent); Western β₄ +.023 holds under scenario A.
 - Main proximity variable: `log_dist_cwb_q4_km` (log distance to nearest top-quartile CWB reserve)
 - All models: OLS with clustered SEs by `feduid` (federal riding), province FE, controls: age, female, educ, born_canada
 - Script: `R/04_analysis_and_viz.R`
