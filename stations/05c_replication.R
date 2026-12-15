@@ -4,7 +4,7 @@
 # Reads the raw CES files of 2019 (online, phone) and 2025 (online) in ~/globales-private/files/can/ces/, READ ONLY (his approval,
 # 2026-12-15). No respondent-level row is written anywhere: the phone file is unzipped in R's temporary folder, deleted at the end.
 # Writes aggregates only, all new files: stations/tables/t11_replication_inventory.csv, t12_replication_coefficients.csv,
-# t13_replication_quantities.csv, t14_replication_models.md. It does not run or source 05_results.R and changes none of its outputs.
+# t13_replication_quantities.csv, t14_replication_models.md, t15_replication_regional.csv. It does not run or source 05_results.R and changes none of its outputs.
 #
 # Fixed on 2026-12-15, after the inventory and before any model was run on 2025 data (the 2021 results were known):
 #  - wave: 2025 online, the only one with the three items; same samples, M1, M2 and rules as 04c, same distances, same band (+-.027);
@@ -15,6 +15,10 @@
 #  - only the urban control differs: 2025 asks city / suburb / rural area; city or suburb = 1, rural area = 0. Because it differs,
 #    both waves are also run without it;
 #  - "differs between waves" is said only from a test of the difference (one stacked model, everything interacted with the wave).
+# Section 11 (the regional pattern) was added on 2026-12-15, after its dated prediction was committed and pushed (commit 4131fc9,
+# stations/notes/2026-12-15_regional_prediction_2025.md) and before any regional model was run on 2025. Fixed before that run, because the
+# prediction leaves it open: its criteria 2 to 4 are judged on riding clusters, those of the 2021 slopes it quotes, with the
+# nearest-reserve clusters printed beside them. Without Montreal, scenario A and the test between waves are run too, but outside the prediction.
 # Sections 1, 2 and 4 are copied from 05_results.R; section 3 stops the script unless they give the published 2021 estimates.
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(haven); library(sf); library(fixest)})
@@ -200,4 +204,50 @@ rows <- c(sapply(names(lab), function(t) paste("|", lab[[t]], "|", paste(sapply(
 writeLines(c("| | M1, 2021 | M1, 2025 | M2 (West), 2021 | M2 (West), 2025 |", "|---|---|---|---|---|", rows), file.path(tab, "t14_replication_models.md"))
 cat(readLines(file.path(tab, "t14_replication_models.md")), sep = "\n")
 write.csv(bind_rows(QY), file.path(tab, "t13_replication_quantities.csv"), row.names = FALSE)
+
+# ---- 11. The regional pattern: the dated prediction of 2026-12-15 (commit 4131fc9) ------------------------------
+# The model of 05_results.R (additional check 2): b4 by region in one model, b1, the controls and province fixed effects common.
+hr("The regional pattern in 2025, against its dated prediction")
+REG <- c("Atlantic", "Quebec", "Ontario", "Prairies", "BC")
+reg <- function(d) { d$region <- factor(ifelse(d$prov %in% 10:13, "Atlantic", ifelse(d$prov == 24, "Quebec", ifelse(d$prov == 35, "Ontario",
+  ifelse(d$prov %in% 46:48, "Prairies", "BC")))), REG); stopifnot(!anyNA(d$region)); d }
+regional <- function(data, wave, run, t4 = "q4", id4 = "id4") bind_rows(lapply(c("riding", "nearest well-off community"), function(k) {
+  cl <- if (k == "riding") "feduid" else id4; v <- as.formula(paste0("~", cl)); rest <- paste(c("q1", ctl), collapse = " + ")
+  m <- feols(as.formula(paste0("priv3 ~ i(region, ", t4, ") + ", rest, " | prov")), data, cluster = v)
+  tn <- paste0("region::", REG, ":", t4); ct <- coeftable(m)[tn, ]; ci <- confint(m)[tn, ]; df2 <- fixest::degrees_freedom(m, "t")
+  C <- cbind(-1, diag(4)); dd <- C %*% ct[, 1]; Fs <- as.numeric(t(dd) %*% solve(C %*% vcov(m)[tn, tn] %*% t(C)) %*% dd) / 4
+  # Quebec minus British Columbia: from the covariance matrix, and again as a coefficient with British Columbia as the reference
+  w <- c(0, 1, 0, 0, -1); b <- sum(w * ct[, 1]); se <- sqrt(as.numeric(t(w) %*% vcov(m)[tn, tn] %*% w))
+  m2 <- feols(as.formula(paste0("priv3 ~ ", t4, " + i(region, ", t4, ", ref = 'BC') + ", rest, " | prov")), data, cluster = v); q <- paste0("region::Quebec:", t4)
+  same(c(b, se, b + c(-1, 1) * qt(.975, df2) * se), c(coeftable(m2)[q, 1:2], confint(m2)[q, ]))
+  data.frame(wave = wave, run = run, cluster = k, region = c(REG, "Quebec - BC"), b = c(ct[, 1], b), se = c(ct[, 2], se), lo95 = c(ci[, 1], b - qt(.975, df2) * se),
+    hi95 = c(ci[, 2], b + qt(.975, df2) * se), p = c(ct[, 4], 2 * pt(-abs(b / se), df2)), holm5 = c(p.adjust(ct[, 4], "holm"), NA),
+    respondents = c(table(data$region), NA), ridings = c(tapply(data$feduid, data$region, n_distinct), NA), clusters_region = c(tapply(data[[cl]], data$region, n_distinct), NA),
+    N = nobs(m), clusters = n_distinct(data[[cl]]), equal_slopes_F = Fs, df1 = 4, df2 = df2, equal_slopes_p = pf(Fs, 4, df2, lower.tail = FALSE), row.names = NULL) }))
+three <- function(d, wave) bind_rows(regional(d, wave, "Main"), regional(d %>% filter(montreal == 0), wave, "(a) without Montreal"), regional(d, wave, "(b) scenario A", "q4_A", "id4_A"))
+main21 <- reg(main21); main25 <- reg(main25)
+G21 <- three(main21, "2021"); t8 <- read.csv(file.path(tab, "t08_regional_conditions.csv")); g8 <- G21 %>% filter(region != "Quebec - BC")
+stopifnot(identical(g8$run, t8$run), identical(g8$cluster, t8$cluster), identical(g8$region, t8$region)); same(g8[, names(t8)[4:17]], t8[, 4:17])
+cat("2021 regional slopes and Wald tests, three runs, both clusterings: identical to t08_regional_conditions.csv\n\n")
+G25 <- three(main25, "2025")
+# 2025 minus 2021, by region: one stacked model, every term free to differ between waves
+S <- reg(S); for (g in REG) { S[[paste0("s_", g)]] <- S$q4 * (S$region == g); S[[paste0("d_", g)]] <- S[[paste0("s_", g)]] * S$w }
+GD <- bind_rows(lapply(c("riding", "nearest well-off community"), function(k) { cl <- if (k == "riding") "feduid" else "id4"; x <- c("q1", ctl); dn <- paste0("d_", REG)
+  m <- feols(as.formula(paste("priv3 ~", paste(c(paste0("s_", REG), dn, x, paste0("w:", x)), collapse = " + "), "| pw")), S, cluster = as.formula(paste0("~", cl)))
+  ct <- coeftable(m)[dn, ]; ci <- confint(m)[dn, ]; df2 <- fixest::degrees_freedom(m, "t"); W <- fixest::wald(m, keep = "^d_", print = FALSE); stopifnot(W$df1 == 5)
+  same(ct[, 1], G25$b[G25$run == "Main" & G25$cluster == k][1:5] - G21$b[G21$run == "Main" & G21$cluster == k][1:5])
+  cat("All five slopes equal across waves,", k, "clusters: F(", W$df1, ",", W$df2, ") =", round(W$stat, 2), ", p =", signif(W$p, 3), "\n")
+  data.frame(wave = "2025 - 2021", run = "Main", cluster = k, region = REG, b = ct[, 1], se = ct[, 2], lo95 = ci[, 1], hi95 = ci[, 2], p = ct[, 4], holm5 = p.adjust(ct[, 4], "holm"),
+    N = nobs(m), clusters = n_distinct(S[[cl]]), df2 = df2, row.names = NULL) }))
+G <- bind_rows(G21, G25, GD)
+print(G %>% transmute(wave, run, cluster, region, b = round(b, 4), se = round(se, 4), lo95 = round(lo95, 4), hi95 = round(hi95, 4), p = signif(p, 3), holm5 = signif(holm5, 3), respondents, ridings, clusters_region), row.names = FALSE, width = 220)
+print(G %>% filter(!is.na(equal_slopes_F)) %>% distinct(wave, run, cluster, N, clusters, F = round(equal_slopes_F, 2), df1, df2, p = signif(equal_slopes_p, 3)), row.names = FALSE, width = 220)
+# the four criteria and the verdict, as the prediction words them
+judge <- function(k) { x <- G25 %>% filter(run == "Main"); r <- x %>% filter(cluster == k); g <- function(n) r[r$region == n, ]; pF <- unique(x$equal_slopes_p); stopifnot(length(pF) == 2)
+  a <- c(`1. equal slopes rejected, both clusterings` = all(pF < .05), `2. Quebec negative, 95% CI excludes zero` = g("Quebec")$hi95 < 0,
+         `3. British Columbia positive, 95% CI excludes zero` = g("BC")$lo95 > 0, `4. Quebec - British Columbia negative, 95% CI excludes zero` = g("Quebec - BC")$hi95 < 0)
+  cat("\nCriteria 2 to 4 on", k, "clusters\n"); for (i in names(a)) cat("  ", i, ":", if (a[[i]]) "MET" else "NOT MET", "\n")
+  cat("   VERDICT:", if (all(a)) "replicated" else if (a[[1]] && a[[4]]) "partly replicated" else "not replicated", "\n") }
+judge("riding"); judge("nearest well-off community")
+write.csv(G, file.path(tab, "t15_replication_regional.csv"), row.names = FALSE)
 sessionInfo()

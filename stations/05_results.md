@@ -82,7 +82,9 @@ Adding Manitoba to the West, separating respondents born in Canada from immigran
 **The same models in the 2025 CES.**
 The 2025 wave asks the same items; we ran the same models on 11,661 respondents in the same ridings (Supplement S14).
 H1a (β₄ = −.004; 95% CI −.022 to .015, nearest-reserve clusters) and H1b (Western β₁ = −.003; 95% CI −.024 to .017; still underpowered) are again not supported.
-H3 is supported, though classification-sensitive, with either clustering (90% CI −.019 to .012), but the two waves' β₄ do not differ detectably (p = .256).
+H3 is supported, though classification-sensitive, with either clustering (90% CI −.019 to .012), but the two waves' national β₄ do not differ detectably (p = .256).
+By a prediction dated before any regional run on 2025, the regional pattern is partly replicated: equal slopes are again rejected (F(4, 333) = 6.92, p < .001) and Quebec's slope is again below British Columbia's (by .049; 95% CI .014 to .085; classification-sensitive), but Quebec's own is not distinguishable from zero (−.024; 95% CI −.050 to .002).
+British Columbia's is (+.025; 95% CI .003 to .047), but with riding clusters only, and Ontario's, near zero in 2021, is now negative (−.035; 95% CI −.055 to −.014).
 The places are the same, so this checks the sample and the year only.
 
 ---
@@ -116,6 +118,14 @@ Ticks: ridings.
 ---
 
 ## Notes for him (not part of the section)
+
+### Ninth batch (2026-12-15): the regional pattern tested in 2025
+
+- **Verdict by the dated prediction's own rule (`notes/2026-12-15_regional_prediction_2025.md`, commit 4131fc9): partly replicated.** Criteria 1 (unequal slopes) and 4 (Quebec below British Columbia) are met, 2 (Quebec negative) is not, 3 (British Columbia positive) is met with riding clusters and just missed with nearest-reserve clusters (lower end −.0002). The verdict is the same with either clustering.
+- **One reading fixed in the script before the run:** the prediction names both clusterings for criterion 1 only; 2 to 4 are judged on riding clusters, those of the 2021 slopes it quotes.
+- **Outside the prediction, decided before the run:** without Montreal, scenario A, and a test between waves. Under scenario A the Quebec − British Columbia difference is not detectable in 2025 (−.015; 95% CI −.047 to .016). Ontario's slope differs between waves (−.032; 95% CI −.050 to −.013).
+- **Still not run on 2025:** the density models. The abstract (01) and 04b now name the second wave. Both points replace what the eighth batch says below.
+- **Files:** section 11 of `05c_replication.R`; `t15_replication_regional.csv` (Table S15). `t00` to `t14` and every figure are unchanged.
 
 ### Eighth batch (2026-12-15): the 2025 CES (fix 21)
 
@@ -173,6 +183,7 @@ The numbers live in the text only: no figure file carries its number, so reorder
 | Table S12 | (new) | `t11_replication_inventory.csv` (the items and ridings in the 2019 and 2025 CES) | Supplement S14 |
 | Table S13 | (new) | `t12_replication_coefficients.csv` (2021 and 2025 under the same rules) | Supplement S14 |
 | Table S14 | (new) | `t14_replication_models.md` (M1 and M2 in both waves) | Supplement S14 |
+| Table S15 | (new) | `t15_replication_regional.csv` (β₄ by region in both waves, three runs, both clusterings; the difference between waves) | Supplement S14 |
 | Figure 1 | (same) | `u18_map_ridings_reserves` | 04b, Data |
 | Figure 2 | (same) | `u19_outcomes_violin` | 04b, Variables |
 | Figure 3 | (same) | `u13_main_coefficients` (β₄ in M1 with both intervals: riding and nearest-reserve clusters) | 05, Results |

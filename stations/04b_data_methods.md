@@ -9,22 +9,21 @@
 ### Data
 
 We use the 2021 Canadian Election Study (CES), an online survey of Canadian adults in two waves: a campaign-period survey and a post-election survey of the same respondents.
-It records each respondent's federal electoral district (riding), and most ridings hold dozens of respondents (median 37), so distance varies across many places rather than a few.
+It records each respondent's federal electoral district (riding), and most ridings hold dozens of respondents (median 37), so distance varies across many places.
 
 Of the 1,021 reserves, 626 have a Community Well-Being (CWB) score: the 2016 one or, where it is missing, the 2021 and then the 2011 one.
 The top quarter of these scores makes 175 reserves *well-off*, and the bottom quarter makes 167 *poor*.
 Of the 395 without a score, 383 have a census population below 65; the other 12 have neither a score nor a census population, among them Kahnawake and Kanesatake, next to Montreal.
-The index measures a community's material conditions; it says nothing about how a community is governed, how it is seen, or what its neighbours know of it.
+The index measures a community's material conditions; it says nothing about how it is governed or seen, or what its neighbours know of it.
 
 Distances run from the centroid of each respondent's riding to the centroid of each reserve (Figure 1), so every respondent in a riding gets the same distance.
-This is coarse, especially in large rural ridings, but the riding is the finest location the CES records for all respondents.
+This is coarse, but the riding is the finest location the CES records for all respondents.
 
 ### Sample
 
 The sample is non-Indigenous respondents in the ten provinces who answered all three resentment items and have no missing control: **12,990 respondents in 334 ridings**.
 Of these, 12,262 also answered the feelings thermometer.
 H1b is tested on the 3,255 who live in Saskatchewan, Alberta and British Columbia (90 ridings), which we call the West.
-The 34 Montreal-area ridings hold 1,881 respondents.
 Supplement S3 gives each step, every variable's distribution and the full item wordings.
 
 ### Variables
@@ -55,7 +54,7 @@ Only in the West do people both live near poor reserves and differ much in how n
 
 **Unscored reserves.**
 The 12 communities with neither a score nor a census population would be the nearest reserve for much of greater Montreal.
-We build two alternative distances: one that counts all twelve as well-off (scenario A) and one that counts them as poor (scenario B).
+We build two alternative distances: all twelve count as well-off (scenario A) or as poor (scenario B).
 
 **Controls.**
 We control for traits associated both with where people live and with views of Indigenous peoples: age, education, birth in Canada, and living in a suburb or a large town or city rather than in a smaller place.
@@ -86,7 +85,7 @@ A coefficient that is not statistically significant does not show that there is 
 Before running the model, we set the smallest one that would matter at .027 per log unit of distance, which is .03 between the first and third quartiles of distance to a well-off reserve: a tenth of the scale's standard deviation, and a third of the gap between rural residents and city dwellers.
 H3 is supported if the 90% confidence interval of β₄ lies entirely inside −.027 to +.027, which is equivalent to two one-sided tests at the .05 level (Rainey 2014, 1087).
 If β₄ is significantly negative but that interval still lies inside the band, we read the result as H1a's direction, below the smallest association of interest: H3 is supported, and H1a is not.
-If the interval leaves the band and the 95% interval includes zero, the result is inconclusive: neither is supported.
+If the interval leaves the band and the 95% interval includes zero, the result is inconclusive.
 
 **Two conditions on every supported result.**
 Greater Montreal holds 14.5% of the main sample and sits at the far or the near end of the well-off axis, depending only on how Kahnawake and Kanesatake are classified.
@@ -96,8 +95,12 @@ A result that holds only with the 34 Montreal-area ridings is reported as "Montr
 The plan sets fourteen checks, among them a multilevel model, survey weights, other versions of the scale, other sets of controls, and interactions with urban residence; each is reported whatever it shows, and none overrides a verdict (Supplement S4).
 The main models are unweighted because the four margins behind the survey weights (province, gender, age and education) are all in the model.
 
+**Replication.**
+We run the dated models on the 2025 CES (11,661 respondents, same ridings; only the urban question differs), where H1a and H1b are again not supported, H3 is supported, and the 2021 regional pattern, predicted in writing beforehand, is partly replicated (Supplement S14).
+Our verdicts stay those of 2021.
+
 **What the design cannot do.**
-People choose where to live, and the CES has no residential history, so we cannot rule out that people who already held certain views settled nearer or farther from a given kind of reserve.
+People choose where to live, and the CES has no residential history, so we cannot rule out that people with certain views settled nearer to or farther from a given kind of reserve.
 All results are therefore associations: they do not say what living near a reserve does to anyone.
 
 ---
@@ -116,6 +119,11 @@ SEs are clustered by riding except where the table says otherwise; the analysis 
 ---
 
 ## Notes for him (not part of the section)
+
+**Ninth batch (2026-12-15): the second wave.**
+
+- **Added:** "Replication", with the 2025 N and what it found.
+- **Paid for:** the count of Montreal-area respondents (1,881, in Supplement S3; the text keeps its 14.5%), and shorter wording in five sentences; nothing a verdict rests on.
 
 **Seventh batch (2026-12-15): cut to length.**
 

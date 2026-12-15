@@ -1,6 +1,6 @@
 # Station 9 · Supplement (DRAFT, 2026-12-15)
 
-*DRAFT for him to rewrite. What the cut to length moved out of the text (seventh batch), one sentence per line. The wording and the numbers are those of the sections before the cut (commit 61baf30), except for the numbering, the linking sentences and Tables S2, S7, S9 and S10, which are printed from `stations/tables/`. S14 is new (eighth batch, 2026-12-15). Not counted in the journal's 9,000 words.*
+*DRAFT for him to rewrite. What the cut to length moved out of the text (seventh batch), one sentence per line. The wording and the numbers are those of the sections before the cut (commit 61baf30), except for the numbering, the linking sentences and Tables S2, S7, S9 and S10, which are printed from `stations/tables/`. S14 is new (eighth and ninth batches, 2026-12-15). Not counted in the journal's 9,000 words.*
 
 ---
 
@@ -21,7 +21,7 @@
 | S11 | Subgroup patterns; Tables S9 to S11 | Results |
 | S12 | Other checks, and how each check reads | Results |
 | S13 | The discussion and the limitations at more length | Discussion |
-| S14 | The same models in the 2025 CES; Tables S12 to S14 | Results |
+| S14 | The same models in the 2025 CES; the regional pattern against a dated prediction; Tables S12 to S15 | Results |
 
 Figures 1 to 4 and Table 1 are in the text.
 
@@ -837,8 +837,8 @@ The distance bins also do not reproduce the log slope's shape (Supplement S10).
 ## S13. The discussion and the limitations at more length
 
 **What would test the regional split.**
-Testing the split would take a regional hypothesis stated in advance, a well-being score for those 12 communities, and a way to separate nearness from density.
-The 2025 CES offers another sample for it; we have not estimated the regional slopes there, though we have seen the Western one (S14).
+A prediction of the split, written before its slopes were estimated on the 2025 CES, is partly borne out (S14).
+Settling it would take a well-being score for those 12 communities and a way to separate nearness from density, and other places than those that both waves share.
 
 **The picture in the head (H1a, H1b).**
 Extrapolation rested on Thal's finding that the affluent perceive social conditions "by extrapolating from the conditions that exist in their own neighborhoods" [@Thal2017, p. 401], and on Mo and Conn's that disadvantage is recognised where its structures are visible [@MoConn2018, p. 724].
@@ -1004,7 +1004,7 @@ The 2025 interval is narrower (standard error .009, against .012) and its estima
 β₄ in the West, which no hypothesis names, is +.022 in 2025 (95% CI .006 to .039), against +.023 in 2021: resentment is again lower closer to a well-off reserve.
 Its 90% interval (.009 to .036) leaves the band, so H3 at the national level in 2025 does not mean that the association is small in every region.
 In 2021 it was not detectable with the riding's density, income and Indigenous share in the model (S11), and that model was not run on 2025.
-The five regional slopes (S8) were not estimated on 2025 either.
+The five regional slopes are at the end of this section.
 
 **Table S14. The main models in both waves.**
 
@@ -1025,10 +1025,74 @@ The five regional slopes (S8) were not estimated on 2025 either.
 *\* p < .05, \*\* p < .01, \*\*\* p < .001 (two-sided).*
 *Urban: suburb or large town or city in 2021; city or suburb in 2025.*
 
+**The regional pattern: a dated prediction.**
+In 2021 the split between regions (S8) was found after the tests.
+Before estimating any regional slope on the 2025 wave, we wrote down and dated (15 December 2026) what it should show if the split were stable, with the rule for reading the result.
+The model is that of S8: β₄ by region in one model, with the other distance, the controls and province fixed effects; our code first reproduces the 2021 slopes.
+We had already seen the 2025 slope for the West as a whole (+.022), which includes British Columbia, so the prediction for that province was not blind.
+The prediction asks for both clusterings in its first criterion and does not say which in the other three; before running the model we chose riding clusters for those, as in the 2021 slopes it quotes, and we give both.
+
+| Criterion | 2025 result, riding clusters | Nearest-reserve clusters | Met? |
+|---|---|---|---|
+| 1. Equal regional slopes rejected (p < .05), with both clusterings | F(4, 333) = 6.92, p < .001 | F(4, 85) = 6.60, p < .001 | yes |
+| 2. Quebec's slope negative, 95% CI excludes zero | −.024 (−.050 to .002) | (−.058 to .009) | no |
+| 3. British Columbia's slope positive, 95% CI excludes zero | +.025 (.003 to .047) | (−.0002 to .050) | yes (riding); no (nearest reserve) |
+| 4. Quebec − British Columbia negative, 95% CI excludes zero | −.049 (−.085 to −.014) | (−.092 to −.007) | yes |
+
+*Verdict: partly replicated.*
+The rule gives "replicated" if all four hold, "partly replicated" if the first and the fourth hold but the second or the third does not, and "not replicated" otherwise; the verdict is the same with either clustering.
+
+*What the prediction did not name.*
+Ontario's slope, −.003 in 2021, is −.035 in 2025, and the Prairies', +.014 in 2021, is +.031 (Table S15).
+In one model of both waves with every term free to differ, the five slopes are not the same in the two waves (F(5, 333) = 3.64, p = .003; F(5, 85) = 4.49, p = .001 with nearest-reserve clusters), although the national β₄ does not differ detectably.
+Ontario's is the clearest change (−.032; 95% CI −.050 to −.013; Holm p = .005 over the five, and .034 with nearest-reserve clusters).
+The Prairies' is detectable with nearest-reserve clusters only (+.016; 95% CI .004 to .029; Holm p = .045; riding clusters −.002 to .035).
+Quebec's is not detectable (+.017; 95% CI −.003 to .037), so missing the second criterion does not show that its slope has changed; nor is British Columbia's (−.008; 95% CI −.026 to .010).
+So the slopes differ across regions in both waves, but the differences are not the same ones.
+
+*The two conditions, outside the prediction.*
+Equal slopes are also rejected in 2025 without the Montreal ridings (F(4, 299) = 7.08, p < .001) and under scenario A (F(4, 333) = 4.86, p < .001), with either clustering.
+Without Montreal, Quebec remains below British Columbia (−.041; 95% CI −.075 to −.007).
+Under scenario A it does not detectably (−.015; 95% CI −.047 to .016), because Quebec's slope is then +.009: the fourth criterion, and with it the verdict, depends on how the 12 unscored communities are classified.
+In 2021 that difference held under scenario A with riding clusters (−.033; 95% CI −.065 to −.0002) but not with nearest-reserve ones (−.076 to .011).
+The models with density (S6), on which British Columbia's slope depends in 2021, were not run on 2025.
+
+*How to read it.*
+Part of the split has now passed a test stated in advance, so it is no longer only exploratory.
+It is still not a hypothesis of the paper, and the same ridings and reserves carry both waves.
+
+**Table S15. β₄ by region in both waves.**
+
+| Run | Region | 2021: β₄ (95% CI, riding) | 2025: β₄ (95% CI, riding) | 2025: 95% CI, nearest reserve | 2025: respondents; ridings; reserves |
+|---|---|---|---|---|---|
+| Main | Atlantic | −.015 (−.044 to .015) | −.001 (−.035 to .033) | −.039 to .038 | 742; 31; 14 |
+| Main | Quebec | −.041 (−.054 to −.028) | −.024 (−.050 to .002) | −.058 to .009 | 2,682; 78; 13 |
+| Main | Ontario | −.003 (−.025 to .018) | −.035 (−.055 to −.014) | −.059 to −.011 | 4,582; 121; 27 |
+| Main | Prairies | .014 (−.006 to .035) | .031 (.014 to .047) | .021 to .041 | 2,049; 62; 10 |
+| Main | British Columbia | .033 (.014 to .052) | .025 (.003 to .047) | −.0002 to .050 | 1,606; 42; 25 |
+| Main | Quebec − British Columbia | −.074 (−.097 to −.050) | −.049 (−.085 to −.014) | −.092 to −.007 | — |
+| Without Montreal | Atlantic | −.013 (−.042 to .017) | −.0005 (−.035 to .034) | −.040 to .039 | 742; 31; 14 |
+| Without Montreal | Quebec | −.029 (−.044 to −.014) | −.014 (−.039 to .011) | −.044 to .016 | 1,490; 44; 13 |
+| Without Montreal | Ontario | −.005 (−.027 to .016) | −.036 (−.057 to −.015) | −.060 to −.012 | 4,582; 121; 27 |
+| Without Montreal | Prairies | .017 (−.003 to .038) | .033 (.016 to .050) | .023 to .043 | 2,049; 62; 10 |
+| Without Montreal | British Columbia | .036 (.018 to .055) | .027 (.005 to .049) | .002 to .053 | 1,606; 42; 25 |
+| Without Montreal | Quebec − British Columbia | −.065 (−.089 to −.041) | −.041 (−.075 to −.007) | −.081 to −.001 | — |
+| Scenario A | Atlantic | −.014 (−.044 to .015) | −.001 (−.035 to .033) | −.040 to .038 | 742; 31; 14 |
+| Scenario A | Quebec | .0005 (−.028 to .029) | .009 (−.014 to .032) | −.027 to .045 | 2,682; 78; 15 |
+| Scenario A | Ontario | −.004 (−.025 to .017) | −.035 (−.056 to −.015) | −.059 to −.011 | 4,582; 121; 27 |
+| Scenario A | Prairies | .016 (−.003 to .036) | .023 (.004 to .042) | .005 to .041 | 2,049; 62; 12 |
+| Scenario A | British Columbia | .033 (.014 to .052) | .025 (.003 to .047) | −.001 to .050 | 1,606; 42; 25 |
+| Scenario A | Quebec − British Columbia | −.033 (−.065 to −.0002) | −.015 (−.047 to .016) | −.060 to .029 | — |
+
+*One model per run and wave, with β₄ by region, the other distance, controls and province fixed effects; unweighted.*
+*Last column: respondents, ridings and distinct nearest well-off reserves in the region.*
+*N = 12,990 (2021) and 11,661 (2025); without Montreal, 11,109 and 10,469.*
+
 ---
 
 ## Notes for him (not part of the supplement)
 
+- **S14, the regional pattern (2026-12-15, ninth batch).** Section 11 of `stations/05c_replication.R`; Table S15 is `t15_replication_regional.csv` (both clusterings for 2021 too, p and Holm p, the differences between waves); the criteria, the verdict and the joint test between waves are printed in `tables/05c_replication_log.txt`. The prediction is `notes/2026-12-15_regional_prediction_2025.md`, unchanged (commit 4131fc9). S13 no longer says that the slopes were not estimated.
 - **S14 (2026-12-15, eighth batch).** Script `stations/05c_replication.R`, log `tables/05c_replication_log.txt`. Table S12 is `t11_replication_inventory.csv`, Table S13 `t12_replication_coefficients.csv`, Table S14 `t14_replication_models.md`; every other number is in `t13_replication_quantities.csv`.
   The script stops unless it first reproduces the 2021 estimates of `t02` and `t07`.
   The labels in the 2025 file are cut at 80 characters, so the full wording, the French items and the origin of the riding come from the public codebook (Dataverse doi:10.7910/DVN/2YAQ8D, "Technical Report and Codebook v1", pp. 207, 251-253 and 382), which is not in the CES folder. The absence of the items in 2019 was checked the same way, in the online codebook (doi:10.7910/DVN/DUS88V, v1.1, pp. 18-19 and 310-311) and the English phone questionnaires (doi:10.7910/DVN/8RHLG1), because many labels of the 2019 files are cut or generic.

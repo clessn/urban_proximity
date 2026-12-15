@@ -12,16 +12,16 @@
 
 *DRAFT.*
 
-Studies of living near a disadvantaged group take its poverty as given, but the nearby members may be its better-off ones.
+Studies of living near a disadvantaged group take its poverty as given, but nearby members may be its better-off ones.
 In Canada, 45% of non-Indigenous adults live within 50 km of a well-off reserve (best-off quarter of First Nations communities), and 7% within 50 km of a poor one (worst-off quarter).
 We ask whether living near reserves, and near which, is associated with resentment towards Indigenous peoples, such as denying that they have received less than they deserve.
-We locate 12,990 non-Indigenous respondents to the 2021 Canadian Election Study by electoral district, and measure distance to the nearest reserve of each kind.
-If people picture a group from the members they live near, they should see less disadvantage, and express more resentment, near a well-off reserve, and the reverse near a poor one.
+We measure these distances for 12,990 non-Indigenous respondents to the 2021 Canadian Election Study, and replicate the dated models on 11,661 from the 2025 study.
+If people picture a group from the members they live near, resentment should be higher near a well-off reserve and lower near a poor one.
 If they set well-off members apart as exceptions, distance to a well-off reserve should have no sizeable association with resentment.
-The first account is not supported: resentment is not detectably higher near well-off reserves, nor lower near poor ones, though the poor-reserve test, limited to three western provinces, is underpowered.
-The second is inconclusive: higher resentment near well-off reserves, large enough to matter by a threshold set before the tests, cannot be ruled out.
-The association with distance to a well-off reserve differs across regions, an exploratory pattern seen after the tests.
-Studies of place can measure a nearby group's condition, not only its distance, and should check whether national estimates hold everywhere.
+The first account is not supported in either wave: resentment is not detectably higher near well-off reserves, nor lower near poor ones, though the latter test is underpowered.
+The second is inconclusive in 2021, when meaningfully higher resentment near well-off reserves cannot be ruled out, and supported in 2025, but the estimates do not differ detectably.
+The association with distance to a well-off reserve differs across regions in both waves; a prediction of the 2025 pattern, written beforehand, is partly borne out.
+Studies of place can measure a nearby group's condition, not only its distance, and should check estimates by region.
 
 ## Introduction
 
@@ -72,6 +72,12 @@ The paper reviews the literature, derives the hypotheses, describes reserves and
 ---
 
 ## Notes for him (not part of the text; not counted)
+
+### Ninth batch (2026-12-15): the second wave in the abstract
+
+- **Added:** the 2025 replication, its N, and what it found (the first account again unsupported, the second supported, the regional prediction partly borne out).
+- **Paid for:** "by electoral district", "see less disadvantage", "limited to three western provinces" and "by a threshold set before the tests" (all in the introduction or in 04b), and a shorter last sentence. The abstract has 249 words (247 before).
+- **Not changed:** the introduction, which still reports 2021 only.
 
 ### Seventh batch (2026-12-15): cut to length
 
