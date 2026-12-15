@@ -26,10 +26,9 @@
 - Script: `R/03_scale_perception.R`
 
 **Step 2 — Analysis**
-- Key finding (2-part):
-  1. **Urban → more positive overall** (β ≈ −0.05 on resentment/discrimination, clustered SEs)
-  2. **Urban × proximity to high-CWB reserve → more negative perception** (β_interaction ≈ −0.018, p<0.01)
-  3. Effect strongest on discrimination perception and resentment, weakest on thermometer → cognitive distortion mechanism, not pure affect
+- Key finding (current state, 2026-12-15; the urban × well-off-reserve finding of April is no longer the key finding; details in `stations/05_results.md`):
+  1. **Verdicts:** H1a not supported (β₄ −.011, 95% CI −.026 to .005); H3 supported, classification-sensitive (90% CI −.023 to .002 inside ±.027; sign changes under scenario A); H1b/H2 not supported, inconclusive (West β₁ .007, 95% CI −.014 to .028).
+  2. **Subgroup patterns (not findings), with their checks:** urban slope of β₄ −.017 depends on the Montreal ridings and is classification-sensitive (−.008 without Montreal, +.003 under scenario A); French-respondent β₄ −.036 is classification-sensitive (−.011, p .419 under scenario A; −.027, p .002 without Montreal); Western β₄ +.023 holds under scenario A (+.023, p .010; no Montreal riding in the West).
 - Main proximity variable: `log_dist_cwb_q4_km` (log distance to nearest top-quartile CWB reserve)
 - All models: OLS with clustered SEs by `feduid` (federal riding), province FE, controls: age, female, educ, born_canada
 - Script: `R/04_analysis_and_viz.R`

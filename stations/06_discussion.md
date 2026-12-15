@@ -42,6 +42,7 @@ With no residential history, we cannot ask whether the place that matters is a p
 
 **French-speaking respondents.**
 Among French respondents, β₄ is −.036 (95% CI −.050 to −.022), outside the band; among English respondents it is +.010, inside it.
+The French estimate holds without Montreal (−.027; 95% CI −.045 to −.010) but is classification-sensitive: with the unscored communities counted as well-off it is −.011 (95% CI −.038 to .016).
 Three things stop us from reading this as a finding.
 The French wording of `pes21_ab_col` asks a different question (CES codebook, p. 257), and on the two-item scale without it β₄ is −.010 nationally, inside the band (row 12).
 Of the 3,350 French respondents, 3,208 live in Quebec, so language and Quebec's reserve geography cannot be told apart.
@@ -49,6 +50,7 @@ The split was one of fourteen robustness rows, with no correction for multiple c
 A test would need the split on the two-item scale, a Quebec-only model by language, and ideally an item worded the same in both languages.
 **The Western β₄.**
 In the Western model, β₄ is +.023 (95% CI .004 to .042): Western respondents closer to a well-off reserve report *less* perceived privilege, the opposite of H1a.
+With the unscored communities counted as well-off it keeps its sign and significance (+.023; 95% CI .006 to .040), and the West has no Montreal riding.
 It is an untested coefficient in a model built for β₁; it needs a second Western sample, or the 2019 or 2025 CES, before it means anything.
 **The urban slope.**
 Among urban respondents, β₄ is −.017 (95% CI −.032 to −.003), in H1a's direction; among rural respondents it is .001.
@@ -97,5 +99,6 @@ With three items (α = .845; eigenvalues 2.29 and .40; parallel analysis retains
 
 1. **Centroids.** Checked and corrected 2026-12-14: `stations/notes/centroids_check.md`; before/after in `05_results.md`, Departures item 2. The urban slope moved from −.018 to −.017 (p .018); updated above.
 2. **Citations** are the keys from 02b, checked against 02c on 2026-12-14. Three quotes (Thal2017 p. 401, Enos2017 p. 69, Maxwell2019 p. 457), each verified in 02b; every page number restates a passage 02b or 02c verified. Denis2015 is still not in `02a_corpus.bib`.
-3. **Word count**: 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
+3. **Word count**: 1,293 above the rule by `wc -w` on 2026-12-15, up 56 with the two check sentences of note 5 (the same command gives 1,237 for the 2026-12-14 version); before that, 1,236 above the rule by `wc -w` (1,197 for the section body without the title and header note), up 38 from 1,159 with the row 14 sentence (2026-12-14, below); before that 1,069 after the 02c check (camp paragraphs rewritten); these notes and the reviewer list are not counted.
 4. **Brought into line with station 7, his calls of 2026-12-14.** Line 14 now says "not detectably associated" (it said "not associated … in either direction", more than an inconclusive interval allows). The centroid limitation and reviewer item 2 now say one distance per riding "adds noise and widens the intervals" (they said it "biases nulls towards zero", which is not checked; reviewer 2 of station 7 argues it is Berkson-type error). Row 14 was run under scenario A and without Montreal (`05_results.md`, under row 14): the urban slope is −.008 (p .249) without Montreal and +.003 (p .705) under A, so the urban-slope paragraph now says it depends on the Montreal ridings and is classification-sensitive.
+5. **The French and Western patterns under the same checks, his call of 2026-12-15** (`05_results.md`, under row 13 and in the H1b/H2 paragraph; `stations/tables/t06_patterns_conditions.csv`). French β₄: −.027 (p .002) without Montreal, −.011 (p .419) under A, so classification-sensitive; one sentence added to the French paragraph. Western β₄: +.023 (p .010) under A, no Montreal riding in the West; one sentence added to the Western paragraph. The three pattern paragraphs now each give their check result, as 05 and 07 do.

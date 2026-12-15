@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -368,6 +368,61 @@ for (cn in c("(a) without Montreal", "(b) scenario A")) {
   cat("Urban slope of b4,", cn, ": sign", sign(x1$b), "(main", sign(x0$b), "); p < .05:", x1$p < .05, "(main", x0$p < .05, ");",
       if (sig_sign(x0) == sig_sign(x1)) "KEEPS sign and significance" else "CHANGES sign or significance",
       "| rule:", x1$rule, "(main:", x0$rule, ")\n") }
+
+# Row 13 and the Western b4 under scenario A and without Montreal (his call, 2026-12-15). A check on the subgroup
+# patterns, not a new row: row 13 is M1 by survey language (fit("priv3", <language subsample>)), the Western b4 is
+# b4 in M2. Conditions as in section 6: (a) Montreal ridings dropped; (b) scenario A (q4_A replaces q4; b1 stays q1).
+# The West has no Montreal riding, so (a) is not run there (identical by construction). Scenario B is not run (not asked).
+# Writes t06_patterns_conditions.csv only; everything is computed inside local(), so no object used later changes.
+hr("Row 13 (by language) and the Western b4 under scenario A and without Montreal (check on the patterns)")
+local({
+  one <- function(m, data, term, coefname, pattern, cond) { r <- row_of(m, data, term, coefname)
+    r$pattern <- pattern; r$run <- cond; r$sample_n <- nrow(data); r }
+  ptab <- list()
+  for (lg in c("English", "French")) {
+    runs <- list(`Main` = list(main %>% filter(lang == lg), "q4"), `(a) without Montreal` = list(nomtl %>% filter(lang == lg), "q4"),
+                 `(b) scenario A` = list(main %>% filter(lang == lg), "q4_A"))
+    for (cn in names(runs)) { dd <- runs[[cn]][[1]]; t4 <- runs[[cn]][[2]]; m <- fit("priv3", dd, f_rhs(d4 = t4))
+      ptab[[length(ptab) + 1]] <- bind_rows(one(m, dd, t4, "b4", paste0("Row 13, ", lg, " respondents (M1)"), cn),
+                                        one(m, dd, "q1", "b1", paste0("Row 13, ", lg, " respondents (M1)"), cn)) }
+  }
+  for (cn in c("Main", "(b) scenario A")) { t4 <- if (cn == "Main") "q4" else "q4_A"; m <- fit("priv3", west, f_rhs(d4 = t4))
+    ptab[[length(ptab) + 1]] <- one(m, west, t4, "b4", "Western b4 (M2)", cn) }
+  ptab <- bind_rows(ptab)
+  ptab$rule <- ifelse(ptab$term == "b4", mapply(rule_b4, ptab$lo95, ptab$hi95, ptab$lo90, ptab$hi90), mapply(rule_b1, ptab$lo95, ptab$hi95))
+  # self-check 1: the Main condition reproduces row 13 exactly (rob, row 13, both languages, both coefficients)
+  for (lg in c("English", "French")) for (tt in c("b4", "b1")) {
+    a <- ptab %>% filter(pattern == paste0("Row 13, ", lg, " respondents (M1)"), run == "Main", term == tt)
+    b <- rob %>% filter(row == 13, spec == paste0("M1, ", lg, " respondents"), term == tt)
+    stopifnot(nrow(a) == 1, nrow(b) == 1, isTRUE(all.equal(a$b, b$b)), isTRUE(all.equal(a$se, b$se)), isTRUE(all.equal(a$p, b$p)),
+              isTRUE(all.equal(c(a$lo95, a$hi95, a$lo90, a$hi90), c(b$lo95, b$hi95, b$lo90, b$hi90))), a$N == b$N, a$ridings == b$ridings, a$rule == b$verdict) }
+  # self-check 2: the Main condition reproduces the Western b4 of M2 (key), and scenario A reproduces t02 (cond, M2, (b) scenario A, b4)
+  for (cn in c("Main", "(b) scenario A")) {
+    a <- ptab %>% filter(pattern == "Western b4 (M2)", run == cn); b <- cond %>% filter(model == "M2", run == cn, term == "b4")
+    stopifnot(nrow(a) == 1, nrow(b) == 1, isTRUE(all.equal(c(a$b, a$se, a$p, a$lo95, a$hi95, a$lo90, a$hi90), c(b$b, b$se, b$p, b$lo95, b$hi95, b$lo90, b$hi90))), a$N == b$N) }
+  k2 <- key %>% filter(model == "M2", grepl("^b4", term)); a <- ptab %>% filter(pattern == "Western b4 (M2)", run == "Main")
+  stopifnot(isTRUE(all.equal(c(a$b, a$se, a$p), c(k2$b, k2$se, k2$p))))
+  cat("Self-check passed: the Main condition reproduces row 13 (both languages) and the Western b4 of M2; scenario A reproduces t02.\n")
+  cat("West respondents in Montreal ridings:", sum(west$montreal), "(so the Western b4 without Montreal is the main estimate)\n")
+  fr0 <- nomtl %>% filter(lang == "French"); en0 <- nomtl %>% filter(lang == "English")
+  cat("French respondents without Montreal:", nrow(fr0), "in", n_distinct(fr0$feduid), "ridings; in Quebec:", sum(fr0$prov == 24),
+      "; elsewhere:", sum(fr0$prov != 24), "; Montreal French respondents dropped:", sum(main$lang == "French" & main$montreal == 1, na.rm = TRUE), "\n")
+  cat("French respondents without Montreal, by province:\n"); print(table(fr0$prov))
+  cat("English respondents without Montreal:", nrow(en0), "in", n_distinct(en0$feduid), "ridings; Montreal English respondents dropped:",
+      sum(main$lang == "English" & main$montreal == 1, na.rm = TRUE), "\n")
+  print(ptab %>% select(pattern, run, term, b, se, p, lo95, hi95, lo90, hi90, N, sample_n, ridings, rule) %>%
+          mutate(across(c(b, se, lo95, hi95, lo90, hi90), ~round(.x, 4)), p = signif(p, 3)), row.names = FALSE)
+  write.csv(ptab, file.path(tab, "t06_patterns_conditions.csv"), row.names = FALSE)
+  # the plan's classification test (04c §5: sign or significance at .05), applied to each pattern's b4, and the same test without Montreal
+  for (pat in unique(ptab$pattern)) { x0 <- ptab %>% filter(pattern == pat, run == "Main", term == "b4")
+    for (cn in setdiff(unique(ptab$run[ptab$pattern == pat]), "Main")) { x1 <- ptab %>% filter(pattern == pat, run == cn, term == "b4")
+      cat(pat, "b4,", cn, ": sign", sign(x1$b), "(main", sign(x0$b), "); p < .05:", x1$p < .05, "(main", x0$p < .05, ");",
+          if (sig_sign(x0) == sig_sign(x1)) "KEEPS sign and significance" else "CHANGES sign or significance",
+          "| rule:", x1$rule, "(main:", x0$rule, ")\n") } }
+  fr <- ptab %>% filter(pattern == "Row 13, French respondents (M1)", term == "b4")
+  cat("His conclusion rule (2026-12-15): French b4 keeps its sign and significance under both checks:",
+      all(sign(fr$b) == sign(fr$b[fr$run == "Main"]) & (fr$p < .05) == (fr$p[fr$run == "Main"] < .05)), "\n")
+})
 
 # ---- 10. Figures (grayscale, style of u01-u12) ------------------------------------------------------------
 theme_set(theme_classic(base_size = 10) + theme(strip.background = element_blank(), strip.text = element_text(face = "bold"),

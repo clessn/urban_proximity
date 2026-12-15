@@ -7,7 +7,7 @@
 (about 20 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`; u16–u21 come from `stations/05b_figures.R`, sourced at the end).
 
 Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v2.
-Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t00_sample_check.csv`.
+Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t00_sample_check.csv`.
 Figures: `u13_main_coefficients`, `u14_robustness_coefficients`, `u15_predicted_privilege` (PDF + PNG).
 
 ---
@@ -36,7 +36,8 @@ In the Western model, each additional log unit of distance to the nearest poor r
 The 95% interval includes zero, so neither H1b nor H2 is supported: the result is inconclusive.
 Under scenario B, where the 12 unscored communities count as poor, β₁ in the West is .007 (95% CI −.013 to .027), with the same verdict; sign and significance do not change, so no classification label applies.
 The West contains no Montreal riding, so the Montreal rule applies trivially.
-In the same Western model, β₄ is +.023 (SE .010; 95% CI .004 to .042; p = .020).
+In the same Western model, β₄ is +.023 (SE .010; 95% CI .004 to .042; p = .019).
+Under scenario A, the Western β₄ is +.023 (SE .009; 95% CI .006 to .040; 90% CI .008 to .037; p = .010; `t06_patterns_conditions.csv`), the same sign and significance, so no classification label applies; the West contains no Montreal riding, so the Montreal check applies trivially.
 The difference β₁ − β₄ in the Western model is −.016 (95% CI −.050 to .018; p = .348); it is reported, not used as a test.
 The correlation between the two log distances is .21 in the main sample and .33 in the West.
 
@@ -96,6 +97,18 @@ Same verdicts.
 National β₁ is −.004 (English) and .002 (French), both inconclusive.
 The β₄ verdict differs among French respondents.
 
+**Row 13 under scenario A and without Montreal** (a check on row 13, not a new row; `t06_patterns_conditions.csv`; same model, controls, fixed effects and clustering, with the condition runs of the main models).
+Without the 34 Montreal ridings, 1,992 French respondents remain (the 1,358 in Montreal ridings are dropped), in 94 ridings: 1,850 in Quebec and 142 elsewhere (66 in Ontario, 50 in New Brunswick, 10 in Alberta, 8 in Manitoba, 5 in British Columbia, 2 in Nova Scotia, 1 in Saskatchewan); the model drops the Saskatchewan respondent as a fixed-effect singleton (N = 1,991; 93 ridings).
+Among them, β₄ is −.027 (SE .009; 95% CI −.045 to −.010; 90% CI −.042 to −.013; p = .002), which meets the H1a rule, and β₁ is .001 (95% CI −.023 to .025; p = .930).
+Under scenario A, among French respondents (N = 3,349), β₄ is −.011 (SE .014; 95% CI −.038 to .016; 90% CI −.034 to .012; p = .419), which is inconclusive, and β₁ is .007 (95% CI −.020 to .034; p = .624).
+Among English respondents without Montreal (N = 9,117; 291 ridings), β₄ is +.010 (SE .006; 95% CI −.002 to .022; 90% CI .000 to .020; p = .093: H3) and β₁ is −.004 (95% CI −.020 to .013; p = .674).
+Under scenario A, among English respondents, β₄ is +.012 (SE .006; 95% CI .000 to .023; 90% CI .002 to .021; p = .043: H3) and β₁ is −.004 (95% CI −.020 to .013; p = .647).
+The French β₄ keeps its sign and its significance without Montreal; under scenario A it keeps its sign but loses its significance at .05.
+By the plan's classification test (a change of sign or of significance at .05 under scenario A), the French β₄ is classification-sensitive; it does not depend on the Montreal ridings.
+The English β₄ keeps its sign under both conditions and becomes significant at .05 under scenario A, so by the same test it is also classification-sensitive; its 90% interval stays inside the band (H3).
+β₁ stays inconclusive in both languages under both conditions.
+The robustness count below is from the main runs and does not change.
+
 **Row 14.** With urban × distance interactions, the rural slope of β₄ is .001 (95% CI −.020 to .021) and the urban–rural difference is −.018 (95% CI −.035 to −.002; p = .031); the urban slope is −.017 (SE .007; p = .018).
 In the West, the rural slope of β₁ is −.007 (95% CI −.032 to .018) and the urban–rural difference is .028 (95% CI −.001 to .058; p = .061); the urban slope is .021 (SE .013; p = .117).
 The rural slopes give the same verdicts as the main models.
@@ -117,8 +130,8 @@ In 10 of the 14 rows every coefficient keeps the main verdict (rows 1–3, 5, 6 
 In four rows the β₄ verdict differs.
 In row 4, β₄ is −.023 (95% CI −.040 to −.005), which meets the H1a rule.
 In row 7, β₄ is −.020 (95% CI −.041 to .001; 90% CI −.037 to −.003), which is inconclusive.
-In row 13, among French respondents, β₄ is −.036 (95% CI −.050 to −.022), which meets the H1a rule.
-In row 14, the urban slope of β₄ is −.017 (95% CI −.032 to −.003; 90% CI −.029 to −.005), which meets the H1a rule.
+In row 13, among French respondents, β₄ is −.036 (95% CI −.050 to −.022), which meets the H1a rule; it is classification-sensitive (−.011, p = .419, under scenario A) and does not depend on the Montreal ridings (−.027, p = .002, without them).
+In row 14, the urban slope of β₄ is −.017 (95% CI −.032 to −.003; 90% CI −.029 to −.005), which meets the H1a rule; it is classification-sensitive (+.003, p = .705, under scenario A) and depends on the Montreal ridings (−.008, p = .249, without them).
 β₁ keeps its verdict (inconclusive) in every row, including the urban slope in row 14 (.021; 95% CI −.005 to .048).
 
 ## Displays: body and appendix (his figure rules, 2026-12-14)
@@ -165,6 +178,12 @@ At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.010
 ### Numbers he may want next to the text (from the log)
 - Mean privilege .432 (SD .299); Q4 distance interquartile range 28 to 87 km (log 3.38 to 4.47); West Q1 distance 10 to 336 km.
 - Multilevel model (`lmer`), national: riding intercept SD .043, residual SD .281.
+
+### Decisions (his calls, 2026-12-15)
+- Row 13 (both languages) and the Western β₄ run under scenario A and without the Montreal ridings, the checks row 14 had: a check on the patterns, not a new row, in `t06_patterns_conditions.csv` and the log; the script's self-check confirms the main condition reproduces row 13 and the Western β₄ exactly, and that scenario A reproduces the M2 β₄ already in `t02_condition_runs.csv`. Nothing else in the script's output moved (every other table byte-identical; all 21 figure PDFs render pixel-identical to the committed ones and were restored).
+- French β₄: −.036 (p < .001) main, −.027 (p = .002) without Montreal, −.011 (p = .419) under A: classification-sensitive, not Montreal-dependent. English β₄: +.010 (p = .102) main, +.010 (p = .093) without Montreal, +.012 (p = .043) under A: classification-sensitive by the significance test, H3 in all three. Western β₄: +.023 (p = .019) main, +.023 (p = .010) under A: no label.
+- Labels added to rows 13 and 14 in the robustness summary; no verdict changed and the count stays 10 of 14. The Western β₄ is not a robustness row, so it is labelled where it is reported (H1b/H2 paragraph).
+- The Western β₄ p was printed as .020; the script gives .0195, so .019 (corrected in place).
 
 ### Decisions (his calls, 2026-12-14)
 - Row 14 run under scenario A and without the Montreal ridings (call 3 on station 7), before he stamps the conclusion: a check on row 14, not a new row, in `t05_row14_conditions.csv` and the log; nothing else in the script's output moved. The urban slope of β₄ (−.017, p = .018) is −.008 (p = .249) without Montreal and +.003 (p = .705) under A: classification-sensitive by the §5 test and dependent on the Montreal ridings. Scenario B was not run for row 14 (not asked; B is the β₁ test, and the β₁ urban slope is inconclusive in all three runs).

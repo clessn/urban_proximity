@@ -385,6 +385,70 @@ Self-check passed: the Main condition reproduces row 14.
   0.0028  0.0520  3255      90 (no rule: interaction)
 Urban slope of b4, (a) without Montreal : sign -1 (main -1 ); p < .05: FALSE (main TRUE ); CHANGES sign or significance | rule: H3 supported (main: H1a supported )
 Urban slope of b4, (b) scenario A : sign 1 (main -1 ); p < .05: FALSE (main TRUE ); CHANGES sign or significance | rule: H3 supported (main: H1a supported )
+
+========== Row 13 (by language) and the Western b4 under scenario A and without Montreal (check on the patterns) ==========
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+NOTE: 1 fixed-effect singleton was removed (1 observation).
+Self-check passed: the Main condition reproduces row 13 (both languages) and the Western b4 of M2; scenario A reproduces t02.
+West respondents in Montreal ridings: 0 (so the Western b4 without Montreal is the main estimate)
+French respondents without Montreal: 1992 in 94 ridings; in Quebec: 1850 ; elsewhere: 142 ; Montreal French respondents dropped: 1358 
+French respondents without Montreal, by province:
+
+  12   13   24   35   46   47   48   59 
+   2   50 1850   66    8    1   10    5 
+English respondents without Montreal: 9117 in 291 ridings; Montreal English respondents dropped: 523 
+                          pattern                  run term       b     se
+ Row 13, English respondents (M1)                 Main   b4  0.0100 0.0061
+ Row 13, English respondents (M1)                 Main   b1 -0.0036 0.0084
+ Row 13, English respondents (M1) (a) without Montreal   b4  0.0103 0.0061
+ Row 13, English respondents (M1) (a) without Montreal   b1 -0.0036 0.0084
+ Row 13, English respondents (M1)       (b) scenario A   b4  0.0117 0.0058
+ Row 13, English respondents (M1)       (b) scenario A   b1 -0.0038 0.0083
+  Row 13, French respondents (M1)                 Main   b4 -0.0358 0.0071
+  Row 13, French respondents (M1)                 Main   b1  0.0021 0.0141
+  Row 13, French respondents (M1) (a) without Montreal   b4 -0.0273 0.0087
+  Row 13, French respondents (M1) (a) without Montreal   b1  0.0010 0.0119
+  Row 13, French respondents (M1)       (b) scenario A   b4 -0.0111 0.0137
+  Row 13, French respondents (M1)       (b) scenario A   b1  0.0067 0.0137
+                  Western b4 (M2)                 Main   b4  0.0229 0.0096
+                  Western b4 (M2)       (b) scenario A   b4  0.0230 0.0087
+        p    lo95    hi95    lo90    hi90    N sample_n ridings
+ 1.02e-01 -0.0020  0.0220 -0.0001  0.0200 9640     9640     324
+ 6.68e-01 -0.0202  0.0130 -0.0176  0.0103 9640     9640     324
+ 9.30e-02 -0.0017  0.0223  0.0002  0.0204 9117     9117     291
+ 6.74e-01 -0.0202  0.0131 -0.0175  0.0104 9117     9117     291
+ 4.33e-02  0.0004  0.0230  0.0022  0.0212 9640     9640     324
+ 6.47e-01 -0.0201  0.0125 -0.0175  0.0099 9640     9640     324
+ 1.70e-06 -0.0500 -0.0217 -0.0477 -0.0240 3349     3350     127
+ 8.82e-01 -0.0259  0.0301 -0.0213  0.0255 3349     3350     127
+ 2.38e-03 -0.0447 -0.0100 -0.0419 -0.0128 1991     1992      93
+ 9.30e-01 -0.0226  0.0247 -0.0188  0.0209 1991     1992      93
+ 4.19e-01 -0.0383  0.0161 -0.0339  0.0116 3349     3350     127
+ 6.24e-01 -0.0203  0.0338 -0.0159  0.0294 3349     3350     127
+ 1.95e-02  0.0038  0.0420  0.0069  0.0388 3255     3255      90
+ 1.01e-02  0.0056  0.0403  0.0084  0.0375 3255     3255      90
+                      rule
+              H3 supported
+              inconclusive
+              H3 supported
+              inconclusive
+              H3 supported
+              inconclusive
+             H1a supported
+              inconclusive
+             H1a supported
+              inconclusive
+              inconclusive
+              inconclusive
+ neither (opposite to H1a)
+ neither (opposite to H1a)
+Row 13, English respondents (M1) b4, (a) without Montreal : sign 1 (main 1 ); p < .05: FALSE (main FALSE ); KEEPS sign and significance | rule: H3 supported (main: H3 supported )
+Row 13, English respondents (M1) b4, (b) scenario A : sign 1 (main 1 ); p < .05: TRUE (main FALSE ); CHANGES sign or significance | rule: H3 supported (main: H3 supported )
+Row 13, French respondents (M1) b4, (a) without Montreal : sign -1 (main -1 ); p < .05: TRUE (main TRUE ); KEEPS sign and significance | rule: H1a supported (main: H1a supported )
+Row 13, French respondents (M1) b4, (b) scenario A : sign -1 (main -1 ); p < .05: FALSE (main TRUE ); CHANGES sign or significance | rule: inconclusive (main: H1a supported )
+Western b4 (M2) b4, (b) scenario A : sign 1 (main 1 ); p < .05: TRUE (main TRUE ); KEEPS sign and significance | rule: neither (opposite to H1a) (main: neither (opposite to H1a) )
+His conclusion rule (2026-12-15): French b4 keeps its sign and significance under both checks: FALSE 
 wrote u13_main_coefficients 
 wrote u14_robustness_coefficients 
 wrote u15_predicted_privilege 
