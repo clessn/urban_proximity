@@ -1,0 +1,130 @@
+"item","quantity","value"
+"0","communities scored",626
+"0","communities Q4",175
+"0","communities middle (Q2-Q3)",284
+"0","communities Q1",167
+"0","main ridings where fc and model centroids differ by > .5 km on any of the three stored distances",100
+"0","main ridings where the fc-based Q4 distance is within .5 km of the model one",251
+"0","main ridings",334
+"1","share of main respondents whose nearest reserve (any) is a Q4 one",0.600615858352579
+"1","main respondents whose nearest reserve (any) is a Q4 one",7802
+"1","main ridings whose nearest reserve (any) is a Q4 one",188
+"1","share of West respondents whose nearest reserve (any) is a Q4 one",0.55852534562212
+"1","share of West respondents whose nearest reserve (any) is a Q1 one",0.0654377880184332
+"1","r(log any, log Q4), respondents",0.731612300751042
+"1","r(log any, log Q1), respondents",0.393159302314415
+"1","r(log Q4, log Q1), respondents",0.201358686080122
+"1","r(log any, log Q4), ridings",0.733055346399456
+"1","VIF among the three log distances only (respondents): q4",2.19328151592888
+"1","VIF among the three log distances only (respondents): q1",1.20568031429267
+"1","VIF among the three log distances only (respondents): near",2.48910585186138
+"1","VIF in the full row 4 design (controls and province dummies): q4",3.02796731029583
+"1","VIF in the full row 4 design (controls and province dummies): q1",5.04951412169529
+"1","VIF in the full row 4 design (controls and province dummies): near",3.41043886127343
+"1","r(log mid, log Q4), respondents",0.406903518570981
+"1","r(log mid, log any), respondents",0.340999583353632
+"1","share of main respondents whose nearest reserve (any, fc) is a middle-quartile one",0.113548883756736
+"2","Wald F, equal b4 across the five regions",10.9816855952964
+"2","Wald df1",4
+"2","Wald df2",333
+"2","Wald p",2.2381701596039e-08
+"2","Quebec French respondents",3208
+"2","Quebec French respondents in Montreal ridings",1358
+"2","Quebec French ridings",78
+"2","Quebec English respondents",670
+"2","Quebec English respondents in Montreal ridings",523
+"2","Quebec English ridings",68
+"2","share of Quebec French respondents in Montreal ridings",0.423316708229426
+"2","share of Quebec English respondents in Montreal ridings",0.780597014925373
+"3","distinct nearest Q4 communities, 334 main ridings",86
+"3","distinct nearest Q1 communities, 90 West ridings",30
+"3","distinct nearest Q4 communities, 90 West ridings",33
+"3","distinct nearest Q1 communities, 334 main ridings",48
+"3","ridings where v2 nearest (any) is Q4: fc-based nearest Q4 has the same name",184
+"3","ridings where v2 nearest (any) is Q4",188
+"3","main ridings whose nearest-Q4 identity is uncertain (margin < 2 x shift)",25
+"3","main respondents in those ridings",817
+"3","West ridings whose nearest-Q1 identity is uncertain (margin < 2 x shift)",8
+"3","West respondents in those ridings",266
+"4","national Q4 bin 0-25: respondents",3094
+"4","national Q4 bin 0-25: ridings",71
+"4","national Q4 bin 25-50: respondents",2418
+"4","national Q4 bin 25-50: ridings",67
+"4","national Q4 bin 50-100: respondents",5967
+"4","national Q4 bin 50-100: ridings",141
+"4","national Q4 bin 100+: respondents",1511
+"4","national Q4 bin 100+: ridings",55
+"4","national Q1 bin 0-25: respondents",212
+"4","national Q1 bin 0-25: ridings",8
+"4","national Q1 bin 25-50: respondents",614
+"4","national Q1 bin 25-50: ridings",17
+"4","national Q1 bin 50-100: respondents",2272
+"4","national Q1 bin 50-100: ridings",56
+"4","national Q1 bin 100+: respondents",9892
+"4","national Q1 bin 100+: ridings",253
+"4","West Q4 bin 0-25: respondents",1765
+"4","West Q4 bin 0-25: ridings",40
+"4","West Q4 bin 25-50: respondents",837
+"4","West Q4 bin 25-50: ridings",23
+"4","West Q4 bin 50-100: respondents",236
+"4","West Q4 bin 50-100: ridings",8
+"4","West Q4 bin 100+: respondents",417
+"4","West Q4 bin 100+: ridings",19
+"4","West Q1 bin 0-25: respondents",180
+"4","West Q1 bin 0-25: ridings",7
+"4","West Q1 bin 25-50: respondents",576
+"4","West Q1 bin 25-50: ridings",15
+"4","West Q1 bin 50-100: respondents",1724
+"4","West Q1 bin 50-100: ridings",40
+"4","West Q1 bin 100+: respondents",775
+"4","West Q1 bin 100+: ridings",28
+"5","SD of log Q1 distance, respondents, province 46",0.166260605002633
+"5","SD of log Q1 distance, ridings, province 46",0.2087735728364
+"5","median km to nearest Q1, respondents, province 46",76.0056542296404
+"5","SD of log Q1 distance, respondents, province 47",0.597491223982683
+"5","SD of log Q1 distance, ridings, province 47",0.771011540378944
+"5","median km to nearest Q1, respondents, province 47",84.3636694391019
+"5","SD of log Q1 distance, respondents, province 48",0.497898500355064
+"5","SD of log Q1 distance, ridings, province 48",0.564074864771591
+"5","median km to nearest Q1, respondents, province 48",57.4056861322109
+"5","SD of log Q1 distance, respondents, province 59",0.686031138086575
+"5","SD of log Q1 distance, ridings, province 59",0.695091028266502
+"5","median km to nearest Q1, respondents, province 59",63.1445748227377
+"5","Manitoba respondents",481
+"5","Manitoba ridings",14
+"6","row 2 model-based SE of b4 (as in t2)",0.0051017490008408
+"6","row 2 model-based SE of b1 (as in t2)",0.0112867045079911
+"6","national: residual variance / riding-intercept variance",42.1093437892578
+"6","national: mean respondents per riding",38.8922155688623
+"6","national: median respondents per riding",36.5
+"6","national: theta (share of the riding mean removed), median",0.300699084169485
+"6","national: theta min",0.0443590176594124
+"6","national: theta max",0.563599048339436
+"6","share of main respondents in the 34 Montreal ridings",0.144803695150115
+"6","share of total random-intercept weight on the 34 Montreal ridings",0.122657470228646
+"6","mean respondents per Montreal riding",55.3235294117647
+"7","French b4 (row 13): p",1.70283373011441e-06
+"7","French b4 (row 13): Holm p",5.10850119034323e-06
+"7","urban slope of b4 (row 14): p",0.0184302792221973
+"7","urban slope of b4 (row 14): Holm p",0.0368605584443945
+"7","Western b4 (M2): p",0.0194643402505788
+"7","Western b4 (M2): Holm p",0.0368605584443945
+"8","MDE (80% power, two-sided .05) for b4 (M1), per log unit",0.0216371792724364
+"8","SE of b4 (M1)",0.00770056964434673
+"8","MDE for b1 (M2, West), per log unit",0.0301847474928719
+"8","SE of b1 (M2)",0.0106559829629417
+"8","log Q4 distance, nearest riding",1.18177353558672
+"8","log Q4 distance, farthest riding",6.07043077862373
+"8","km to Q4, nearest riding",2.26015107257876
+"8","km to Q4, farthest riding",431.867111315092
+"8","band (.027) x log range: predicted difference nearest vs farthest riding",0.131993745561999
+"8","MDE b4 x log range",0.105776753169086
+"8","band x interquartile range of log Q4 (respondents)",0.0300294312651041
+"8","West log Q1 distance, nearest riding",2.41554899547272
+"8","West log Q1 distance, farthest riding",5.81905651857825
+"8","West km to Q1, nearest riding",10.1959151774046
+"8","West km to Q1, farthest riding",335.654276689716
+"8","MDE b1 x West log range",0.10273401517503
+"8","West b1 90% CI, lower",-0.0109362740707289
+"8","West b1 90% CI, upper",0.0244875235977317
+"8","West b1 90% CI inside +-.027 (1 = yes)",1

@@ -449,6 +449,267 @@ Row 13, French respondents (M1) b4, (a) without Montreal : sign -1 (main -1 ); p
 Row 13, French respondents (M1) b4, (b) scenario A : sign -1 (main -1 ); p < .05: FALSE (main TRUE ); CHANGES sign or significance | rule: inconclusive (main: H1a supported )
 Western b4 (M2) b4, (b) scenario A : sign 1 (main 1 ); p < .05: TRUE (main TRUE ); KEEPS sign and significance | rule: neither (opposite to H1a) (main: neither (opposite to H1a) )
 His conclusion rule (2026-12-15): French b4 keeps its sign and significance under both checks: FALSE 
+
+========== Checks added after the hostile review (2026-12-15) ==========
+ item                                                                spec                              term       b     se        p    lo95    hi95    lo90    hi90     N ridings    cluster clusters                      rule
+    1           Row 4 (national): + log distance to nearest reserve (any)                                b4 -0.0225 0.0089 1.17e-02 -0.0400 -0.0051 -0.0372 -0.0079 12990     334     riding      334             H1a supported
+    1           Row 4 (national): + log distance to nearest reserve (any)                                b1 -0.0019 0.0086 8.28e-01 -0.0188  0.0151 -0.0161  0.0123 12990     334     riding      334              inconclusive
+    1           Row 4 (national): + log distance to nearest reserve (any)             nearest reserve (any)  0.0186 0.0072 9.99e-03  0.0045  0.0328  0.0068  0.0305 12990     334     riding      334                      <NA>
+    1               Row 4 (West): + log distance to nearest reserve (any)                                b4  0.0296 0.0120 1.55e-02  0.0058  0.0533  0.0097  0.0495  3255      90     riding       90 neither (opposite to H1a)
+    1               Row 4 (West): + log distance to nearest reserve (any)                                b1  0.0112 0.0123 3.65e-01 -0.0132  0.0356 -0.0092  0.0316  3255      90     riding       90              inconclusive
+    1               Row 4 (West): + log distance to nearest reserve (any)             nearest reserve (any) -0.0121 0.0144 4.02e-01 -0.0407  0.0165 -0.0361  0.0118  3255      90     riding       90                      <NA>
+    1 Placebo (a): M1 + log distance to nearest middle-quartile community                                b4 -0.0100 0.0079 2.10e-01 -0.0256  0.0056 -0.0231  0.0031 12990     334     riding      334              H3 supported
+    1 Placebo (a): M1 + log distance to nearest middle-quartile community           middle quartile (Q2-Q3) -0.0042 0.0060 4.84e-01 -0.0159  0.0076 -0.0140  0.0057 12990     334     riding      334                      <NA>
+    1                         Placebo (a): middle quartile in place of Q4           middle quartile (Q2-Q3) -0.0072 0.0058 2.14e-01 -0.0185  0.0042 -0.0166  0.0023 12990     334     riding      334                      <NA>
+    1                          Placebo (b): M1 with all distances from fc                                b4 -0.0106 0.0077 1.72e-01 -0.0257  0.0046 -0.0233  0.0022 12990     334     riding      334              H3 supported
+    1                              Placebo (b): M1 (fc) + middle quartile                                b4 -0.0099 0.0080 2.17e-01 -0.0257  0.0058 -0.0231  0.0033 12990     334     riding      334              H3 supported
+    1                              Placebo (b): M1 (fc) + middle quartile           middle quartile (Q2-Q3) -0.0039 0.0061 5.21e-01 -0.0159  0.0080 -0.0139  0.0061 12990     334     riding      334                      <NA>
+    1                    Placebo (b): middle quartile in place of Q4 (fc)           middle quartile (Q2-Q3) -0.0071 0.0058 2.18e-01 -0.0184  0.0042 -0.0166  0.0024 12990     334     riding      334                      <NA>
+    2                               b4 by region (one model, province FE)                      b4, Atlantic -0.0145 0.0150 3.32e-01 -0.0439  0.0149 -0.0392  0.0102 12990     334     riding      334                      <NA>
+    2                               b4 by region (one model, province FE)                        b4, Quebec -0.0410 0.0068 4.33e-09 -0.0543 -0.0276 -0.0522 -0.0298 12990     334     riding      334                      <NA>
+    2                               b4 by region (one model, province FE)                       b4, Ontario -0.0032 0.0110 7.69e-01 -0.0248  0.0183 -0.0213  0.0149 12990     334     riding      334                      <NA>
+    2                               b4 by region (one model, province FE)                      b4, Prairies  0.0144 0.0104 1.65e-01 -0.0060  0.0349 -0.0027  0.0316 12990     334     riding      334                      <NA>
+    2                               b4 by region (one model, province FE)                            b4, BC  0.0329 0.0096 6.47e-04  0.0141  0.0517  0.0171  0.0487 12990     334     riding      334                      <NA>
+    2                                  Leave one province out: without 10                                b4 -0.0106 0.0077 1.72e-01 -0.0258  0.0046 -0.0233  0.0022 12868     328     riding      328              H3 supported
+    2                                  Leave one province out: without 11                                b4 -0.0105 0.0077 1.74e-01 -0.0257  0.0047 -0.0233  0.0022 12950     330     riding      330              H3 supported
+    2                                  Leave one province out: without 12                                b4 -0.0106 0.0079 1.82e-01 -0.0261  0.0050 -0.0236  0.0025 12650     323     riding      323              H3 supported
+    2                                  Leave one province out: without 13                                b4 -0.0108 0.0078 1.68e-01 -0.0261  0.0046 -0.0236  0.0021 12727     324     riding      324              H3 supported
+    2                                  Leave one province out: without 24                                b4  0.0119 0.0061 5.22e-02 -0.0001  0.0240  0.0018  0.0220  9112     256     riding      256              H3 supported
+    2                                  Leave one province out: without 35                                b4 -0.0162 0.0086 6.03e-02 -0.0331  0.0007 -0.0304 -0.0020  8379     213     riding      213              inconclusive
+    2                                  Leave one province out: without 46                                b4 -0.0106 0.0077 1.69e-01 -0.0258  0.0045 -0.0234  0.0021 12509     320     riding      320              H3 supported
+    2                                  Leave one province out: without 47                                b4 -0.0097 0.0080 2.25e-01 -0.0253  0.0060 -0.0228  0.0035 12731     320     riding      320              H3 supported
+    2                                  Leave one province out: without 48                                b4 -0.0166 0.0078 3.48e-02 -0.0321 -0.0012 -0.0296 -0.0037 11409     300     riding      300             H1a supported
+    2                                  Leave one province out: without 59                                b4 -0.0185 0.0077 1.66e-02 -0.0336 -0.0034 -0.0311 -0.0058 11575     292     riding      292             H1a supported
+    2                                     Quebec only, French respondents                                b4 -0.0364 0.0072 2.95e-06 -0.0508 -0.0220 -0.0484 -0.0244  3208      78     riding       78             H1a supported
+    2                                     Quebec only, French respondents                                b1  0.0036 0.0150 8.13e-01 -0.0263  0.0335 -0.0214  0.0286  3208      78     riding       78              inconclusive
+    2                                    Quebec only, English respondents                                b4 -0.0518 0.0244 3.76e-02 -0.1006 -0.0031 -0.0926 -0.0111   670      68     riding       68             H1a supported
+    2                                    Quebec only, English respondents                                b1 -0.0959 0.0310 2.89e-03 -0.1578 -0.0340 -0.1476 -0.0442   670      68     riding       68              H2 supported
+    2                                         Quebec only, both languages                                b4 -0.0406 0.0069 8.48e-08 -0.0543 -0.0269 -0.0520 -0.0292  3878      78     riding       78             H1a supported
+    2                              Quebec only, pooled: French x distance French - English difference in b4  0.0103 0.0281 7.16e-01 -0.0457  0.0662 -0.0365  0.0570  3878      78     riding       78                      <NA>
+    3                     Between ridings, national, weighted by riding n                                b4 -0.0118 0.0076 1.19e-01 -0.0267  0.0031 -0.0243  0.0007   334     334 none (HC1)       NA              H3 supported
+    3                     Between ridings, national, weighted by riding n                                b1  0.0018 0.0078 8.20e-01 -0.0135  0.0170 -0.0110  0.0146   334     334 none (HC1)       NA              inconclusive
+    3                               Between ridings, national, unweighted                                b4  0.0012 0.0057 8.27e-01 -0.0099  0.0124 -0.0081  0.0106   334     334 none (HC1)       NA              H3 supported
+    3                         Between ridings, West, weighted by riding n                                b1  0.0123 0.0104 2.42e-01 -0.0085  0.0331 -0.0051  0.0297    90      90 none (HC1)       NA              inconclusive
+    3                         Between ridings, West, weighted by riding n                                b4  0.0130 0.0126 3.07e-01 -0.0121  0.0381 -0.0080  0.0340    90      90 none (HC1)       NA              inconclusive
+    3                                   Between ridings, West, unweighted                                b1  0.0079 0.0096 4.13e-01 -0.0112  0.0269 -0.0080  0.0238    90      90 none (HC1)       NA              inconclusive
+    3                           M1, SEs clustered by nearest Q4 community                                b4 -0.0106 0.0118 3.73e-01 -0.0341  0.0129 -0.0303  0.0091 12990     334        id4       86              inconclusive
+    3                    M2 (West), SEs clustered by nearest Q1 community                                b1  0.0068 0.0140 6.32e-01 -0.0218  0.0354 -0.0170  0.0305  3255      90        id1       30              inconclusive
+    3                    M2 (West), SEs clustered by nearest Q1 community                      b4 (Western)  0.0229 0.0072 3.57e-03  0.0081  0.0376  0.0106  0.0351  3255      90        id1       30                      <NA>
+    3                    M2 (West), SEs clustered by nearest Q4 community                      b4 (Western)  0.0229 0.0079 7.02e-03  0.0067  0.0390  0.0094  0.0363  3255      90        id4       33                      <NA>
+    4                                    M1 (national), distances in bins              Q4 0-25 km (vs 100+)  0.0011 0.0186 9.52e-01 -0.0354  0.0377 -0.0295  0.0318 12990     334     riding      334                      <NA>
+    4                                    M1 (national), distances in bins             Q4 25-50 km (vs 100+) -0.0034 0.0147 8.19e-01 -0.0323  0.0255 -0.0276  0.0209 12990     334     riding      334                      <NA>
+    4                                    M1 (national), distances in bins            Q4 50-100 km (vs 100+) -0.0314 0.0139 2.46e-02 -0.0588 -0.0040 -0.0543 -0.0085 12990     334     riding      334                      <NA>
+    4                                    M1 (national), distances in bins              Q1 0-25 km (vs 100+) -0.0156 0.0266 5.58e-01 -0.0679  0.0367 -0.0594  0.0283 12990     334     riding      334                      <NA>
+    4                                    M1 (national), distances in bins             Q1 25-50 km (vs 100+) -0.0099 0.0198 6.17e-01 -0.0489  0.0290 -0.0426  0.0228 12990     334     riding      334                      <NA>
+    4                                    M1 (national), distances in bins            Q1 50-100 km (vs 100+) -0.0224 0.0138 1.05e-01 -0.0495  0.0047 -0.0451  0.0004 12990     334     riding      334                      <NA>
+    4                                        M2 (West), distances in bins              Q4 0-25 km (vs 100+) -0.0638 0.0269 2.01e-02 -0.1173 -0.0103 -0.1085 -0.0190  3255      90     riding       90                      <NA>
+    4                                        M2 (West), distances in bins             Q4 25-50 km (vs 100+) -0.0124 0.0205 5.45e-01 -0.0531  0.0282 -0.0464  0.0216  3255      90     riding       90                      <NA>
+    4                                        M2 (West), distances in bins            Q4 50-100 km (vs 100+) -0.0066 0.0269 8.06e-01 -0.0601  0.0468 -0.0513  0.0381  3255      90     riding       90                      <NA>
+    4                                        M2 (West), distances in bins              Q1 0-25 km (vs 100+) -0.0050 0.0234 8.31e-01 -0.0515  0.0415 -0.0439  0.0339  3255      90     riding       90                      <NA>
+    4                                        M2 (West), distances in bins             Q1 25-50 km (vs 100+)  0.0042 0.0204 8.39e-01 -0.0364  0.0447 -0.0298  0.0381  3255      90     riding       90                      <NA>
+    4                                        M2 (West), distances in bins            Q1 50-100 km (vs 100+)  0.0090 0.0188 6.33e-01 -0.0284  0.0464 -0.0223  0.0403  3255      90     riding       90                      <NA>
+    5                                   M2 with Manitoba (MB, SK, AB, BC)                                b1  0.0065 0.0104 5.37e-01 -0.0142  0.0272 -0.0109  0.0238  3736     104     riding      104              inconclusive
+    5                                   M2 with Manitoba (MB, SK, AB, BC)                      b4 (Western)  0.0207 0.0091 2.49e-02  0.0027  0.0388  0.0056  0.0358  3736     104     riding      104                      <NA>
+    6                    Row 2, multilevel, cluster-robust SEs (national)                                b4 -0.0016 0.0062 7.99e-01 -0.0138  0.0106 -0.0118  0.0087 12990     334     riding      334              H3 supported
+    6                    Row 2, multilevel, cluster-robust SEs (national)                                b1  0.0004 0.0073 9.57e-01 -0.0140  0.0147 -0.0116  0.0124 12990     334     riding      334              inconclusive
+    6                        Row 2, multilevel, cluster-robust SEs (West)                                b1  0.0062 0.0104 5.51e-01 -0.0144  0.0268 -0.0110  0.0234  3255      90     riding       90              inconclusive
+    6                        Row 2, multilevel, cluster-robust SEs (West)                      b4 (Western)  0.0233 0.0093 1.36e-02  0.0049  0.0418  0.0079  0.0388  3255      90     riding       90                      <NA>
+    3 Between ridings, national, random-intercept weights 1/(s2u + s2e/n)                                b4 -0.0040 0.0061 5.17e-01 -0.0160  0.0081 -0.0140  0.0061   334     334 none (HC1)       NA              H3 supported
+                                                                                   note
+                                                                                       
+                                                                                       
+                                                                                       
+                                                                                       
+                                                                                       
+                                                                                       
+                                           q4, q1 from the model centroids; mid from fc
+                                           q4, q1 from the model centroids; mid from fc
+                                               q1 from the model centroids; mid from fc
+                                              all distances from fc (reference for (b))
+                                                                  all distances from fc
+                                                                  all distances from fc
+                                                                  all distances from fc
+                                                            respondents 765; ridings 31
+                                                           respondents 3878; ridings 78
+                                                          respondents 4611; ridings 121
+                                                           respondents 2321; ridings 62
+                                                           respondents 1415; ridings 42
+                                                 province dropped: 10 (122 respondents)
+                                                  province dropped: 11 (40 respondents)
+                                                 province dropped: 12 (340 respondents)
+                                                 province dropped: 13 (263 respondents)
+                                                province dropped: 24 (3878 respondents)
+                                                province dropped: 35 (4611 respondents)
+                                                 province dropped: 46 (481 respondents)
+                                                 province dropped: 47 (259 respondents)
+                                                province dropped: 48 (1581 respondents)
+                                                province dropped: 59 (1415 respondents)
+                                                      Montreal-riding respondents: 1358
+                                                                                       
+                                                       Montreal-riding respondents: 523
+                                                                                       
+                                                                                       
+                                    both distances interacted with French; controls not
+                                                             units are ridings; HC1 SEs
+                                                             units are ridings; HC1 SEs
+                                                             units are ridings; HC1 SEs
+                                                             units are ridings; HC1 SEs
+                                                             units are ridings; HC1 SEs
+                                                             units are ridings; HC1 SEs
+                                                                           clusters: 86
+                                                                           clusters: 30
+                                                                           clusters: 30
+                                                                           clusters: 33
+                                                           respondents 3094; ridings 71
+                                                           respondents 2418; ridings 67
+                                                          respondents 5967; ridings 141
+                                                             respondents 212; ridings 8
+                                                            respondents 614; ridings 17
+                                                           respondents 2272; ridings 56
+                                                           respondents 1765; ridings 40
+                                                            respondents 837; ridings 23
+                                                             respondents 236; ridings 8
+                                                             respondents 180; ridings 7
+                                                            respondents 576; ridings 15
+                                                           respondents 1724; ridings 40
+                                                                                       
+                                                                                       
+ lme4::lmer REML estimates; CR1 by riding via quasi-demeaning; t(ridings - 1) intervals
+ lme4::lmer REML estimates; CR1 by riding via quasi-demeaning; t(ridings - 1) intervals
+ lme4::lmer REML estimates; CR1 by riding via quasi-demeaning; t(ridings - 1) intervals
+ lme4::lmer REML estimates; CR1 by riding via quasi-demeaning; t(ridings - 1) intervals
+                                                             units are ridings; HC1 SEs
+ item                                                                                         quantity       value
+    0                                                                               communities scored  6.2600e+02
+    0                                                                                   communities Q4  1.7500e+02
+    0                                                                       communities middle (Q2-Q3)  2.8400e+02
+    0                                                                                   communities Q1  1.6700e+02
+    0 main ridings where fc and model centroids differ by > .5 km on any of the three stored distances  1.0000e+02
+    0                     main ridings where the fc-based Q4 distance is within .5 km of the model one  2.5100e+02
+    0                                                                                     main ridings  3.3400e+02
+    1                                share of main respondents whose nearest reserve (any) is a Q4 one  6.0062e-01
+    1                                         main respondents whose nearest reserve (any) is a Q4 one  7.8020e+03
+    1                                             main ridings whose nearest reserve (any) is a Q4 one  1.8800e+02
+    1                                share of West respondents whose nearest reserve (any) is a Q4 one  5.5853e-01
+    1                                share of West respondents whose nearest reserve (any) is a Q1 one  6.5438e-02
+    1                                                                  r(log any, log Q4), respondents  7.3161e-01
+    1                                                                  r(log any, log Q1), respondents  3.9316e-01
+    1                                                                   r(log Q4, log Q1), respondents  2.0136e-01
+    1                                                                      r(log any, log Q4), ridings  7.3306e-01
+    1                                         VIF among the three log distances only (respondents): q4  2.1933e+00
+    1                                         VIF among the three log distances only (respondents): q1  1.2057e+00
+    1                                       VIF among the three log distances only (respondents): near  2.4891e+00
+    1                                 VIF in the full row 4 design (controls and province dummies): q4  3.0280e+00
+    1                                 VIF in the full row 4 design (controls and province dummies): q1  5.0495e+00
+    1                               VIF in the full row 4 design (controls and province dummies): near  3.4104e+00
+    1                                                                  r(log mid, log Q4), respondents  4.0690e-01
+    1                                                                 r(log mid, log any), respondents  3.4100e-01
+    1               share of main respondents whose nearest reserve (any, fc) is a middle-quartile one  1.1355e-01
+    2                                                         Wald F, equal b4 across the five regions  1.0982e+01
+    2                                                                                         Wald df1  4.0000e+00
+    2                                                                                         Wald df2  3.3300e+02
+    2                                                                                           Wald p  2.2382e-08
+    2                                                                        Quebec French respondents  3.2080e+03
+    2                                                    Quebec French respondents in Montreal ridings  1.3580e+03
+    2                                                                            Quebec French ridings  7.8000e+01
+    2                                                                       Quebec English respondents  6.7000e+02
+    2                                                   Quebec English respondents in Montreal ridings  5.2300e+02
+    2                                                                           Quebec English ridings  6.8000e+01
+    2                                           share of Quebec French respondents in Montreal ridings  4.2332e-01
+    2                                          share of Quebec English respondents in Montreal ridings  7.8060e-01
+    3                                                distinct nearest Q4 communities, 334 main ridings  8.6000e+01
+    3                                                 distinct nearest Q1 communities, 90 West ridings  3.0000e+01
+    3                                                 distinct nearest Q4 communities, 90 West ridings  3.3000e+01
+    3                                                distinct nearest Q1 communities, 334 main ridings  4.8000e+01
+    3                      ridings where v2 nearest (any) is Q4: fc-based nearest Q4 has the same name  1.8400e+02
+    3                                                             ridings where v2 nearest (any) is Q4  1.8800e+02
+    3                         main ridings whose nearest-Q4 identity is uncertain (margin < 2 x shift)  2.5000e+01
+    3                                                                main respondents in those ridings  8.1700e+02
+    3                         West ridings whose nearest-Q1 identity is uncertain (margin < 2 x shift)  8.0000e+00
+    3                                                                West respondents in those ridings  2.6600e+02
+    4                                                                national Q4 bin 0-25: respondents  3.0940e+03
+    4                                                                    national Q4 bin 0-25: ridings  7.1000e+01
+    4                                                               national Q4 bin 25-50: respondents  2.4180e+03
+    4                                                                   national Q4 bin 25-50: ridings  6.7000e+01
+    4                                                              national Q4 bin 50-100: respondents  5.9670e+03
+    4                                                                  national Q4 bin 50-100: ridings  1.4100e+02
+    4                                                                national Q4 bin 100+: respondents  1.5110e+03
+    4                                                                    national Q4 bin 100+: ridings  5.5000e+01
+    4                                                                national Q1 bin 0-25: respondents  2.1200e+02
+    4                                                                    national Q1 bin 0-25: ridings  8.0000e+00
+    4                                                               national Q1 bin 25-50: respondents  6.1400e+02
+    4                                                                   national Q1 bin 25-50: ridings  1.7000e+01
+    4                                                              national Q1 bin 50-100: respondents  2.2720e+03
+    4                                                                  national Q1 bin 50-100: ridings  5.6000e+01
+    4                                                                national Q1 bin 100+: respondents  9.8920e+03
+    4                                                                    national Q1 bin 100+: ridings  2.5300e+02
+    4                                                                    West Q4 bin 0-25: respondents  1.7650e+03
+    4                                                                        West Q4 bin 0-25: ridings  4.0000e+01
+    4                                                                   West Q4 bin 25-50: respondents  8.3700e+02
+    4                                                                       West Q4 bin 25-50: ridings  2.3000e+01
+    4                                                                  West Q4 bin 50-100: respondents  2.3600e+02
+    4                                                                      West Q4 bin 50-100: ridings  8.0000e+00
+    4                                                                    West Q4 bin 100+: respondents  4.1700e+02
+    4                                                                        West Q4 bin 100+: ridings  1.9000e+01
+    4                                                                    West Q1 bin 0-25: respondents  1.8000e+02
+    4                                                                        West Q1 bin 0-25: ridings  7.0000e+00
+    4                                                                   West Q1 bin 25-50: respondents  5.7600e+02
+    4                                                                       West Q1 bin 25-50: ridings  1.5000e+01
+    4                                                                  West Q1 bin 50-100: respondents  1.7240e+03
+    4                                                                      West Q1 bin 50-100: ridings  4.0000e+01
+    4                                                                    West Q1 bin 100+: respondents  7.7500e+02
+    4                                                                        West Q1 bin 100+: ridings  2.8000e+01
+    5                                                  SD of log Q1 distance, respondents, province 46  1.6626e-01
+    5                                                      SD of log Q1 distance, ridings, province 46  2.0877e-01
+    5                                                median km to nearest Q1, respondents, province 46  7.6006e+01
+    5                                                  SD of log Q1 distance, respondents, province 47  5.9749e-01
+    5                                                      SD of log Q1 distance, ridings, province 47  7.7101e-01
+    5                                                median km to nearest Q1, respondents, province 47  8.4364e+01
+    5                                                  SD of log Q1 distance, respondents, province 48  4.9790e-01
+    5                                                      SD of log Q1 distance, ridings, province 48  5.6407e-01
+    5                                                median km to nearest Q1, respondents, province 48  5.7406e+01
+    5                                                  SD of log Q1 distance, respondents, province 59  6.8603e-01
+    5                                                      SD of log Q1 distance, ridings, province 59  6.9509e-01
+    5                                                median km to nearest Q1, respondents, province 59  6.3145e+01
+    5                                                                             Manitoba respondents  4.8100e+02
+    5                                                                                 Manitoba ridings  1.4000e+01
+    6                                                            row 2 model-based SE of b4 (as in t2)  5.1017e-03
+    6                                                            row 2 model-based SE of b1 (as in t2)  1.1287e-02
+    6                                          national: residual variance / riding-intercept variance  4.2109e+01
+    6                                                            national: mean respondents per riding  3.8892e+01
+    6                                                          national: median respondents per riding  3.6500e+01
+    6                                       national: theta (share of the riding mean removed), median  3.0070e-01
+    6                                                                              national: theta min  4.4359e-02
+    6                                                                              national: theta max  5.6360e-01
+    6                                             share of main respondents in the 34 Montreal ridings  1.4480e-01
+    6                                share of total random-intercept weight on the 34 Montreal ridings  1.2266e-01
+    6                                                             mean respondents per Montreal riding  5.5324e+01
+    7                                                                            French b4 (row 13): p  1.7028e-06
+    7                                                                       French b4 (row 13): Holm p  5.1085e-06
+    7                                                                    urban slope of b4 (row 14): p  1.8430e-02
+    7                                                               urban slope of b4 (row 14): Holm p  3.6861e-02
+    7                                                                               Western b4 (M2): p  1.9464e-02
+    7                                                                          Western b4 (M2): Holm p  3.6861e-02
+    8                                         MDE (80% power, two-sided .05) for b4 (M1), per log unit  2.1637e-02
+    8                                                                                    SE of b4 (M1)  7.7006e-03
+    8                                                              MDE for b1 (M2, West), per log unit  3.0185e-02
+    8                                                                                    SE of b1 (M2)  1.0656e-02
+    8                                                                  log Q4 distance, nearest riding  1.1818e+00
+    8                                                                 log Q4 distance, farthest riding  6.0704e+00
+    8                                                                         km to Q4, nearest riding  2.2602e+00
+    8                                                                        km to Q4, farthest riding  4.3187e+02
+    8                         band (.027) x log range: predicted difference nearest vs farthest riding  1.3199e-01
+    8                                                                               MDE b4 x log range  1.0578e-01
+    8                                               band x interquartile range of log Q4 (respondents)  3.0029e-02
+    8                                                             West log Q1 distance, nearest riding  2.4155e+00
+    8                                                            West log Q1 distance, farthest riding  5.8191e+00
+    8                                                                    West km to Q1, nearest riding  1.0196e+01
+    8                                                                   West km to Q1, farthest riding  3.3565e+02
+    8                                                                          MDE b1 x West log range  1.0273e-01
+    8                                                                            West b1 90% CI, lower -1.0936e-02
+    8                                                                            West b1 90% CI, upper  2.4488e-02
+    8                                                           West b1 90% CI inside +-.027 (1 = yes)  1.0000e+00
+Self-checks passed: row 4 refit = t04 row 4; the region model's two parametrisations fit identically and the Wald F matches by hand; reserve-clustered fits have M1's and M2's coefficients; the West code without Manitoba = M2; quasi-demeaning reproduces lmer's fixed effects.
 wrote u13_main_coefficients 
 wrote u14_robustness_coefficients 
 wrote u15_predicted_privilege 

@@ -3,7 +3,7 @@
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
 # Inputs: the same as stations/scratch/17_univariate.R (data-clean/analysis_dataset.rds, data-clean/proximity_fed_v2.csv,
 # data-clean/reserves_expanded.rds, the FED and CMA shapefiles). Read-only on data/ and data-clean/.
-# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
+# Writes: stations/tables/ (CSV + Markdown + LaTeX; t05_row14_conditions.csv: row 14 under scenario A and without Montreal; t06_patterns_conditions.csv: row 13 and the Western b4 under the same checks; t07_review_checks.csv and t07_review_quantities.csv: the checks added after the hostile review of station 8) and stations/figures/u13-u15, plus u16-u21 via stations/05b_figures.R (PDF + PNG).
 .libPaths(c('/home/ral/R/library', .libPaths()))
 suppressMessages({library(dplyr); library(tidyr); library(haven); library(sf); library(ggplot2); library(fixest)})
 stopifnot(requireNamespace("lme4", quietly = TRUE))          # row 2 only, called as lme4:: (not attached)
@@ -422,6 +422,252 @@ local({
   fr <- ptab %>% filter(pattern == "Row 13, French respondents (M1)", term == "b4")
   cat("His conclusion rule (2026-12-15): French b4 keeps its sign and significance under both checks:",
       all(sign(fr$b) == sign(fr$b[fr$run == "Main"]) & (fr$p < .05) == (fr$p[fr$run == "Main"] < .05)), "\n")
+})
+
+# Checks added after the hostile review (station 8, 2026-12-15): fixes 1, 11, 16, 17, 18, 20, 26 and 10 of
+# stations/08_review_and_journal.md §3. Reporting only: no verdict, main model or earlier table changes. Everything is
+# computed inside local(), with fit(), feols and row_of() only (no add()/both()/ml_row(), which write to rob), and with
+# no random draws. Writes t07_review_checks.csv (coefficients) and t07_review_quantities.csv (every other number).
+# New distances (middle quartile, and the nearest-reserve identities used for clustering) come from the Elections Canada
+# centroids fc, as d_tr does: the StatCan centroids behind q4, q1 and near are not on this machine (notes/centroids_check.md).
+hr("Checks added after the hostile review (2026-12-15)")
+local({
+  CK <- list(); QY <- list()
+  ck <- function(item, spec, m, data, term, label, note = "", cl = "riding") {
+    r <- row_of(m, data, term, label); r$item <- item; r$spec <- spec; r$note <- note; r$cluster <- cl
+    r$clusters <- if (cl == "riding") r$ridings else NA; CK[[length(CK) + 1]] <<- r; r }
+  qy <- function(item, quantity, value) QY[[length(QY) + 1]] <<- data.frame(item = item, quantity = quantity, value = as.numeric(value))
+  vif3 <- function(X) sapply(colnames(X), function(v) { y <- X[, v]; o <- X[, setdiff(colnames(X), v), drop = FALSE]
+    1 / (1 - summary(lm(y ~ o))$r.squared) })
+
+  # ---- reserve classes (02d: quartiles of the scored communities) and the new fc-based distances ----
+  cw <- res$CWB; t4 <- unname(quantile(cw, .75, na.rm = TRUE)); t1 <- unname(quantile(cw, .25, na.rm = TRUE))
+  stopifnot(t4 == 65, t1 == 50)                                         # the thresholds 04b states
+  i4 <- which(!is.na(cw) & cw >= t4); i1 <- which(!is.na(cw) & cw <= t1); im <- which(!is.na(cw) & cw > t1 & cw < t4)
+  stopifnot(length(i4) + length(i1) + length(im) == sum(!is.na(cw)))
+  near_k <- function(idx) list(km = apply(D[, idx, drop = FALSE], 1, min), id = idx[apply(D[, idx, drop = FALSE], 1, which.min)],
+    margin = apply(D[, idx, drop = FALSE], 1, function(x) diff(sort(x)[1:2])))
+  n4 <- near_k(i4); n1 <- near_k(i1); nm <- near_k(im); na_ <- near_k(seq_len(ncol(D)))
+  gx <- data.frame(feduid = fc$FEDUID, mid = L(nm$km), km_mid = nm$km, q4_fc = L(n4$km), q1_fc = L(n1$km), near_fc = L(na_$km),
+                   id4 = n4$id, id1 = n1$id, mar4 = n4$margin, mar1 = n1$margin,
+                   km_any = v2$dist_nearest_reserve_km, any_cwb = v2$nearest_reserve_cwb, any_name = v2$nearest_reserve_name,
+                   gap4 = abs(n4$km - v2$dist_nearest_cwb_Q4_km), gap1 = abs(n1$km - v2$dist_nearest_cwb_Q1_km),
+                   gapa = abs(na_$km - v2$dist_nearest_reserve_km))
+  gx$shift <- pmax(gx$gap4, gx$gap1, gx$gapa)                           # lower bound on how far the two centroids lie apart
+  X <- main %>% left_join(gx, by = "feduid"); XW <- X %>% filter(prov %in% c(47, 48, 59))
+  stopifnot(nrow(X) == nrow(main), !anyNA(X$mid), all(X$priv3 == main$priv3))
+  rid <- X %>% distinct(feduid, .keep_all = TRUE); ridW <- XW %>% distinct(feduid, .keep_all = TRUE)
+  qy("0", "communities scored", sum(!is.na(cw))); qy("0", "communities Q4", length(i4)); qy("0", "communities middle (Q2-Q3)", length(im)); qy("0", "communities Q1", length(i1))
+  qy("0", "main ridings where fc and model centroids differ by > .5 km on any of the three stored distances", sum(rid$shift > .5))
+  qy("0", "main ridings where the fc-based Q4 distance is within .5 km of the model one", sum(rid$gap4 <= .5))
+  qy("0", "main ridings", nrow(rid))
+
+  # ---- Item 1 (fix 1, M1): the three-distance question ----
+  r4 <- fit("priv3", main, f_rhs(extra = "near")); r4w <- fit("priv3", west, f_rhs(extra = "near"))
+  rr <- rob %>% filter(row == 4, term == "b4"); rw <- rob %>% filter(row == 4, term == "b1")
+  stopifnot(isTRUE(all.equal(c(coef(r4)[["q4"]], se(r4)[["q4"]], pvalue(r4)[["q4"]]), c(rr$b, rr$se, rr$p))),
+            isTRUE(all.equal(c(coef(r4w)[["q1"]], se(r4w)[["q1"]]), c(rw$b, rw$se))))
+  ck("1", "Row 4 (national): + log distance to nearest reserve (any)", r4, main, "q4", "b4")
+  ck("1", "Row 4 (national): + log distance to nearest reserve (any)", r4, main, "q1", "b1")
+  ck("1", "Row 4 (national): + log distance to nearest reserve (any)", r4, main, "near", "nearest reserve (any)")
+  ck("1", "Row 4 (West): + log distance to nearest reserve (any)", r4w, west, "q4", "b4")
+  ck("1", "Row 4 (West): + log distance to nearest reserve (any)", r4w, west, "q1", "b1")
+  ck("1", "Row 4 (West): + log distance to nearest reserve (any)", r4w, west, "near", "nearest reserve (any)")
+  isq4 <- abs(X$km_any - X$km_q4) < 1e-9; stopifnot(all(isq4 == (X$any_cwb >= 65 & !is.na(X$any_cwb))))   # two ways, same answer
+  qy("1", "share of main respondents whose nearest reserve (any) is a Q4 one", mean(isq4))
+  qy("1", "main respondents whose nearest reserve (any) is a Q4 one", sum(isq4))
+  qy("1", "main ridings whose nearest reserve (any) is a Q4 one", sum(abs(rid$km_any - rid$km_q4) < 1e-9))
+  qy("1", "share of West respondents whose nearest reserve (any) is a Q4 one", mean(abs(XW$km_any - XW$km_q4) < 1e-9))
+  qy("1", "share of West respondents whose nearest reserve (any) is a Q1 one", mean(abs(XW$km_any - XW$km_q1) < 1e-9))
+  qy("1", "r(log any, log Q4), respondents", cor(X$near, X$q4)); qy("1", "r(log any, log Q1), respondents", cor(X$near, X$q1))
+  qy("1", "r(log Q4, log Q1), respondents", cor(X$q4, X$q1))
+  qy("1", "r(log any, log Q4), ridings", cor(rid$near, rid$q4))
+  v3 <- vif3(as.matrix(X[, c("q4", "q1", "near")]))
+  for (v in names(v3)) qy("1", paste0("VIF among the three log distances only (respondents): ", v), v3[[v]])
+  Xf <- model.matrix(~ q4 + q1 + near + age + female + educ + born_canada + urban + factor(prov), X)[, -1]
+  vf <- vif3(Xf)[c("q4", "q1", "near")]
+  for (v in names(vf)) qy("1", paste0("VIF in the full row 4 design (controls and province dummies): ", v), vf[[v]])
+  # placebo: nearest middle-quartile (Q2-Q3) community. (a) model q4/q1 + fc-based mid; (b) all three from fc
+  qy("1", "r(log mid, log Q4), respondents", cor(X$mid, X$q4)); qy("1", "r(log mid, log any), respondents", cor(X$mid, X$near))
+  qy("1", "share of main respondents whose nearest reserve (any, fc) is a middle-quartile one", mean(abs(X$km_mid - exp(X$near_fc) + 1) < 1e-6))
+  pa <- fit("priv3", X, f_rhs(extra = "mid")); pb <- fit("priv3", X, f_rhs(d4 = "mid"))
+  fa <- fit("priv3", X, f_rhs(d4 = "q4_fc", d1 = "q1_fc")); fb <- fit("priv3", X, f_rhs(d4 = "q4_fc", d1 = "q1_fc", extra = "mid"))
+  fcc <- fit("priv3", X, f_rhs(d4 = "mid", d1 = "q1_fc"))
+  ck("1", "Placebo (a): M1 + log distance to nearest middle-quartile community", pa, X, "q4", "b4", "q4, q1 from the model centroids; mid from fc")
+  ck("1", "Placebo (a): M1 + log distance to nearest middle-quartile community", pa, X, "mid", "middle quartile (Q2-Q3)", "q4, q1 from the model centroids; mid from fc")
+  ck("1", "Placebo (a): middle quartile in place of Q4", pb, X, "mid", "middle quartile (Q2-Q3)", "q1 from the model centroids; mid from fc")
+  ck("1", "Placebo (b): M1 with all distances from fc", fa, X, "q4_fc", "b4", "all distances from fc (reference for (b))")
+  ck("1", "Placebo (b): M1 (fc) + middle quartile", fb, X, "q4_fc", "b4", "all distances from fc")
+  ck("1", "Placebo (b): M1 (fc) + middle quartile", fb, X, "mid", "middle quartile (Q2-Q3)", "all distances from fc")
+  ck("1", "Placebo (b): middle quartile in place of Q4 (fc)", fcc, X, "mid", "middle quartile (Q2-Q3)", "all distances from fc")
+
+  # ---- Item 2 (fix 11, M4): one slope or several ----
+  X$region <- factor(ifelse(X$prov %in% 10:13, "Atlantic", ifelse(X$prov == 24, "Quebec", ifelse(X$prov == 35, "Ontario",
+                     ifelse(X$prov %in% 46:48, "Prairies", "BC")))), c("Atlantic", "Quebec", "Ontario", "Prairies", "BC"))
+  stopifnot(!anyNA(X$region))
+  rhs_c <- paste(c("q1", ctl), collapse = " + ")
+  mr <- feols(as.formula(paste("priv3 ~ i(region, q4) +", rhs_c, "| prov")), X, cluster = ~feduid)
+  md0 <- feols(as.formula(paste("priv3 ~ q4 + i(region, q4, ref = 'Ontario') +", rhs_c, "| prov")), X, cluster = ~feduid)
+  stopifnot(isTRUE(all.equal(fitted(mr), fitted(md0))), nobs(mr) == nrow(X))
+  for (rg in levels(X$region)) { tn <- paste0("region::", rg, ":q4"); stopifnot(tn %in% names(coef(mr)))
+    ck("2", "b4 by region (one model, province FE)", mr, X, tn, paste0("b4, ", rg), paste0("respondents ", sum(X$region == rg), "; ridings ", n_distinct(X$feduid[X$region == rg]))) }
+  dn <- grep("^region::", names(coef(md0)), value = TRUE); stopifnot(length(dn) == 4)
+  wd <- fixest::wald(md0, keep = "^region::", print = FALSE); stopifnot(wd$df1 == 4)
+  Rb <- coef(md0)[dn]; Vd <- vcov(md0)[dn, dn]; Fm <- as.numeric(t(Rb) %*% solve(Vd) %*% Rb) / 4
+  stopifnot(isTRUE(all.equal(Fm, wd$stat)))
+  qy("2", "Wald F, equal b4 across the five regions", wd$stat); qy("2", "Wald df1", wd$df1); qy("2", "Wald df2", wd$df2); qy("2", "Wald p", wd$p)
+  for (pv in sort(unique(main$prov))) { dd <- main %>% filter(prov != pv); m <- fit("priv3", dd)
+    ck("2", paste0("Leave one province out: without ", pv), m, dd, "q4", "b4", paste0("province dropped: ", pv, " (", sum(main$prov == pv), " respondents)")) }
+  qc <- X %>% filter(prov == 24) %>% mutate(fr = as.numeric(lang == "French"))
+  for (lg in c("French", "English")) { dd <- qc %>% filter(lang == lg); m <- fit("priv3", dd)
+    ck("2", paste0("Quebec only, ", lg, " respondents"), m, dd, "q4", "b4", paste0("Montreal-riding respondents: ", sum(dd$montreal)))
+    ck("2", paste0("Quebec only, ", lg, " respondents"), m, dd, "q1", "b1")
+    qy("2", paste0("Quebec ", lg, " respondents"), nrow(dd)); qy("2", paste0("Quebec ", lg, " respondents in Montreal ridings"), sum(dd$montreal))
+    qy("2", paste0("Quebec ", lg, " ridings"), n_distinct(dd$feduid)) }
+  mq <- fit("priv3", qc); ck("2", "Quebec only, both languages", mq, qc, "q4", "b4")
+  mqi <- fit("priv3", qc, f_rhs(extra = c("fr", "fr:q4", "fr:q1")))
+  tq <- grep("^q4:fr$|^fr:q4$", names(coef(mqi)), value = TRUE); stopifnot(length(tq) == 1)
+  ck("2", "Quebec only, pooled: French x distance", mqi, qc, tq, "French - English difference in b4", "both distances interacted with French; controls not")
+  qy("2", "share of Quebec French respondents in Montreal ridings", mean(qc$montreal[qc$fr == 1]))
+  qy("2", "share of Quebec English respondents in Montreal ridings", mean(qc$montreal[qc$fr == 0]))
+
+  # ---- Item 3 (fix 16, M10): effective number of exposures ----
+  qy("3", "distinct nearest Q4 communities, 334 main ridings", n_distinct(rid$id4))
+  qy("3", "distinct nearest Q1 communities, 90 West ridings", n_distinct(ridW$id1))
+  qy("3", "distinct nearest Q4 communities, 90 West ridings", n_distinct(ridW$id4))
+  qy("3", "distinct nearest Q1 communities, 334 main ridings", n_distinct(rid$id1))
+  # identity checks: (i) where v2's nearest reserve (any) is the Q4 one, its name against the fc-based nearest Q4;
+  # (ii) elsewhere, an identity is uncertain when the margin to the second-nearest is under twice the centroid shift (a lower bound)
+  sameq4 <- abs(rid$km_any - rid$km_q4) < 1e-9
+  qy("3", "ridings where v2 nearest (any) is Q4: fc-based nearest Q4 has the same name", sum(res$CSDNAME[rid$id4[sameq4]] == rid$any_name[sameq4]))
+  qy("3", "ridings where v2 nearest (any) is Q4", sum(sameq4))
+  qy("3", "main ridings whose nearest-Q4 identity is uncertain (margin < 2 x shift)", sum(rid$mar4 < 2 * rid$shift))
+  qy("3", "main respondents in those ridings", sum(X$mar4 < 2 * X$shift))
+  qy("3", "West ridings whose nearest-Q1 identity is uncertain (margin < 2 x shift)", sum(ridW$mar1 < 2 * ridW$shift))
+  qy("3", "West respondents in those ridings", sum(XW$mar1 < 2 * XW$shift))
+  # between-riding regressions: riding means on the two distances, riding means of the controls, province FE; HC1 SEs
+  bmean <- function(dd) dd %>% group_by(feduid, prov) %>% summarise(n = n(), across(all_of(c("priv3", "q4", "q1", ctl)), mean), .groups = "drop")
+  B <- bmean(main); BW <- bmean(west); stopifnot(nrow(B) == 334, nrow(BW) == 90)
+  bf <- as.formula(paste("priv3 ~", f_rhs(), "| prov"))
+  bw <- feols(bf, B, weights = ~n, vcov = "hetero"); bu <- feols(bf, B, vcov = "hetero")
+  bww <- feols(bf, BW, weights = ~n, vcov = "hetero"); buw <- feols(bf, BW, vcov = "hetero")
+  ckb <- function(spec, m, data, term, label) { r <- ck("3", spec, m, data, term, label, "units are ridings; HC1 SEs", cl = "none (HC1)")
+    CK[[length(CK)]]$ridings <<- nrow(data); CK[[length(CK)]]$N <<- nobs(m) }
+  ckb("Between ridings, national, weighted by riding n", bw, B, "q4", "b4"); ckb("Between ridings, national, weighted by riding n", bw, B, "q1", "b1")
+  ckb("Between ridings, national, unweighted", bu, B, "q4", "b4")
+  ckb("Between ridings, West, weighted by riding n", bww, BW, "q1", "b1"); ckb("Between ridings, West, weighted by riding n", bww, BW, "q4", "b4")
+  ckb("Between ridings, West, unweighted", buw, BW, "q1", "b1")
+  # SEs clustered by nearest reserve (one robustness row; point estimates are M1's and M2's)
+  m1r <- feols(as.formula(paste("priv3 ~", f_rhs(), "| prov")), X, cluster = ~id4)
+  m2r <- feols(as.formula(paste("priv3 ~", f_rhs(), "| prov")), XW, cluster = ~id1)
+  m2r4 <- feols(as.formula(paste("priv3 ~", f_rhs(), "| prov")), XW, cluster = ~id4)
+  stopifnot(isTRUE(all.equal(coef(m1r), coef(M1))), isTRUE(all.equal(coef(m2r), coef(M2))))
+  ckr <- function(spec, m, data, term, label, cv) { ck("3", spec, m, data, term, label, paste("clusters:", n_distinct(data[[cv]])), cl = cv)
+    CK[[length(CK)]]$clusters <<- n_distinct(data[[cv]]) }
+  ckr("M1, SEs clustered by nearest Q4 community", m1r, X, "q4", "b4", "id4")
+  ckr("M2 (West), SEs clustered by nearest Q1 community", m2r, XW, "q1", "b1", "id1")
+  ckr("M2 (West), SEs clustered by nearest Q1 community", m2r, XW, "q4", "b4 (Western)", "id1")
+  ckr("M2 (West), SEs clustered by nearest Q4 community", m2r4, XW, "q4", "b4 (Western)", "id4")
+
+  # ---- Item 4 (fix 17, M7): distance bins in place of both log distances; reference: 100 km or more ----
+  brk <- c(0, 25, 50, 100, Inf); bl <- c("0-25", "25-50", "50-100", "100+")
+  binit <- function(dd) dd %>% mutate(bin4 = relevel(cut(km_q4, brk, bl, right = FALSE), "100+"), bin1 = relevel(cut(km_q1, brk, bl, right = FALSE), "100+"))
+  XB <- binit(main); XBW <- binit(west); stopifnot(!anyNA(XB$bin4), !anyNA(XB$bin1))
+  bfm <- as.formula(paste("priv3 ~ bin4 + bin1 +", paste(ctl, collapse = " + "), "| prov"))
+  mb1 <- feols(bfm, XB, cluster = ~feduid); mb2 <- feols(bfm, XBW, cluster = ~feduid)
+  for (s in list(list(mb1, XB, "M1 (national), distances in bins"), list(mb2, XBW, "M2 (West), distances in bins")))
+    for (bv in c("bin4", "bin1")) for (lv in bl[1:3]) { tn <- paste0(bv, lv); dd <- s[[2]]; stopifnot(tn %in% names(coef(s[[1]])))
+      ck("4", s[[3]], s[[1]], dd, tn, paste0(if (bv == "bin4") "Q4 " else "Q1 ", lv, " km (vs 100+)"),
+         paste0("respondents ", sum(dd[[bv]] == lv), "; ridings ", n_distinct(dd$feduid[dd[[bv]] == lv]))) }
+  for (s in list(list(XB, "national"), list(XBW, "West"))) for (bv in c("bin4", "bin1")) for (lv in bl) {
+    qy("4", paste0(s[[2]], " ", if (bv == "bin4") "Q4" else "Q1", " bin ", lv, ": respondents"), sum(s[[1]][[bv]] == lv))
+    qy("4", paste0(s[[2]], " ", if (bv == "bin4") "Q4" else "Q1", " bin ", lv, ": ridings"), n_distinct(s[[1]]$feduid[s[[1]][[bv]] == lv])) }
+
+  # ---- Item 5 (fix 18, M9): the West model with Manitoba ----
+  wm <- main %>% filter(prov %in% c(46, 47, 48, 59)); mwm <- fit("priv3", wm)
+  w0 <- main %>% filter(prov %in% c(47, 48, 59)); mw0 <- fit("priv3", w0)
+  stopifnot(isTRUE(all.equal(coef(mw0), coef(M2))), isTRUE(all.equal(se(mw0), se(M2))))      # same code without Manitoba = M2
+  ck("5", "M2 with Manitoba (MB, SK, AB, BC)", mwm, wm, "q1", "b1"); ck("5", "M2 with Manitoba (MB, SK, AB, BC)", mwm, wm, "q4", "b4 (Western)")
+  for (pv in c(46, 47, 48, 59)) { qy("5", paste0("SD of log Q1 distance, respondents, province ", pv), sd(main$q1[main$prov == pv]))
+    qy("5", paste0("SD of log Q1 distance, ridings, province ", pv), sd(rid$q1[rid$prov == pv]))
+    qy("5", paste0("median km to nearest Q1, respondents, province ", pv), median(main$km_q1[main$prov == pv])) }
+  qy("5", "Manitoba respondents", sum(wm$prov == 46)); qy("5", "Manitoba ridings", n_distinct(wm$feduid[wm$prov == 46]))
+
+  # ---- Item 6 (fix 20, m8): row 2 with cluster-robust SEs (quasi-demeaning of the random-intercept GLS estimator) ----
+  ml_cr <- function(m, dd, label) {
+    Xm <- lme4::getME(m, "X"); y <- lme4::getME(m, "y"); gr <- lme4::getME(m, "flist")[[1]]
+    su2 <- as.numeric(lme4::VarCorr(m)[[1]]); se2 <- sigma(m)^2; ng <- table(gr)[as.character(gr)]
+    th <- as.numeric(1 - sqrt(se2 / (se2 + ng * su2)))
+    gm <- function(z) as.matrix(rowsum(as.matrix(z), gr) / as.numeric(table(gr)))[as.character(gr), , drop = FALSE]
+    Xt <- Xm - th * gm(Xm); yt <- y - th * as.numeric(gm(y))
+    lf <- lm(yt ~ Xt - 1); b <- setNames(coef(lf), colnames(Xm))
+    stopifnot(max(abs(b - lme4::fixef(m)[colnames(Xm)])) < 1e-6)     # reproduces lmer's fixed effects
+    V <- sandwich::vcovCL(lf, cluster = gr, type = "HC1"); dimnames(V) <- list(colnames(Xm), colnames(Xm))
+    G <- length(unique(gr)); list(b = b, V = V, G = G, theta = th, ratio = se2 / su2) }
+  cr1 <- ml_cr(ml1, main); cr2 <- ml_cr(ml2, west)
+  crow <- function(cr, term, lab, dd, spec) { b <- cr$b[[term]]; s <- sqrt(cr$V[term, term]); df <- cr$G - 1
+    CK[[length(CK) + 1]] <<- data.frame(term = lab, b = b, se = s, p = 2 * pt(-abs(b / s), df), lo95 = b - qt(.975, df) * s,
+      hi95 = b + qt(.975, df) * s, lo90 = b - qt(.95, df) * s, hi90 = b + qt(.95, df) * s, N = nrow(dd), ridings = cr$G,
+      item = "6", spec = spec, note = "lme4::lmer REML estimates; CR1 by riding via quasi-demeaning; t(ridings - 1) intervals", cluster = "riding", clusters = cr$G) }
+  crow(cr1, "q4", "b4", main, "Row 2, multilevel, cluster-robust SEs (national)"); crow(cr1, "q1", "b1", main, "Row 2, multilevel, cluster-robust SEs (national)")
+  crow(cr2, "q1", "b1", west, "Row 2, multilevel, cluster-robust SEs (West)"); crow(cr2, "q4", "b4 (Western)", west, "Row 2, multilevel, cluster-robust SEs (West)")
+  stopifnot(isTRUE(all.equal(cr1$b[["q4"]], rob$b[rob$row == 2 & rob$term == "b4"])), isTRUE(all.equal(cr2$b[["q1"]], rob$b[rob$row == 2 & rob$term == "b1"])))
+  qy("6", "row 2 model-based SE of b4 (as in t2)", rob$se[rob$row == 2 & rob$term == "b4"])
+  qy("6", "row 2 model-based SE of b1 (as in t2)", rob$se[rob$row == 2 & rob$term == "b1"])
+  qy("6", "national: residual variance / riding-intercept variance", cr1$ratio)
+  qy("6", "national: mean respondents per riding", nrow(main) / 334); qy("6", "national: median respondents per riding", median(B$n))
+  qy("6", "national: theta (share of the riding mean removed), median", median(cr1$theta)); qy("6", "national: theta min", min(cr1$theta)); qy("6", "national: theta max", max(cr1$theta))
+  # why it moves: the random-intercept estimator weights ridings by 1 / (s2u + s2e / n), almost equally; OLS by n
+  su2 <- as.numeric(lme4::VarCorr(ml1)[[1]]); se2 <- sigma(ml1)^2
+  bre <- feols(bf, B %>% mutate(wre = 1 / (su2 + se2 / n)), weights = ~wre, vcov = "hetero")
+  ckb("Between ridings, national, random-intercept weights 1/(s2u + s2e/n)", bre, B, "q4", "b4")
+  qy("6", "share of main respondents in the 34 Montreal ridings", mean(main$montreal))
+  qy("6", "share of total random-intercept weight on the 34 Montreal ridings", with(B %>% mutate(wre = 1 / (su2 + se2 / n)), sum(wre[feduid %in% geo$feduid[geo$montreal == 1]]) / sum(wre)))
+  qy("6", "mean respondents per Montreal riding", mean(B$n[B$feduid %in% geo$feduid[geo$montreal == 1]]))
+
+  # ---- Item 7 (fix 26, m6): Holm-adjusted p-values for the three patterns, from the stored p-values ----
+  pf <- rob$p[rob$row == 13 & rob$spec == "M1, French respondents" & rob$term == "b4"]
+  pu <- unname(u4[3]); pw <- key$p[key$model == "M2" & grepl("^b4", key$term)]
+  stopifnot(length(pf) == 1, length(pw) == 1)
+  ph <- p.adjust(c(pf, pu, pw), "holm")
+  qy("7", "French b4 (row 13): p", pf); qy("7", "French b4 (row 13): Holm p", ph[1])
+  qy("7", "urban slope of b4 (row 14): p", pu); qy("7", "urban slope of b4 (row 14): Holm p", ph[2])
+  qy("7", "Western b4 (M2): p", pw); qy("7", "Western b4 (M2): Holm p", ph[3])
+
+  # ---- Item 8 (fix 10, M3/M9): power and the band, reporting only ----
+  k4 <- key %>% filter(model == "M1", grepl("^b4", term)); k1 <- key %>% filter(model == "M2", grepl("^b1", term))
+  d1 <- fixest::degrees_freedom(M1, "t"); d2 <- fixest::degrees_freedom(M2, "t")
+  mde4 <- (qt(.975, d1) + qt(.80, d1)) * k4$se; mde1 <- (qt(.975, d2) + qt(.80, d2)) * k1$se
+  qy("8", "MDE (80% power, two-sided .05) for b4 (M1), per log unit", mde4); qy("8", "SE of b4 (M1)", k4$se)
+  qy("8", "MDE for b1 (M2, West), per log unit", mde1); qy("8", "SE of b1 (M2)", k1$se)
+  rg4 <- range(rid$q4); rg1 <- range(ridW$q1)
+  qy("8", "log Q4 distance, nearest riding", rg4[1]); qy("8", "log Q4 distance, farthest riding", rg4[2])
+  qy("8", "km to Q4, nearest riding", min(rid$km_q4)); qy("8", "km to Q4, farthest riding", max(rid$km_q4))
+  qy("8", "band (.027) x log range: predicted difference nearest vs farthest riding", BAND * diff(rg4))
+  qy("8", "MDE b4 x log range", mde4 * diff(rg4))
+  qy("8", "band x interquartile range of log Q4 (respondents)", BAND * diff(quantile(main$q4, c(.25, .75))))
+  qy("8", "West log Q1 distance, nearest riding", rg1[1]); qy("8", "West log Q1 distance, farthest riding", rg1[2])
+  qy("8", "West km to Q1, nearest riding", min(ridW$km_q1)); qy("8", "West km to Q1, farthest riding", max(ridW$km_q1))
+  qy("8", "MDE b1 x West log range", mde1 * diff(rg1))
+  qy("8", "West b1 90% CI, lower", k1$lo90); qy("8", "West b1 90% CI, upper", k1$hi90)
+  qy("8", "West b1 90% CI inside +-.027 (1 = yes)", as.numeric(k1$lo90 >= -BAND & k1$hi90 <= BAND))
+
+  # ---- assemble, rules for information, write ----
+  CKd <- bind_rows(CK)
+  CKd$rule <- NA_character_
+  isb4 <- CKd$term == "b4"; isb1 <- CKd$term == "b1"
+  CKd$rule[isb4] <- mapply(rule_b4, CKd$lo95[isb4], CKd$hi95[isb4], CKd$lo90[isb4], CKd$hi90[isb4])
+  CKd$rule[isb1] <- mapply(rule_b1, CKd$lo95[isb1], CKd$hi95[isb1])
+  CKd <- CKd %>% select(item, spec, term, b, se, p, lo95, hi95, lo90, hi90, N, ridings, cluster, clusters, rule, note)
+  QYd <- bind_rows(QY)
+  op <- options(width = 250)
+  print(CKd %>% mutate(across(c(b, se, lo95, hi95, lo90, hi90), ~round(.x, 4)), p = signif(p, 3)), row.names = FALSE)
+  print(QYd %>% filter(!is.na(value)) %>% mutate(value = signif(value, 5)), row.names = FALSE)
+  options(op)
+  write.csv(CKd, file.path(tab, "t07_review_checks.csv"), row.names = FALSE)
+  write.csv(QYd %>% filter(!is.na(value)), file.path(tab, "t07_review_quantities.csv"), row.names = FALSE)
+  cat("Self-checks passed: row 4 refit = t04 row 4; the region model's two parametrisations fit identically and the Wald F matches by hand;",
+      "reserve-clustered fits have M1's and M2's coefficients; the West code without Manitoba = M2; quasi-demeaning reproduces lmer's fixed effects.\n")
 })
 
 # ---- 10. Figures (grayscale, style of u01-u12) ------------------------------------------------------------

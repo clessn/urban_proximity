@@ -7,7 +7,7 @@
 (about 20 seconds; writes `stations/tables/` and `stations/figures/u13`–`u21`; u16–u21 come from `stations/05b_figures.R`, sourced at the end).
 
 Plan run: `stations/04c_analysis_plan.md` (dated and revised 2026-12-12). Hypotheses: `stations/03_hypotheses.md` v2.
-Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t00_sample_check.csv`.
+Tables: `t1_main_models.md/.tex/.csv` (main table), `t2_robustness.md/.csv` (14 rows), `t02_condition_runs.csv` (Montreal, A, B for M1–M4), `t05_row14_conditions.csv` (row 14 without Montreal and under A), `t06_patterns_conditions.csv` (row 13 and the Western β₄ without Montreal and under A), `t07_review_checks.csv` and `t07_review_quantities.csv` (the checks added after the hostile review), `t00_sample_check.csv`.
 Figures: `u13_main_coefficients`, `u14_robustness_coefficients`, `u15_predicted_privilege` (PDF + PNG).
 
 ---
@@ -140,6 +140,96 @@ In row 14, the urban slope of β₄ is −.017 (95% CI −.032 to −.003; 90% C
 - **Appendix:** t1 (main regression table), t2 (robustness table, now with the row 14 urban-slope lines), u14 (robustness coefficient plot, now with the row 14 urban slope), u16 (scree, with parallel analysis), u17 (loadings: α .845, λ₁ 2.29, recomputed), u20 (distances, violin), u21 (age, violin).
 - **Replaced:** u19 replaces the u01 and u03 histograms; u20 replaces u04 and u06; u21 replaces the age panel of u08. Bars stay for categorical variables (u02, u07, the rest of u08, u10, u11). u05 is already a boxplot.
 - No interaction plot; row 14 is shown as rural and urban slopes in u14.
+
+## Checks added after the hostile review (2026-12-15)
+
+*Station 8 fixes 1, 10, 11, 16, 17, 18, 20 and 26 (`stations/08_review_and_journal.md` §3), run as reporting only: the main model, the verdicts and every earlier table stay as they are.
+Every number below is in `t07_review_checks.csv` (coefficients) or `t07_review_quantities.csv` (counts, shares, correlations, tests), and in the log.
+Same OLS, controls, province fixed effects and riding clusters as the main models unless the paragraph says otherwise.
+The new distances (to the nearest middle-quartile community, and which community is nearest, for the clustering) come from the Elections Canada riding centroids, as the scenario distances do; the StatCan centroids behind the main distances are not on this machine.
+The two centroid files differ by more than .5 km on at least one stored distance in 100 of the 334 ridings.*
+
+**Four checks disagree with the main reading.**
+The regional slopes of β₄ are not equal (F(4, 333) = 10.98, p < .001): Quebec's is −.041 and British Columbia's +.033, both outside the band, on opposite sides.
+With standard errors clustered by nearest well-off community (86 clusters), the 90% interval of β₄ is −.030 to .009, no longer inside ±.027, so the H3 rule gives "inconclusive" under that standard error.
+Leaving out one province at a time, three of ten runs give another reading: "inconclusive" without Ontario, and the H1a rule without Alberta or without British Columbia.
+With distance to the nearest reserve of any kind in the model, β₄ meets the H1a rule; this is row 4, already in Table 2.
+The distance bins also do not reproduce the log slope's shape (item 4).
+
+**1. Which reserve (fix 1).**
+In the row 4 model, the coefficient on log distance to the nearest reserve of any kind is +.019 (SE .007; 95% CI .004 to .033; p = .010), and β₄ is −.023 (95% CI −.040 to −.005), as in Table 2.
+Each holding the other constant, a greater distance from any reserve goes with a higher score, and a shorter distance from a well-off reserve with a higher score.
+In the West, the same coefficient is −.012 (95% CI −.041 to .016; p = .402).
+The two distances overlap: for 60.1% of respondents (7,802 of 12,990; 188 of 334 ridings) the nearest reserve of any kind is a well-off one (station 8 gave 60.3%, 189 of 335 ridings, on a different count of ridings).
+The two log distances correlate at .73 across respondents and across ridings.
+Among the three log distances alone, the variance inflation factors are 2.19 (well-off), 1.21 (poor) and 2.49 (any); in the full row 4 model, with the controls and province dummies, they are 3.03, 5.05 and 3.41.
+For the placebo, the middle quartile is the 284 scored communities with a CWB between 50 and 65 (against 175 well-off and 167 poor, of 626 scored).
+Added to M1, log distance to the nearest middle-quartile community has a coefficient of −.004 (SE .006; 95% CI −.016 to .008; p = .484), and β₄ is −.010 (95% CI −.026 to .006; 90% CI −.023 to .003).
+In place of the well-off distance, it is −.007 (95% CI −.018 to .004; p = .214).
+With all distances taken from the Elections Canada centroids, so that the geometry is the same for all three, the numbers barely move: M1's β₄ is −.011 (95% CI −.026 to .005), the middle-quartile coefficient is −.004 (p = .521) added and −.007 (p = .218) alone.
+The middle-quartile distance has β₄'s sign and about two-thirds of its size, and neither is distinguishable from zero, so the placebo does not separate well-off reserves from middling ones.
+
+**2. One slope or several (fix 11).**
+With β₄ estimated by region in one model, the slopes are −.015 in the Atlantic provinces (95% CI −.044 to .015; 765 respondents, 31 ridings), −.041 in Quebec (−.054 to −.028; 3,878, 78), −.003 in Ontario (−.025 to .018; 4,611, 121), +.014 in the Prairies, Manitoba included (−.006 to .035; 2,321, 62), and +.033 in British Columbia (.014 to .052; 1,415, 42).
+The joint Wald test of equal slopes rejects (F(4, 333) = 10.98, p < .001).
+This is reported beside the H3 verdict, not as a condition on it.
+Leaving out one province at a time, β₄ runs from −.018 (without British Columbia; 95% CI −.034 to −.003; p = .017) to +.012 (without Quebec; 95% CI −.0001 to .024; p = .052).
+The rule gives H3 in seven of the ten runs: the six where β₄ stays between −.011 and −.010, and the run without Quebec; "inconclusive" without Ontario (−.016; 90% CI −.030 to −.002); and the H1a rule without Alberta (−.017; 95% CI −.032 to −.001) and without British Columbia.
+In Quebec alone, β₄ is −.036 among French respondents (95% CI −.051 to −.022; 3,208 respondents, 78 ridings) and −.052 among English respondents (95% CI −.101 to −.003; 670 respondents, 68 ridings); the French − English difference, from one Quebec model with both distances interacted with language, is +.010 (95% CI −.046 to .066; p = .716).
+Within Quebec the slope does not differ by language; but 78% of English-speaking Quebec respondents live in a Montreal riding, against 42% of French-speaking ones, so this split cannot separate language from Montreal.
+(Within Quebec, β₁ among English respondents is −.096, p = .003; in Quebec β₁ is a 200–500 km gradient and no test.)
+
+**3. How many exposures (fix 16).**
+The 334 ridings share 86 distinct nearest well-off communities, and the 90 Western ridings share 30 distinct nearest poor communities (33 nearest well-off ones).
+These identities come from the Elections Canada centroids. Where the stored nearest reserve of any kind is the well-off one (188 ridings), the name matches in 184. The identity is uncertain in 25 ridings (817 respondents) for the well-off side and in 8 Western ridings (266 respondents) for the poor side: there, the gap to the second-nearest community is less than twice the gap between the two centroid files.
+In the between-riding regression (riding means on the two distances, the riding means of the controls and province fixed effects; heteroskedasticity-robust SEs), weighted by riding n, β₄ is −.012 (95% CI −.027 to .003; 90% CI −.024 to .001: inside the band) and β₁ in the West is .012 (95% CI −.008 to .033).
+Unweighted, β₄ is +.001 (95% CI −.010 to .012) and β₁ in the West .008 (95% CI −.011 to .027).
+In the West's between-riding regression, weighted, the Western β₄ is +.013 (95% CI −.012 to .038; p = .307), against +.023 (p = .019) in M2.
+With SEs clustered by nearest well-off community (one robustness row; the main models keep riding clusters, his rule), β₄'s SE goes from .008 to .012: 95% CI −.034 to .013, 90% CI −.030 to .009, which the rule reads as "inconclusive".
+In the West, clustered by nearest poor community (30 clusters), β₁'s SE goes from .011 to .014 (95% CI −.022 to .035: inconclusive), and the Western β₄ keeps p = .004 (p = .007 with 33 clusters by nearest well-off community).
+Thirty and 33 clusters are inside the 20–50 zone where 04b's source says cluster-robust SEs become unreliable.
+
+**4. Distance bins (fix 17).**
+Both distances enter as bins (0–25, 25–50, 50–100 km), with 100 km or more as the reference; a positive coefficient on a near well-off bin is H1a's direction, the opposite sign to β₄.
+Nationally, against the 1,511 respondents (55 ridings) 100 km or more from a well-off community, the bins are +.001 at 0–25 km (95% CI −.035 to .038; 3,094 respondents, 71 ridings), −.003 at 25–50 km (−.032 to .026; 2,418, 67) and −.031 at 50–100 km (−.059 to −.004; p = .025; 5,967, 141).
+No near bin scores higher than the far one, so the bins show nothing in H1a's direction.
+But they do not reproduce the log slope either: the bins within 50 km are flat against the far bin, and the one bin that differs, 50–100 km, scores .031 lower than respondents 100 km or more away (95% CI −.059 to −.004), a point estimate larger than the band allows over that span.
+In the West, the poor-side bins are −.005 at 0–25 km (95% CI −.052 to .041; 180 respondents in 7 ridings, thin), +.004 at 25–50 km (−.036 to .045; 576, 15) and +.009 at 50–100 km (−.028 to .046; 1,724, 40), against 775 respondents (28 ridings) 100 km or more away: no gradient.
+The Western well-off bin at 0–25 km is −.064 (95% CI −.117 to −.010; p = .020; 1,765 respondents, 40 ridings), against 417 respondents (19 ridings) 100 km or more away: in line with the positive Western β₄.
+
+**5. Manitoba (fix 18).**
+With Manitoba added to the West (N = 3,736; 104 ridings; Manitoba 481 respondents in 14 ridings), β₁ is .006 (SE .010; 95% CI −.014 to .027; p = .537), the M2 verdict ("inconclusive"); the Western β₄ is +.021 (p = .025).
+The SD of the log distance to the nearest poor community among Manitoba respondents is .17 (.21 across its ridings), against .60 in Saskatchewan, .50 in Alberta and .69 in British Columbia, the reason 04a gives for leaving it out.
+
+**6. Row 2 with cluster-robust SEs (fix 20).**
+With CR1 standard errors clustered by riding (the random-intercept estimate is reproduced exactly by OLS on quasi-demeaned data, and the cluster-robust SE is taken from that fit), β₄ is −.002 (SE .006 against a model-based .005; 95% CI −.014 to .011; 90% CI −.012 to .009: H3) and β₁ in the West .006 (SE .010 against .011; 95% CI −.014 to .027: inconclusive).
+The estimate moves from −.011 because the random-intercept estimator weights ridings almost equally (weight 1/(σ²ᵤ + σ²ₑ/n), with σ²ₑ/σ²ᵤ = 42, about the mean riding n of 39), while OLS weights them by their number of respondents: the between-riding β₄ is −.012 weighted by riding n, −.004 with the random-intercept weights and +.001 unweighted.
+
+**7. Holm (fix 26).**
+For information, Holm-adjusted over the three subgroup patterns: French β₄ p from .0000017 to .0000051, the urban slope of β₄ from .018 to .037, the Western β₄ from .019 to .037; all three stay below .05.
+They remain patterns, not findings.
+
+**8. Power and the band (fix 10).**
+At 80% power and two-sided .05, the minimum detectable β₄ is .022 per log unit (SE .0077), below the band of .027; the minimum detectable β₁ in the West is .030 (SE .0107), above it.
+The band of ±.027 per log unit allows a predicted difference of .132 between the nearest riding (2 km from a well-off community, log 1.18) and the farthest (432 km, log 6.07), against .030 between the first and third quartiles of respondents; the minimum detectable β₄ over the same range is .106.
+In the West, the minimum detectable β₁ amounts to .103 between the nearest riding (10 km from a poor community) and the farthest (336 km).
+The 90% interval of the West β₁, −.011 to .024, lies inside ±.027; the plan sets no such test for β₁, so this is information and the verdict stays "inconclusive".
+
+**Does each check agree with the main reading?** (No new verdict.)
+- Nearest reserve of any kind (1): **disagrees**, as row 4 already did: with it in the model, β₄ meets the H1a rule.
+- Middle-quartile placebo (1): **does not discriminate**: same sign as β₄, smaller, not significant; it neither supports nor rules out "which reserve".
+- Regional slopes (2): **disagrees**: equal slopes are rejected; Quebec and British Columbia lie outside the band on opposite sides.
+- Leave one province out (2): **disagrees in three of ten runs** (without Ontario: inconclusive; without Alberta or British Columbia: the H1a rule).
+- Quebec by language (2): **agrees with no language difference in Quebec**: the French pattern is a Quebec pattern, which this split cannot separate from Montreal.
+- Between-riding regressions (3): **agrees** for β₄ (inside the band) and β₁ (inconclusive); the Western β₄ is not significant there.
+- Clustering by nearest reserve (3): **disagrees for β₄**: the 90% interval leaves the band; **agrees for β₁** (inconclusive).
+- Distance bins (4): **agrees in part**: no near bin shows H1a's direction and there is no poor-side gradient, but the national well-off bins do not follow the log slope (flat within 50 km, lower at 50–100 km than beyond 100 km).
+- Manitoba (5): **agrees** (β₁ inconclusive).
+- Row 2 with cluster-robust SEs (6): **agrees** (H3; β₁ inconclusive).
+- Holm (7): **agrees**: the patterns stay below .05 and stay patterns.
+- Power (8): **agrees, with a limit**: β₄ can detect the band's size, β₁ cannot.
+
+**Rerun check.** After adding this block, `stations/05_results.R` was rerun with the one command: every earlier table in `stations/tables/` is byte-identical, the log only gains lines (261 added, none changed), and all 21 figure PDFs render pixel-identical to the committed ones (`pdftoppm` at 100 dpi, `compare -metric AE` = 0 on every page) and were restored.
 
 ---
 
