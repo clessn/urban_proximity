@@ -145,7 +145,7 @@ The slope by language within Quebec: −.036 French, −.052 English, difference
 
 - **Changed:** "Which reserve?" gains the census row; the regional section says that British Columbia's slope depends on how density enters and that the placebo has half of Quebec's; the Western pattern fades with the census context; the limitations name Indigenous neighbours off reserve; another wave is future work, 2019 first.
 - **Unchanged:** every verdict. Birthplace, attrition, coding, α by language and the thermometer's heap change nothing said here, so they stay in 05.
-- **To check in his reading:** whether British Columbia can still lead this section. My pick: the split stays, as "slopes differ", with British Columbia as its example rather than its proof. 07 still has the older wording.
+- **To check in his reading:** whether British Columbia can still lead this section. My pick: the split stays, as "slopes differ", with British Columbia as its example rather than its proof. 07 had the older wording until the sixth batch, the same day, which aligned it.
 
 **Third batch (2026-12-15): the regional split as what survives**
 

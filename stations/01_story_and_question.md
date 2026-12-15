@@ -1,40 +1,127 @@
-# Station 1 · Story and question (DRAFT v3, 2026-12-15)
+# Station 1 · Title, abstract and introduction (DRAFT v4, 2026-12-15)
 
-**DRAFT: the question and the measure below were reworded on 2026-12-15 and await his stamp; the hook is the stamped v2.**
+**DRAFT for him to rewrite: the front of the paper, AI-drafted, one sentence per line.**
 
-*v2 stamped by him on 2026-12-02 (rules of 2026-12-02: measurement language, no causal claims, hypotheses only after the literature). v1 (three hooks, "the reserves Canadians can see") is in git history (f4e57af).
-v2 follows his framing of 2026-12-02: Richard Desjardins's* Le Peuple invisible *and the question
-"where does this ignorance come from?"*
+*Grown from station 1's story and question. The hook is his (v2, stamped 2026-12-02), tightened; the question is the one reworded on 2026-12-15, which still awaits his stamp; the title, the abstract and the rest of the introduction are new. Numbers from `stations/05_results.md`, `stations/04b_data_methods.md` and `stations/scratch/19_front_figures.R`. Citation keys from `02a_corpus.bib`.*
 
-## The hook (opening prose, draft)
+## Title
 
-In 2007, the National Film Board released *Le Peuple invisible*, a documentary by Richard Desjardins
-and Robert Monderie on the Algonquin nation and the conditions in which its communities live today.
-The title says it all: a people living inside one of the richest countries in the world, in conditions
-most of their fellow citizens would associate with somewhere else, and whom most of those citizens
-never see. Canadians are quick to judge the poverty of distant countries; the poverty within their own
-borders barely registers.
+**The Reserves Canadians Can See: Living near First Nations Communities and Resentment towards Indigenous Peoples in Canada**
 
-That invisibility has a geography. Most Canadians do live near a reserve, but not near the ones the
-film is about. Half of Canadians live within 57 km of a reserve in the best-off quarter of First Nations
-communities; the median distance to one in the worst-off quarter is 229 km. Forty-five percent live
-within 50 km of a best-off reserve; seven percent live within 50 km of a worst-off one. The reserves
-Canadians can see are, overwhelmingly, the ones that are doing comparatively well.
+## Abstract
 
-## The question
+*DRAFT.*
 
-**Is living near reserves, and near which reserves, associated with how much resentment non-Indigenous
-Canadians express towards Indigenous peoples?**
+Studies of living near a disadvantaged group take its poverty as given, but the nearby members may be its better-off ones.
+In Canada, 45% of non-Indigenous adults live within 50 km of a well-off reserve (best-off quarter of First Nations communities), and 7% within 50 km of a poor one (worst-off quarter).
+We ask whether living near reserves, and near which, is associated with resentment towards Indigenous peoples, such as denying that they have received less than they deserve.
+We locate 12,990 non-Indigenous respondents to the 2021 Canadian Election Study by electoral district, and measure distance to the nearest reserve of each kind.
+If people picture a group from the members they live near, they should see less disadvantage, and express more resentment, near a well-off reserve, and the reverse near a poor one.
+If they set well-off members apart as exceptions, distance to a well-off reserve should have no sizeable association with resentment.
+The first account is not supported: resentment is not detectably higher near well-off reserves, nor lower near poor ones, though the poor-reserve test, limited to three western provinces, is underpowered.
+The second is inconclusive: higher resentment near well-off reserves, large enough to matter by a threshold set before the tests, cannot be ruled out.
+The association with distance to a well-off reserve differs across regions, an exploratory pattern seen after the tests.
+Studies of place can measure a nearby group's condition, not only its distance, and should check whether national estimates hold everywhere.
 
-We do not measure knowledge of living conditions: the 2021 Canadian Election Study has no such item.
-We measure an attitude, **Indigenous resentment**, a name we take from Beauvais and Stolle [@BeauvaisStolle2022, p. 69].
-Our scale has three items: agreeing that Indigenous peoples should get ahead without special favours; disagreeing that they have "gotten less than they deserve"; and disagreeing that colonialism and discrimination "created conditions" that hold them back (one factor; α = .84; N = 12,990).
-A higher score means more resentment, not less knowledge.
-The film motivates the question; the paper only claims what this scale measures.
+## Introduction
+
+*DRAFT.*
+
+In 2007, the National Film Board of Canada released *Le Peuple invisible* (*The Invisible Nation*), a documentary by Richard Desjardins and Robert Monderie on the Algonquin nation and the conditions in which its communities live [@DesjardinsMonderie2007].
+The title says it all: a people living inside one of the richest countries in the world, in conditions most of their fellow citizens would associate with somewhere else, and whom most of those citizens never see.
+
+That invisibility has a geography.
+Most non-Indigenous Canadians do live near a reserve, but few live near a poor one.
+Half live within 57 km of a reserve in the best-off quarter of First Nations communities; for the worst-off quarter, the median distance is 229 km.^[Non-Indigenous adults, weighted to the population; distances run from the centre of the respondent's federal riding.]
+Forty-five percent live within 50 km of a best-off reserve; seven percent, within 50 km of a worst-off one.
+The reserves Canadians can see are, for the most part, the ones that are doing comparatively well.
+
+Does it matter which ones they live near?
+**We ask whether living near reserves, and near which reserves, is associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples.**
+Indigenous resentment, a name we take from Beauvais and Stolle [@BeauvaisStolle2022, p. 69], is the view that Indigenous peoples should get ahead without special favours, have not received less than they deserve, and are not held back by what colonialism and discrimination created.
+It is an attitude, not knowledge, which our survey did not measure: the film motivates the question, and we claim only what the scale measures.
+The attitude has political weight: among White Canadians, it goes with opposition to welfare spending and, outside Quebec, with voting Conservative [@BeauvaisStolle2022, p. 59].
+
+How it varies with nearness to reserves is largely unknown, for two reasons.
+First, in the journals we searched, no study relates attitudes to proximity to reserves; Canadian work stops at region, Quebec or a rural flag [@BeauvaisStolle2022, p. 70], and the closest study is an ethnography of a single Ontario town beside a reserve [@Denis2015].
+Second, none of the studies we reviewed varies the condition of the nearby group; its poverty is taken as given.
+Enos, who studied white voters near public housing in Chicago, asks the question himself: "Would the effect have been different had the residents of the housing projects (implausibly) not been poor?" [@Enos2016, p. 139].
+
+Two literatures suggest opposite answers.
+In the first, people's picture of a group follows the members they happen to see: affluent Americans' perceptions of national conditions track those of their own neighbourhoods [@Thal2017, p. 401], and disadvantage is recognised where the structures behind it are visible [@MoConn2018, p. 724].
+On this account, which we call extrapolation, resentment should be higher near a well-off reserve, where little disadvantage is in view, and lower near a poor one.
+In the second, members who do not fit the image of their group are set apart from it [@RothbartJohn1985, p. 91; @WeberCrocker1983, p. 976].
+On this account, subtyping, distance to a well-off reserve should have no association with resentment larger than the smallest one of interest.
+The Ontario town shows signs of both: many whites there assume that people on nearby reserves "are as well off as whites", and call them "Our Indians", apart from northern First Nations [@Denis2015, pp. 229-230].
+
+For readers outside Canada, the case offers the variation that studies of nearby groups lack.
+Reserves have known boundaries, they differ widely in living conditions, and a public index scores those conditions on one scale.
+We can therefore ask not only how near a group is, but which of its communities is near, and test the two accounts against each other.
+
+We place 12,990 non-Indigenous respondents to the 2021 Canadian Election Study in 334 federal ridings and measure the distance from each riding's centre to the nearest well-off and the nearest poor reserve, the top and bottom quarters of the Community Well-Being index.
+We relate resentment to both distances at once, within provinces, under decision rules written before these tests were run, though after exploratory work on the same data.
+
+Neither account is supported.
+In ridings closer to a well-off reserve, respondents do not report detectably more resentment (β = −.011 on a 0–1 scale, per log unit of distance; 95% CI −.026 to .005; a negative sign means more resentment closer to the reserve).
+With the riding's population density, income and Indigenous share in the model, the association is larger (−.019; 95% CI −.031 to −.007) and would meet our rule for extrapolation, but not without the Montreal ridings, or if 12 communities with no well-being score count as well-off, so the verdict does not change.
+Subtyping is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.^[With standard errors clustered by riding, as in our analysis plan, it would be supported; we cluster by nearest well-off reserve, a change made after the tests, because ridings that share a reserve share much of their exposure.]
+In the three western provinces where the poor side can be tested, respondents closer to a poor reserve do not report detectably less resentment (β = .007; 95% CI −.014 to .028); that test is underpowered, not evidence of no association.
+One pattern stands out, found after the tests and so not a finding: the association with distance to a well-off reserve differs across regions, in every version we ran but one.^[Equal slopes are not rejected when the 12 unscored communities count as well-off and population density has a single national slope.]
+In British Columbia, for example, resentment is lower closer to a well-off reserve in the main run, but whether it is detectably so depends on how population density is modelled.
+
+We first review the literature and derive hypotheses.
+We then describe reserves and the index that scores them, the data and the tests, and report the results, before a discussion and a conclusion.
 
 ---
 
-## Notes for him (not part of the text)
+## Notes for him (not part of the text; not counted)
+
+### Sixth batch (2026-12-15): title, abstract, introduction
+
+**Title.** Pick: *The Reserves Canadians Can See* (station 1's own phrase), with a subtitle that names the relation, the group and the country.
+"Resentment towards Indigenous Peoples" rather than "Indigenous resentment" in the subtitle: a reader who does not know the scale could take the second for resentment felt by Indigenous peoples.
+"Can see" is the hook's image for living near; the paper measures distance, not sight, and the introduction says what is measured.
+Two alternatives:
+1. *An Invisible People? Living near Reserves and Resentment towards Indigenous Peoples in Canada* (closest to the film; but "invisible" promises a paper on knowledge, which the scale does not measure).
+2. *Which Reserve Is Next Door? Living near First Nations Communities and Resentment towards Indigenous Peoples in Canada* (the question itself; but "next door" overstates a distance measured from a riding's centre).
+
+**What changed in his hook, and why.**
+- **"But not near the ones the film is about" is now "but few live near a poor one".** The old sentence treated the film's communities as the worst-off ones. By our own split they are not: of the nine Algonquin communities in our file, two are well-off (Kitigan Zibi 65, Kebaowek 74), four are in the middle (Winneway 63, Timiskaming 64, Pikogan 62, Kitcisakik 51), one is poor (Lac Simon 45) and two have no score (`scratch/19_front_figures.R`, part D).
+- **"Overwhelmingly" is now "for the most part".** The nearest reserve of any kind is a well-off one for 61% of non-Indigenous adults (poor 3%, middle 13%, unscored 22%); weighted, part A of the same script.
+- **"Canadians" is "non-Indigenous Canadians"** in the distance figures: the file they are computed on holds non-Indigenous respondents only. The figures do not move (57.2 km, 229.4 km, 44.6%, 7.3%).
+- **Cut:** "Canadians are quick to judge the poverty of distant countries; the poverty within their own borders barely registers." It has no source, and it is about what Canadians know or feel, which the paper does not measure. If he wants it back, it goes after "never see".
+- "Released by the National Film Board" stays. The film's title keeps his capital; the Board's page writes *Le peuple invisible*.
+- **A line he may like for the opening** (not used: his text is not to be replaced). In the Board's teaching guide (2009, p. 2, https://www3.onf.ca/sg/100555.pdf), Desjardins says of the Algonquin: « Toute ma vie, je ne les ai aperçus que de loin, sans m'approcher, sans qu'ils s'approchent de moi non plus. »
+
+**The film is in the bibliography:** `DesjardinsMonderie2007`, printed by `scratch/20_resolve_film.py` from the Board's French and English pages (title, directors, year, publisher) and checked against Wikidata (year, directors, producer Colette Loumède). Nobody has watched it for this paper; the text says only what the Board's own description says.
+
+**Abstract.** Template order: puzzle, case, question, data, rival accounts, verdicts, pattern, meaning. No labels (H1a, H1b, H3), because an abstract is read alone: "the first account is not supported" covers H1a and H1b, "the second account is inconclusive" is H3. CJPS, the fallback, caps abstracts at 150 words, so it would need a cut.
+
+**Introduction.**
+- **Density result** stands beside the H1a verdict, with both reasons why it does not change it (his call). It is an additional check, run after the tests.
+- **"Differs across regions, in every version we ran but one".** The brief for this batch says equal slopes are rejected in every version. `05_results.md` (additional check 9) has one exception, which 06 also gives: with one national density slope and the 12 unscored communities counted as well-off, F(4, 333) = 1.08, p = .366. The text says so.
+- **British Columbia** is an example, not proof: +.033 in the main run, +.005 with one national density slope, +.048 with regional ones.
+- **Why it matters** rests on BeauvaisStolle2022, p. 59 (their abstract): resentment is associated with opposition to welfare spending and, outside Quebec, with voting Conservative. They measure it for White respondents with their own scale, so the sentence says "among White Canadians".
+- **"The journals we searched"** are the eight named in 02c's footnote.
+- **The plan's reading of H3** and the change of clustering are in a footnote, as in 07.
+- Every page number but that one restates a passage already in 02c or 02b. Methods references are not cited here (they are not in `02a_corpus.bib`).
+
+**Stand-alone test of the abstract** (fresh `general-purpose` agents, text only, no tool used to look anything up). All three said that their session had loaded `AGENTS.md` by itself and that they set it aside, so none is a perfectly blind reader.
+*First run:* question, design, the three verdicts and the status of the regional pattern restated correctly, and "evidence of no association nowhere". What it missed or questioned, and the fix:
+- why a well-off neighbour should go with more resentment → "they should see less disadvantage, and express more resentment";
+- "well-off" and "poor" not tied to the quarters → defined in the second sentence;
+- the attitude not described → one item given as an example;
+- "a pattern found ..., not a finding" jars → "an exploratory pattern seen after the tests".
+
+*Second run, on that text:* all restated correctly again. Three phrases reworded after it: "the last test" → "the poor-reserve test"; "as large as the smallest association of interest" → "large enough to matter by a threshold set before the tests"; "better off than most" → "its better-off ones".
+
+*Third run, on the final text:* question, design, verdicts and the status of the regional pattern restated correctly. It warned that "not supported" beside "cannot be ruled out" can be skimmed either way; both are what the results say, so they stay.
+*Not fixed, for length:* what a reserve is, why those three provinces, the direction of the regional differences, the size of the threshold (all in the introduction, 04, 04b or 05).
+
+**Checks.** `scratch/14_verify_literature_quotes.py` on this file: 3 quotes found on their pages, 0 failures, no causal word outside quotes. It needs reading-order texts (`pdftotext` without `-layout`); on the `-layout` copies in `docs/literature/urban2b/txt` the Enos quote fails, because the two columns interleave.
+**Word counts** (that script's word pattern, applied to each section on its own): abstract 248; introduction 1,001, with citations and footnotes (897 without either).
+
+### Older notes (stations 1 v2 and v3; "below" and "above" refer to those versions)
 
 What we can say: associations in one cross-section, with respondents located by riding. No causal
 language ("effect", "drives", "makes", "comes from"): "is associated with", "is higher among",

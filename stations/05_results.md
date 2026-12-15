@@ -430,7 +430,7 @@ At four decimals M1 β₄ moves from −.0107 (95% upper bound .0044) to −.010
 ### Fifth batch (2026-12-15): the remaining checks (fixes 15, 21, 23, 24)
 
 - **No verdict rewritten. For him to weigh:** the census row meets the H1a rule with either clustering in the main run. It fails the plan's Montreal rule and is classification-sensitive, so by §5 it would not count as support; it also comes after the tests.
-- **The lead pattern is weaker than 06 and 07 had it.** British Columbia's slope is +.005 with one density slope for the country and +.048 with regional ones. 06 now says so; 07 ("that holds under the reclassification and with either clustering") and `AGENTS.md` were outside this batch and still do not.
+- **The lead pattern is weaker than 06 and 07 had it.** British Columbia's slope is +.005 with one density slope for the country and +.048 with regional ones. 06 now says so; 07 ("that holds under the reclassification and with either clustering") and `AGENTS.md` were outside this batch; the sixth batch, the same day, aligned them.
 - **Chosen before the runs:** the three covariates, the placebo item, the attrition controls. **Added after seeing the census row:** its Montreal and scenario A runs, the regional slopes with covariates (common and regional density slopes), British Columbia alone, row 4 with covariates, and the placebo by region and with covariates.
 - **Not asked for, added:** age and education as categories (in fix 24's list, not in the brief).
 - **Density** is not a column of `riding_context_2021.csv`: it is that file's 2021 population over `LANDAREA` (km²) in `proximity_fed_v2.csv`.

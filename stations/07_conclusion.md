@@ -1,12 +1,12 @@
 # Station 7 · Conclusion (DRAFT, 2026-12-14; rewritten 2026-12-15)
 
-*DRAFT for him to rewrite. AI-drafted, one sentence per line. Every number is from `stations/01_story_and_question.md` (the hook's population figures, weighted), `stations/04b_data_methods.md` (N, ridings, α, the band) or `stations/05_results.md` (rerun 2026-12-15). No citations; no new source.*
+*DRAFT for him to rewrite. AI-drafted, one sentence per line. Every number is from `stations/01_story_and_question.md` (the population figures of the introduction, weighted), `stations/04b_data_methods.md` (N, ridings, α, the band) or `stations/05_results.md` (rerun 2026-12-15). No citations; no new source.*
 
 ---
 
 ## Conclusion
 
-Weighted to the population, 45% of Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7% within 50 km of one in the worst-off quarter.
+Weighted to the population, 45% of non-Indigenous Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7% within 50 km of one in the worst-off quarter.
 We asked whether living near reserves, and near which reserves, is associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples.
 
 Extrapolation holds that people picture a group's conditions from the members they live near: those near a well-off reserve should see less disadvantage, and those near a poor one more.
@@ -21,10 +21,11 @@ For the poor side, we run the same regression in Saskatchewan, Alberta and Briti
 
 A negative coefficient (β, per unit of log distance) means more resentment closer to the reserve.
 Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011; 95% CI −.026 to .005): H1a is not supported, with either clustering described below.
+With the riding's population density, income and Indigenous share in the model, a check added after the tests, the association is larger (β = −.019; 95% CI −.031 to −.007) and would meet our rule for H1a; it does not without the Montreal ridings (−.015), or if 12 communities with no well-being score, two next to Montreal, count as well-off (−.008), so the verdict does not change.
 H3 is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest, set before the tests at ±.027 (about .03 on the scale between the first and third quartiles of distance).
 Under our analysis plan, with standard errors clustered by riding, the 90% interval (−.023 to .002) fits inside that band, and H3 would be supported.
 But the 334 ridings share only 86 nearest well-off reserves, and so much of their exposure; our verdict therefore rests on standard errors clustered by those, a change made after the tests, and that interval (−.030 to .009) does not fit.
-The estimate also changes sign, to +.006, if 12 communities with no well-being score, two next to Montreal, count as well-off.
+The main estimate also changes sign, to +.006, if those 12 communities count as well-off.
 Of the plan's fourteen robustness checks, which by the plan change no verdict, ten read as its main models do (H3 supported, the reading we set aside), three support H1a, and one supports neither.
 In the three western provinces, distance to a poor reserve is not detectably associated with resentment (β = .007; 95% CI −.014 to .028; 3,255 respondents in 90 ridings): H1b is not supported.
 That test is underpowered, not evidence of no association: the smallest slope it could reliably detect, .030, exceeds .027.
@@ -33,7 +34,8 @@ In the main models, feelings are not detectably colder or warmer near either kin
 Two things are worth remembering.
 The first is a pattern, found after the tests and so not a finding: the association with distance to a well-off reserve is not the same in every region.
 Equal slopes across five regions are rejected in the main run (p < .001) and if the 12 unscored communities count as well-off (p = .029), with either clustering (riding-clustered figures shown).
-In British Columbia, resentment is lower closer to a well-off reserve (β = +.033; 95% CI .014 to .052), the opposite of H1a, and that holds under the reclassification and with either clustering.
+They are also rejected with density in the model, in every version but one: that reclassification with a single density slope for the whole country (p = .366).
+British Columbia is an example, not proof: resentment is lower there closer to a well-off reserve (β = +.033; 95% CI .014 to .052), the opposite of H1a, but the ridings near one are also the dense ones, and the slope is +.005 if density has one national slope and +.048 if each region has its own.
 In Quebec, resentment is higher closer to one in the main run (−.041; 95% CI −.054 to −.028), but that slope is classification-sensitive: it falls to zero if those 12 communities count as well-off.
 The second is the geography: far more Canadians live near a well-off reserve than a poor one, and the poor side can be tested in three provinces only.
 
@@ -46,6 +48,14 @@ It would take a survey that asks about conditions on reserves, records where res
 ---
 
 ## Notes for him (not part of the section; not counted)
+
+### Sixth batch (2026-12-15): aligned with 05 and 06
+
+- **Density beside the H1a verdict** (his call): β₄ −.019 with density, income and Indigenous share in the model, and the two conditions under which it fails the rule. Without Montreal it still excludes zero (95% CI −.026 to −.004) but is below the smallest association of interest; under scenario A it does not exclude zero. The verdict does not change. `05_results.md`, additional check 9.
+- **"The slopes differ", British Columbia as an example, not proof** (his call). "That holds under the reclassification and with either clustering" is gone: it is true of the main form only.
+- **One exception to "rejected in every version".** The brief for this batch says that equal slopes are rejected in every version; 05 and 06 have one where they are not (one national density slope, the 12 communities as well-off: F(4, 333) = 1.08, p = .366). The text names it.
+- **"45% of Canadians" is now "45% of non-Indigenous Canadians"**: the figure is computed on non-Indigenous respondents (`scratch/19_front_figures.R`).
+- **Word count:** 930 words for the section body, heading included (`wc -w`), up from 816; to be cut at assembly. The stand-alone test was not rerun on these sentences.
 
 ### Third batch (2026-12-15): the regional split as what survives
 
