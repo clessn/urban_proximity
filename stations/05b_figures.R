@@ -80,12 +80,13 @@ bS <- box(c(-83.5, -70.5), c(41.6, 47.4)); bW <- box(c(-124.6, -112.5), c(48.2, 
 shp <- c("Well-off (Q4)" = 17, "Poor (Q1)" = 1, "Middle (Q2-Q3)" = 16, "Unscored (12; scenarios A and B)" = 4)
 siz <- c("Well-off (Q4)" = 1.6, "Poor (Q1)" = 1.5, "Middle (Q2-Q3)" = .35, "Unscored (12; scenarios A and B)" = 1.6)
 col <- c("Well-off (Q4)" = "black", "Poor (Q1)" = "black", "Middle (Q2-Q3)" = "grey65", "Unscored (12; scenarios A and B)" = "black")
+leg <- c("Well-off (Q4)" = "Well-off reserve", "Poor (Q1)" = "Poor reserve", "Middle (Q2-Q3)" = "Middle half", "Unscored (12; scenarios A and B)" = "Unscored (12; scenarios A and B)")   # legend text
 mp <- function(b = NULL, title) {
   g <- ggplot() + geom_sf(data = fedl, fill = "white", colour = "grey80", linewidth = .12) +
     geom_sf(data = inr, shape = 21, size = .7, fill = "grey45", colour = "grey45", stroke = 0) +
     geom_sf(data = rpts, aes(shape = grp, size = grp, colour = grp), stroke = .5) +
-    scale_shape_manual(values = shp, name = NULL, drop = FALSE) + scale_size_manual(values = siz, name = NULL, drop = FALSE) +
-    scale_colour_manual(values = col, name = NULL, drop = FALSE) + labs(title = title) +
+    scale_shape_manual(values = shp, name = NULL, labels = leg, drop = FALSE) + scale_size_manual(values = siz, name = NULL, labels = leg, drop = FALSE) +
+    scale_colour_manual(values = col, name = NULL, labels = leg, drop = FALSE) + labs(title = title) +
     theme_void(base_size = 9) + theme(plot.title = element_text(face = "bold", size = 9), legend.position = "bottom",
                                        panel.border = element_rect(fill = NA, colour = "grey50", linewidth = .3))
   if (!is.null(b)) g <- g + coord_sf(crs = 3347, xlim = b[c("xmin", "xmax")], ylim = b[c("ymin", "ymax")], expand = FALSE, datum = NA)
@@ -162,7 +163,7 @@ save0(p, "u12_discrimination_item")
 # 05_results.R draws both with a caption; these overwrite them. U13's code is copied from there word for word (same objects:
 # k13, r13, r13b, r4c, nd, BAND), so a change to one must be made in both; U15 is the object 05_results.R drew.
 p <- ggplot(k13, aes(b, who)) +
-  geom_rect(data = data.frame(side = factor("b4: well-off reserve (Q4)", levels(k13$side))), inherit.aes = FALSE,
+  geom_rect(data = data.frame(side = factor("β₄: well-off reserve", levels(k13$side))), inherit.aes = FALSE,
             aes(xmin = -BAND, xmax = BAND, ymin = -Inf, ymax = Inf), fill = "grey90") +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40") +
   geom_errorbar(aes(xmin = lo95, xmax = hi95, colour = cl), width = 0, orientation = "y", linewidth = .4) +
@@ -180,5 +181,5 @@ p <- ggplot(k13, aes(b, who)) +
     "), which leaves the band; the black one (", fmt(r13b$lo90), " to ", fmt(r13b$hi90), ") does not. Coldness models (M3, M4) are reported, not tested. ",
     "N: M1 ", format(nobs(M1), big.mark = ","), ", M2 ", format(nobs(M2), big.mark = ","), ", M3 ", format(nobs(M3), big.mark = ","),
     ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top", legend.box = "vertical", legend.spacing.y = unit(0, "pt"), legend.margin = margin(0, 0, 0, 0), legend.title = element_text(size = rel(.8)))
-f <- nocap(p, w = 6.5, h = 4.3, dev = pdf); save0(f$p, "u13_main_coefficients", h = f$h)
+f <- nocap(p, w = 6.5, h = 4.3); save(f$p, "u13_main_coefficients", h = f$h)   # cairo PDF: β₄, β₁ in the panel titles
 f <- nocap(p15, w = 6.5, h = 3.6, dev = pdf); save0(f$p, "u15_predicted_privilege", h = f$h)

@@ -199,7 +199,7 @@ T1 <- do.call(rbind, rows); colnames(T1) <- c("", "M1 Resentment, national", "M2
 md <- function(M, file, title, note) {
   con <- file(file, "w"); writeLines(c(paste0("**", title, "**"), "", paste("|", paste(colnames(M), collapse = " | "), "|"),
     paste("|", paste(rep("---", ncol(M)), collapse = " | "), "|"), apply(M, 1, function(r) paste("|", paste(r, collapse = " | "), "|")), "", note), con); close(con) }
-md(T1, file.path(tab, "t1_main_models.md"), "Table A1. Distance to well-off and poor reserves, Indigenous resentment and coldness (OLS)",
+md(T1, file.path(tab, "t1_main_models.md"), "Table S1. Distance to well-off and poor reserves, Indigenous resentment and coldness (OLS)",
    paste("OLS, unweighted. Standard errors clustered by riding (CR1) in parentheses. * p < .05, ** p < .01, *** p < .001 (two-sided).",
          "Outcomes 0-1: Indigenous resentment (higher = more resentment), coldness (1 - thermometer/100). Distances log(km + 1) from the riding centroid.",
          "H1a/H3 rest on b4 in M1; H1b on b1 in M2. M3 and M4 are reported, not tested. West = SK, AB, BC."))
@@ -325,7 +325,7 @@ R <- rob %>% mutate(ci = paste0("[", fmt(lo95), ", ", fmt(hi95), "]"), ci90 = if
                     Nf = format(N, big.mark = ","))
 RT <- as.matrix(R %>% transmute(Row = ifelse(row == 0, "Main", row), Specification = plain(spec), Coefficient = term, Estimate = fmt(b), SE = fmt(se),
                                 p = fp(p), `95% CI` = ci, `90% CI` = ci90, N = Nf, Ridings = ridings, `Rule gives` = verdict, Note = plain(note)))
-md(RT, file.path(tab, "t2_robustness.md"), "Table A2. Robustness rows 1-14, Indigenous resentment",
+md(RT, file.path(tab, "t2_robustness.md"), "Table S8. Robustness rows 1-14, Indigenous resentment",
    paste("b4 from the national model (M1 version), b1 from the West model (M2 version), unless the row says otherwise.",
          "OLS with riding-clustered (CR1) SEs, unweighted, unless the row says otherwise. The band and interval rules of Table 1 are applied to each row with that row's SEs, for information; robustness rows do not override the main verdicts.",
          "The H3 verdict in the text (inconclusive) rests on SEs clustered by nearest well-off reserve, not on the riding-clustered SEs shown here.",
@@ -862,14 +862,14 @@ theme_set(theme_classic(base_size = 10) + theme(strip.background = element_blank
                                                 plot.caption = element_text(hjust = 0, size = 8),
                                                 plot.caption.position = "plot", plot.title.position = "plot"))
 wrap <- function(x, w = 105) paste(strwrap(x, width = w), collapse = "\n")
-save <- function(p, name, w = 6.5, h = 3.6) {
-  ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h)
+save <- function(p, name, w = 6.5, h = 3.6, dev = NULL) {   # dev = cairo_pdf for a label with a Greek letter (u13)
+  ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h, device = dev)
   ggsave(file.path(out, paste0(name, ".png")), p, width = w, height = h, dpi = 300); cat("wrote", name, "\n") }
 
 # U13. Main distance coefficients, M1-M4, 95% (thin) and 90% (thick) CIs; band for b4. For b4 in M1, a second interval just below
 # the first: the same estimate with SEs clustered by nearest well-off reserve, on which the H3 verdict rests (2026-12-15).
-k13 <- key %>% mutate(side = ifelse(grepl("b4", term), "b4: well-off reserve (Q4)", "b1: poor reserve (Q1)"),
-                      side = factor(side, c("b4: well-off reserve (Q4)", "b1: poor reserve (Q1)")),
+k13 <- key %>% mutate(side = ifelse(grepl("b4", term), "β₄: well-off reserve", "β₁: poor reserve"),
+                      side = factor(side, c("β₄: well-off reserve", "β₁: poor reserve")),
                       who = factor(paste0(model, ", ", sample), rev(c("M1, National", "M2, West", "M3, National", "M4, West"))),
                       outcome = factor(outcome, c("Indigenous resentment", "Coldness (thermometer)")))
 r4c <- read.csv(file.path(tab, "t07_review_checks.csv")) %>% filter(spec == "M1, SEs clustered by nearest Q4 community", term == "b4"); stopifnot(nrow(r4c) == 1)
@@ -878,7 +878,7 @@ r13 <- k13 %>% filter(model == "M1", grepl("^b4", term)); stopifnot(nrow(r13) ==
 r13b <- r13; r13[c("lo95", "hi95", "lo90", "hi90")] <- r4c[c("lo95", "hi95", "lo90", "hi90")]; r13$cl <- "By nearest well-off reserve (H3 verdict)"
 nd <- position_nudge(y = -.27)
 p <- ggplot(k13, aes(b, who)) +
-  geom_rect(data = data.frame(side = factor("b4: well-off reserve (Q4)", levels(k13$side))), inherit.aes = FALSE,
+  geom_rect(data = data.frame(side = factor("β₄: well-off reserve", levels(k13$side))), inherit.aes = FALSE,
             aes(xmin = -BAND, xmax = BAND, ymin = -Inf, ymax = Inf), fill = "grey90") +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40") +
   geom_errorbar(aes(xmin = lo95, xmax = hi95, colour = cl), width = 0, orientation = "y", linewidth = .4) +
@@ -896,7 +896,7 @@ p <- ggplot(k13, aes(b, who)) +
     "), which leaves the band; the black one (", fmt(r13b$lo90), " to ", fmt(r13b$hi90), ") does not. Coldness models (M3, M4) are reported, not tested. ",
     "N: M1 ", format(nobs(M1), big.mark = ","), ", M2 ", format(nobs(M2), big.mark = ","), ", M3 ", format(nobs(M3), big.mark = ","),
     ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top", legend.box = "vertical", legend.spacing.y = unit(0, "pt"), legend.margin = margin(0, 0, 0, 0), legend.title = element_text(size = rel(.8)))
-save(p, "u13_main_coefficients", h = 4.3)
+save(p, "u13_main_coefficients", h = 4.3, dev = cairo_pdf)
 
 # U14. Robustness rows: does it hold up
 r14 <- rob %>% filter(term %in% c("b4", "b1", "b4 urban slope", "b1 urban slope"), !(row == 1)) %>%
@@ -941,7 +941,7 @@ pred_line <- function(m, dd, term, kmcol, side) {
   df <- fixest::degrees_freedom(m, "t"); base <- mean(fitted(m)); xbar <- mean(dd[[term]][obs(m)])
   data.frame(side = side, x = xs, fit = base + b * (xs - xbar), lo = base + b * (xs - xbar) - qt(.975, df) * se * abs(xs - xbar),
              hi = base + b * (xs - xbar) + qt(.975, df) * se * abs(xs - xbar)) }
-s4l <- "Well-off reserve (Q4): national sample, M1"; s1l <- "Poor reserve (Q1): West, M2"
+s4l <- "Well-off reserve: national sample, M1"; s1l <- "Poor reserve: West, M2"
 pl <- bind_rows(pred_line(M1, main, "q4", "km_q4", s4l), pred_line(M2, west, "q1", "km_q1", s1l)) %>% mutate(side = factor(side, c(s4l, s1l)))
 rug <- bind_rows(data.frame(side = s4l, x = unique(main$q4)), data.frame(side = s1l, x = unique(west$q1))) %>% mutate(side = factor(side, c(s4l, s1l)))
 kmb <- c(1, 5, 25, 100, 250, 500, 1000)

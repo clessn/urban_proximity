@@ -1,6 +1,7 @@
 % References of manuscript.tex and supplement.tex. Generated 2026-12-16 from stations/02a_corpus.bib: same keys and fields,
 % without its internal notes (they would print) and with proper nouns in braces (the style puts titles in lower case).
-% Only the entries cited are printed. Gilens1996: last page added from OpenAlex. Quillian1995: the corpus, Crossref and OpenAlex give the first page only.
+% Only the entries cited are printed. Gilens1996: last page added from OpenAlex. Quillian1995: Crossref and OpenAlex
+% give the first page only; the range is the one printed on the JSTOR cover of the PDF in docs/literature (pp. 586-611).
 
 @book{Allport1954,
   author = {Allport, Gordon W.},
@@ -92,7 +93,7 @@
   year = {1995},
   volume = {60},
   number = {4},
-  pages = {586},
+  pages = {586--611},
   doi = {10.2307/2096296}
 }
 
@@ -626,7 +627,8 @@
 }
 
 % Methods sources, cited by hand in stations/04b and 09 and not in the corpus file. Metadata from Crossref by DOI search, 2026-12-16.
-% Abadie et al.: Crossref dates it 2022 (online October, print December); 2023 is the year the station text gives.
+% Abadie et al.: the published article, by its DOI. Crossref gives volume 138(1), pp. 1-35, and dates it 2022 (online 6 October, print 15 December);
+% the year here is the one RePEc gives for that issue, 2023.
 
 @article{CameronMiller2015,
   author = {Cameron, A. Colin and Miller, Douglas L.},
@@ -682,4 +684,31 @@
   journal = {Journal of Human Resources},
   year = {2015}, volume = {50}, number = {2}, pages = {301--316},
   doi = {10.3368/jhr.50.2.301}
+}
+
+% The CES data and codebooks. Authors, titles, years and versions from DataCite by DOI, 2026-12-16 (DOIs in stations/04b and 09); the codebook's
+% version is the one in its file name on Dataverse. apalike prints neither doi nor url, so howpublished carries the DOI.
+
+@misc{CES2021,
+  author = {Stephenson, Laura B and Harell, Allison and Rubenson, Daniel and Loewen, Peter John},
+  title = {2021 {Canadian Election Study} ({CES})},
+  howpublished = {Dataset, with Technical Report and Codebook v2, Harvard Dataverse, V3.1, \href{https://doi.org/10.7910/DVN/XBZHKC}{doi:10.7910/DVN/XBZHKC}},
+  year = {2022},
+  doi = {10.7910/DVN/XBZHKC}
+}
+
+@misc{CES2019,
+  author = {Stephenson, Laura B and Harell, Allison and Rubenson, Daniel and Loewen, Peter John},
+  title = {2019 {Canadian Election Study} ({CES}) -- {Online Survey}},
+  howpublished = {Dataset, with Technical Report and Codebook v1.1, Harvard Dataverse, V3.1, \href{https://doi.org/10.7910/DVN/DUS88V}{doi:10.7910/DVN/DUS88V}},
+  year = {2020},
+  doi = {10.7910/DVN/DUS88V}
+}
+
+@misc{CES2025,
+  author = {Stephenson, Laura B and Harell, Allison and Rubenson, Daniel},
+  title = {2025 {Canadian Election Study} ({CES})},
+  howpublished = {Dataset, with Technical Report and Codebook v1, Harvard Dataverse, V1.0, \href{https://doi.org/10.7910/DVN/2YAQ8D}{doi:10.7910/DVN/2YAQ8D}},
+  year = {2026},
+  doi = {10.7910/DVN/2YAQ8D}
 }

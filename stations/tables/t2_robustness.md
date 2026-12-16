@@ -1,4 +1,4 @@
-**Table A2. Robustness rows 1-14, Indigenous resentment**
+**Table S8. Robustness rows 1-14, Indigenous resentment**
 
 | Row | Specification | Coefficient | Estimate | SE | p | 95% CI | 90% CI | N | Ridings | Rule gives | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -165,9 +165,9 @@ Ticks: ridings.
 - **H3's reasons.** The clustering decides the verdict; unequal slopes and the leave-one-province-out runs "point the same way". It read "for three reasons"; 03, 06 and 07 rest it on the clustering, and Departures item 6 says it is enough.
 - **Added:** one sentence on the national β₁, which would meet H1b's rule only under scenario B. It was in these notes as +.029; the table gives .0285, so .028.
 - **Corrected in S5:** the interval of national β₁ on coldness is −.015 to .011 (it read −.016; the estimate is −.015497).
-- **Captions.** The four captions above replace the longer ones drawn inside the figure files by `05_results.R` and `05b_figures.R`, which were not rerun. **At assembly, print the figures without the drawn caption;** otherwise both count. Labels inside the figures still say b4, b1, Q4 and Q1.
+- **Captions (updated 2026-12-16).** Figures 1 to 4 (u18, u19, u13, u15) no longer carry a drawn caption: `05b_figures.R` takes it off (`nocap()`), and the manuscript (`pub/manuscript.tex`) sets the four captions above. Labels inside Figures 1, 3 and 4 now say "well-off reserve" and "poor reserve", and Figure 3 says β₄ and β₁. In the supplement, Figures S7 (u20), S8 (u05) and S13 (u14) still say Q4 or Q1, and S13 also b4 and b1; the supplement figures keep their drawn captions.
 - **Figure S13** (the robustness plot) is in the supplement, as fix 13 of `08_review_and_journal.md` has it, not in the text as its section 5 suggested.
-- **Generated files keep their titles:** `t1_main_models` says "Table A1" and `t2_robustness` "Table A2"; they change at the next rerun of the script, if its titles are edited.
+- **Generated titles (updated 2026-12-16):** `t1_main_models.md` now says "Table S1" and `t2_robustness.md` "Table S8", as in the supplement.
 - **Words:** `python3 -I stations/scratch/21_count_words.py`.
 
 ### Numbering and files (2026-12-15; renumbered in the seventh batch)

@@ -1,4 +1,4 @@
-**Table A1. Distance to well-off and poor reserves, Indigenous resentment and coldness (OLS)**
+**Table S1. Distance to well-off and poor reserves, Indigenous resentment and coldness (OLS)**
 
 |  | M1 Resentment, national | M2 Resentment, West | M3 Coldness, national | M4 Coldness, West |
 | --- | --- | --- | --- | --- |

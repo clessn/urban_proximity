@@ -1627,6 +1627,8 @@ wrote u20_distances_violin
 wrote u21_age_violin 
 wrote u02_privilege_items 
 wrote u12_discrimination_item 
+wrote u13_main_coefficients 
+wrote u15_predicted_privilege 
 R version 4.5.3 (2026-03-11)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 24.04.5 LTS

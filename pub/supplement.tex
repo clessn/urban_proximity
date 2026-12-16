@@ -229,7 +229,7 @@ Our scale is not a copy of theirs, which was built on the 2019 CES for a sample 
 Three PES items ask respondents how much they agree with a statement, on a five-point scale from ``strongly disagree'' to ``strongly agree'':
 ``Irish, Italian, Jewish and many other minorities overcame prejudice and worked their way up. Aboriginal peoples in Canada should do the same without any special favors'';
 ``Over the past few years, Aboriginal peoples have gotten less than they deserve'';
-and ``Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class'' (CES 2021 codebook, 255--257).
+and ``Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class'' \citep[CES 2021 codebook,][pp.~255--257]{CES2021}.
 The first item has almost the same wording as a racial-resentment item of the American National Election Studies, with ``Aboriginal peoples in Canada'' in the place of ``Blacks'' \citep[the American item is printed in][p.~549]{Krashinsky2025}.
 We code each item from 0 to 1 so that higher values mean more resentment: agreeing with the first item, and disagreeing with the second and third.
 ``Don't know'' answers are treated as missing.
@@ -241,13 +241,13 @@ It does not measure what respondents know about Indigenous peoples' conditions, 
 Critics of the American index argue that it can be conflated with attitudes towards racial policies \citep[p.~546]{Krashinsky2025}, and the first item leaves ours open to the same objection.
 Nor does any of the three items ask directly whether Indigenous peoples face discrimination; that item was asked in the other wave, and it enters a four-item robustness scale (Figure~\ref{fig:S5}).
 
-The French questionnaire, answered by 26\% of the sample (Figure~\ref{fig:S6}), asks a different third item: social and economic conditions make it ``à peu près impossible'' (nearly impossible) for most Indigenous peoples to escape poverty (codebook, 257).
+The French questionnaire, answered by 26\% of the sample (Figure~\ref{fig:S6}), asks a different third item: social and economic conditions make it ``à peu près impossible'' (nearly impossible) for most Indigenous peoples to escape poverty \citep[codebook,][p.~257]{CES2021}.
 It is stronger (``nearly impossible'', not ``difficult'') and names no cause, neither colonialism nor discrimination.
 Both versions ask whether Indigenous peoples' conditions hold them back; disagreeing with either denies that disadvantage and counts towards resentment.
 We therefore also run the scale without that item, and the main model separately for English and French respondents.
 
 \textbf{Feelings towards Indigenous peoples (second outcome).}
-The CPS asks respondents to rate ``Indigenous peoples'' on a thermometer from 0 (``really dislike'') to 100 (``really like'') (codebook, 171).
+The CPS asks respondents to rate ``Indigenous peoples'' on a thermometer from 0 (``really dislike'') to 100 (``really like'') \citep[codebook,][p.~171]{CES2021}.
 We reverse it and divide by 100, so that higher means colder (Figure 2; mean .31, SD .24).
 It correlates .57 with the resentment scale.
 It asks how much respondents like Indigenous peoples, not what they think Indigenous peoples deserve or why their conditions are what they are; the two overlap, and the thermometer has no hypothesis of its own.
@@ -365,7 +365,7 @@ Income and ideology enter one robustness check (Figure~\ref{fig:S12}).
 
 Because distance is a property of the riding, the standard errors are clustered by riding.
 When a predictor takes the same value for everyone in a group, even weak correlation of errors within the group can make default standard errors several times too small \citep{CameronMiller2015}.
-The CES sample is not drawn by riding, and the riding is the level at which distance is assigned, so that is where we cluster.\footnote{\citet{Abadie2023} recommend clustering at the level of assignment when the sample is not drawn by cluster; we cite the arXiv version of their paper (v4, 2022).
+The CES sample is not drawn by riding, and the riding is the level at which distance is assigned, so that is where we cluster.\footnote{\citet{Abadie2023} recommend clustering at the level of assignment when the sample is not drawn by cluster.
 Their case is the effect of a treatment, so we use the rule by analogy, for a distance that varies by riding.}
 \citet{CameronMiller2015} place the zone where cluster-robust standard errors become unreliable at fewer than 20 to 50 clusters, with no clear threshold and more needed when clusters are unequal in size; the 334 ridings are well above it, and the 90 Western ridings above it but less comfortably.
 
@@ -406,7 +406,7 @@ A result whose sign or significance changes under scenario A or B is reported as
 
 \textbf{Weights.}
 The main models are unweighted, and the same models with the PES survey weight are a robustness check.
-The CES weights are built by raking to the 2016 census on four margins: province, gender, age group and education (CES 2021 codebook, 4).
+The CES weights are built by raking to the 2016 census on four margins: province, gender, age group and education \citep[CES 2021 codebook,][p.~4]{CES2021}.
 All four are in our model.
 When sampling probabilities vary only with the explanatory variables, weighting may be unnecessary for consistency and harmful for precision, and the contrast between weighted and unweighted estimates is a useful diagnostic \citep{SolonHaiderWooldridge2015}; we report both.
 Population shares, such as the share of Canadians living near a reserve, are weighted.
@@ -990,7 +990,7 @@ The Western well-off bin at 0--25 km is −.064 (95\% CI −.117 to −.010; p =
 Three subgroup patterns, also found after the fact, are reported here (Tables~\ref{tab:S9} to \ref{tab:S11}): β₄ runs in H1a's direction among French-language respondents and among urban ones, and against it in the West.
 All three stay below .05 after a Holm adjustment over the three, but the French and urban ones are classification-sensitive, and the urban one also depends on the Montreal ridings; the Western one is no longer detectable once the riding's census context is in the model (+.010; 95\% CI −.020 to .041).
 Two of them largely restate the regional split: nearly all French-language respondents live in Quebec, whose slope is classification-sensitive too and does not differ detectably by language, and the West includes British Columbia.
-The French version of the third item also asks a different question (CES codebook, p.~257).
+The French version of the third item also asks a different question \citep[CES 2021 codebook,][p.~257]{CES2021}.
 
 \textbf{Row 13 under scenario A and without Montreal} (Table~\ref{tab:S9}; a check on row 13, not a new row; same model, controls, fixed effects and clustering, with the condition runs of the main models).
 Without the 34 Montreal ridings, 1,992 French respondents remain (the 1,358 in Montreal ridings are dropped), in 94 ridings: 1,850 in Quebec and 142 elsewhere (66 in Ontario, 50 in New Brunswick, 10 in Alberta, 8 in Manitoba, 5 in British Columbia, 2 in Nova Scotia, 1 in Saskatchewan); the model drops the Saskatchewan respondent as a fixed-effect singleton (N = 1,991; 93 ridings).
@@ -1298,7 +1298,7 @@ None of the three asks directly about discrimination; on the four-item version t
 \textbf{Which waves carry the items.}
 We looked for the three resentment items in the raw files of the 2019 CES (online and phone) and of the 2025 CES (online).
 Neither 2019 file has any of them: there, Indigenous peoples appear only in questions on ethnicity and language and, online, in a feelings thermometer (\texttt{pes19\_groups1\_1}).
-Some 2019 online respondents also answered extra question modules, which the public file leaves out; their authors may release them, and they can be merged with it by respondent (CES 2019 codebook, 18-19).
+Some 2019 online respondents also answered extra question modules, which the public file leaves out; their authors may release them, and they can be merged with it by respondent \citep[CES 2019 codebook,][pp.~18--19]{CES2019}.
 \citet{BeauvaisStolle2022} built their Indigenous-resentment scale from a module of that survey, for 872 White respondents.
 Their module, with its items and the respondent identifier (\texttt{cps19\_ResponseId}), is what a 2019 replication would need.
 The 2025 file has all three, asked of everyone in the post-election survey, and a riding for each respondent (Table~\ref{tab:S12}).
@@ -1322,7 +1322,7 @@ Non-Indigenous: did not report an Indigenous identity (2025, the question of 202
 \end{table}
 
 \textbf{The items.}
-In English, the 2025 items are those of 2021 with ``Indigenous peoples'' in the place of ``Aboriginal peoples'' (CES 2025 codebook, 251-253):
+In English, the 2025 items are those of 2021 with ``Indigenous peoples'' in the place of ``Aboriginal peoples'' \citep[CES 2025 codebook,][pp.~251--253]{CES2025}:
 ``Irish, Italian, Jewish and many other minorities overcame prejudice and worked their way up. Indigenous peoples in Canada should do the same without any special favors'';
 ``Over the past few years, Indigenous peoples have gotten less than they deserve'';
 and ``Generations of colonialism and discrimination have created conditions that make it difficult for Indigenous peoples to work their way out of the lower class''.
@@ -1330,7 +1330,7 @@ The French third item again asks whether conditions make it ``à peu près impos
 The answers, the coding and the scale are the same; Cronbach's α is .83 (.84 in 2021), the mean .48 (.43) and the standard deviation .30 (.30).
 
 \textbf{The ridings.}
-The 2025 election was fought on new boundaries, but the file gives each respondent's riding on the 2013 ones, those of 2019 and 2021, assigned from the postal code (codebook, 207).
+The 2025 election was fought on new boundaries, but the file gives each respondent's riding on the 2013 ones, those of 2019 and 2021, assigned from the postal code \citep[codebook,][p.~207]{CES2025}.
 All 335 codes in our riding file appear, and 98.5\% of the non-Indigenous respondents who answered all three items match one; the other 185 live in a territory (34) or have no known riding (151).
 The codes denote the same places: the share of respondents in a city or suburb correlates at .90 between the two waves across ridings.
 The distances are therefore those of the main analysis, unchanged.
