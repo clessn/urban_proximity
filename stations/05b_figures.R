@@ -2,12 +2,21 @@
 # NOT run on its own: sourced at the end of stations/05_results.R, which builds `d`, `main`, `therm`, `west`, `fed`, `fc`,
 # `res`, `rc`, `D`, `v2`, `tr_idx`, `L`, `save`, `wrap` (same samples and geometry as the models). One command reruns everything:
 #     Rscript stations/05_results.R > stations/tables/05_results_log.txt 2>&1
-# Writes stations/figures/u02, u12 and u16-u21 (PDF + PNG). Grayscale, no heatmap, no fill by value. Read-only on data/ and data-clean/.
+# Writes stations/figures/u02, u12 and u16-u21 (PDF + PNG), and redraws u13 and u15 without their drawn caption (end of file). Grayscale, no heatmap, no fill by value. Read-only on data/ and data-clean/.
 suppressMessages({library(psych); library(patchwork)})
 save <- function(p, name, w = 6.5, h = 3.6) {             # cairo PDF so that the Greek letters print
   ggsave(file.path(out, paste0(name, ".pdf")), p, width = w, height = h, device = cairo_pdf)
   ggsave(file.path(out, paste0(name, ".png")), p, width = w, height = h, dpi = 300); cat("wrote", name, "\n") }
 hr("05b figures")
+# Figures 1 to 4 (u18, u19, u13, u15) carry no drawn caption: the manuscript (pub/manuscript.tex) sets it (2026-12-16).
+# nocap() takes the caption off and the height it took off the page, so the rest of the figure keeps its size and place.
+p15 <- p; stopifnot(identical(p15$labels$y, "Predicted Indigenous resentment (0-1)"))   # u15 is the last figure of 05_results.R
+# The height is measured on the device that writes the PDF (dev), since fonts differ between devices.
+nocap <- function(p, w, h, dev = cairo_pdf, off = labs(caption = NULL)) {
+  tf <- tempfile(); dev(tf, width = w, height = h); on.exit({dev.off(); unlink(tf)})
+  g <- if (inherits(p, "patchwork")) patchwork::patchworkGrob(p) else ggplotGrob(p)
+  r <- g$layout$t[g$layout$name == "caption"]; stopifnot(length(r) == 1)
+  list(p = p + off, h = h - grid::convertHeight(g$heights[r], "in", valueOnly = TRUE)) }
 Nm <- format(nrow(main), big.mark = ",")
 
 # ---- U16. Scree plot of the three resentment items, with parallel analysis (model: C2T fig_scree_by_scale.R) ----------
@@ -90,7 +99,7 @@ p <- (pC / (mp(bW, "B. South-west: Vancouver to Calgary") | mp(bS, "C. Windsor t
     "Reserves (community centroids) by Community Well-Being index (2016 score; where missing, 2021, then 2011): well-off = top quartile (CWB ≥ ", round(q75), "), poor = bottom quartile (CWB ≤ ", round(q25), "); ",
     "the 12 communities with neither a score nor a census population count as well-off in scenario A and as poor in scenario B; the other ", sum(is.na(grp)), " without a score (census population below 65) are not shown. Riding centroids here are from Elections Canada boundaries. Dashed boxes in A: panels B and C. Territories excluded."), 110)) &
   theme(legend.position = "bottom", plot.caption = element_text(hjust = 0, size = 7.5))
-save(p, "u18_map_ridings_reserves", w = 7, h = 8.2)
+f <- nocap(p, w = 7, h = 8.2, off = plot_annotation(caption = NULL)); save(f$p, "u18_map_ridings_reserves", w = 7, h = f$h)
 
 # ---- U19-U21. Continuous variables as violins with a box inside (replace the u01, u03, u04, u06 histograms and the age panel of u08)
 vb <- function(df, x, lab, w = .8) ggplot(df, aes({{ x }}, {{ lab }})) + geom_violin(fill = "grey85", colour = "grey30", linewidth = .3, scale = "width", width = w) +
@@ -102,7 +111,7 @@ o <- bind_rows(tibble(v = "Indigenous resentment (three-item scale)", x = main$p
 p <- vb(o, x, v) + scale_x_continuous(breaks = seq(0, 1, .25)) + labs(x = "Score (0-1; higher = more Indigenous resentment / colder)",
   caption = wrap(paste0("Main analysis sample: Indigenous resentment N = ", Nm, "; coldness N = ", format(nrow(therm), big.mark = ","),
     " (respondents who answered the thermometer). Violin: distribution; box: quartiles and median; diamond: mean. Unweighted.")))
-save(p, "u19_outcomes_violin", h = 2.8)
+f <- nocap(p, w = 6.5, h = 2.8); save(f$p, "u19_outcomes_violin", h = f$h)
 # U20: the distances, log(km + 1) axis with km labels (main measures and robustness measures)
 km_any <- v2$dist_nearest_reserve_km[match(main$feduid, fc$FEDUID)]
 kmA <- pmin(main$km_q4, d_tr[match(main$feduid, fc$FEDUID)]); kmB <- pmin(main$km_q1, d_tr[match(main$feduid, fc$FEDUID)])
@@ -148,3 +157,28 @@ p <- ggplot(main %>% filter(!is.na(discrim_raw)), aes(factor(dl[discrim_raw], le
        caption = wrap(paste0("Main sample respondents who were asked and answered the item (n = ", format(n12, big.mark = ","), " of ", Nm,
                              "; the CPS asked it of a subsample only). ", "\"Don't know\" excluded. Raw answer categories. Unweighted.")))
 save0(p, "u12_discrimination_item")
+
+# ---- U13 and U15. Redrawn without the drawn caption (2026-12-16) ------------------------------------------------------
+# 05_results.R draws both with a caption; these overwrite them. U13's code is copied from there word for word (same objects:
+# k13, r13, r13b, r4c, nd, BAND), so a change to one must be made in both; U15 is the object 05_results.R drew.
+p <- ggplot(k13, aes(b, who)) +
+  geom_rect(data = data.frame(side = factor("b4: well-off reserve (Q4)", levels(k13$side))), inherit.aes = FALSE,
+            aes(xmin = -BAND, xmax = BAND, ymin = -Inf, ymax = Inf), fill = "grey90") +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40") +
+  geom_errorbar(aes(xmin = lo95, xmax = hi95, colour = cl), width = 0, orientation = "y", linewidth = .4) +
+  geom_errorbar(aes(xmin = lo90, xmax = hi90, colour = cl), width = 0, orientation = "y", linewidth = 1.1) +
+  geom_errorbar(data = r13, aes(xmin = lo95, xmax = hi95, colour = cl), width = 0, orientation = "y", linewidth = .4, position = nd) +
+  geom_errorbar(data = r13, aes(xmin = lo90, xmax = hi90, colour = cl), width = 0, orientation = "y", linewidth = 1.1, position = nd) +
+  geom_point(aes(shape = outcome), size = 2.2, fill = "white") + scale_shape_manual(values = c(16, 21), name = NULL) +
+  geom_point(data = r13, aes(shape = outcome), colour = "grey50", size = 2.2, position = nd, show.legend = FALSE) +
+  scale_colour_manual(values = c("By riding" = "black", "By nearest well-off reserve (H3 verdict)" = "grey50"),
+                      breaks = c("By riding", "By nearest well-off reserve (H3 verdict)"), name = "SEs clustered:") +
+  facet_wrap(~side, ncol = 2) + labs(x = "Coefficient on log(km + 1) (outcome 0-1; negative = higher closer to the reserve)", y = NULL,
+  caption = wrap(paste0("OLS with province fixed effects and controls. Thin bars: 95% CI; thick bars: 90% CI. Black: SEs clustered by riding. ",
+    "Grey (b4 in M1 only): the same estimate with SEs clustered by nearest well-off reserve (", r4c$clusters, " clusters). Shaded: the H3 band (±.027). ",
+    "H1a/H3 rest on b4 in M1; H1b on b1 in M2. The H3 verdict rests on the grey 90% CI (", fmt(r4c$lo90), " to ", fmt(r4c$hi90),
+    "), which leaves the band; the black one (", fmt(r13b$lo90), " to ", fmt(r13b$hi90), ") does not. Coldness models (M3, M4) are reported, not tested. ",
+    "N: M1 ", format(nobs(M1), big.mark = ","), ", M2 ", format(nobs(M2), big.mark = ","), ", M3 ", format(nobs(M3), big.mark = ","),
+    ", M4 ", format(nobs(M4), big.mark = ","), ". Unweighted."))) + theme(legend.position = "top", legend.box = "vertical", legend.spacing.y = unit(0, "pt"), legend.margin = margin(0, 0, 0, 0), legend.title = element_text(size = rel(.8)))
+f <- nocap(p, w = 6.5, h = 4.3, dev = pdf); save0(f$p, "u13_main_coefficients", h = f$h)
+f <- nocap(p15, w = 6.5, h = 3.6, dev = pdf); save0(f$p, "u15_predicted_privilege", h = f$h)

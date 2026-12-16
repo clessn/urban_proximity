@@ -1,0 +1,614 @@
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[canadian]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Reserves Canadians Can See: Living near First Nations Communities and Resentment towards Indigenous Peoples in Canada},pdfauthor={}}
+
+\graphicspath{{../stations/figures/}}
+
+% The text keeps these characters as typed (β₄, −.011, ±.027); pdflatex prints them through these lines.
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}   % − minus
+\DeclareUnicodeCharacter{2010}{-}                % ‐ hyphen, in some titles of the references
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{1D64}{\ensuremath{_u}}
+\DeclareUnicodeCharacter{2091}{\ensuremath{_e}}
+
+\setcounter{secnumdepth}{0}
+\pagestyle{plain}
+\emergencystretch=2em
+\onehalfspacing
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The Reserves Canadians Can See: Living near First Nations Communities and Resentment towards Indigenous Peoples in Canada\par}
+\end{center}
+
+\begin{abstract}
+\noindent
+Studies of living near a disadvantaged group take its poverty as given, but nearby members may be its better-off ones.
+In Canada, 45\% of non-Indigenous adults live within 50 km of a well-off reserve (best-off quarter of First Nations communities), and 7\% within 50 km of a poor one (worst-off quarter).
+We ask whether living near reserves, and near which, is associated with resentment towards Indigenous peoples, such as denying that they have received less than they deserve.
+We measure these distances for 12,990 non-Indigenous respondents to the 2021 Canadian Election Study, and replicate the dated models on 11,661 from the 2025 study.
+If people picture a group from the members they live near, resentment should be higher near a well-off reserve and lower near a poor one.
+If they set well-off members apart as exceptions, distance to a well-off reserve should have no sizeable association with resentment.
+The first account is not supported in either wave: in the dated models, resentment is not detectably higher near well-off reserves, nor lower near poor ones, though that test is underpowered.
+The second is inconclusive in 2021, when meaningfully higher resentment near well-off reserves cannot be ruled out, and supported in 2025, but the estimates do not differ detectably.
+The association with distance to a well-off reserve differs across regions in both waves; this pattern, predicted in writing for 2025, is partly replicated.
+Studies of place can measure a nearby group's condition, not only its distance, and should check estimates by region.
+\end{abstract}
+
+\clearpage
+
+\section{Introduction}
+
+In 2007, the National Film Board of Canada released \emph{Le Peuple invisible} (\emph{The Invisible Nation}), a documentary by Richard Desjardins and Robert Monderie on the Algonquin nation and the conditions in which its communities live \citep{DesjardinsMonderie2007}.
+The title says it all: a people living inside one of the richest countries in the world, in conditions most of their fellow citizens would associate with somewhere else, and whom most of those citizens never see.
+
+That invisibility has a geography.
+Most non-Indigenous Canadians do live near a reserve, but few live near a poor one.
+Half live within 57 km of a reserve in the best-off quarter of First Nations communities; for the worst-off quarter, the median distance is 229 km.\footnote{Non-Indigenous adults, weighted to the population; distances run from the centre of the respondent's federal riding.}
+Forty-five percent live within 50 km of a best-off reserve; seven percent, within 50 km of a worst-off one.
+The reserves Canadians can see are, for the most part, the ones that are doing comparatively well.
+
+Does it matter which ones they live near?
+\textbf{We ask whether living near reserves, and near which reserves, is associated with how much resentment non-Indigenous Canadians express towards Indigenous peoples.}
+Indigenous resentment, a name we take from \citet[p.~69]{BeauvaisStolle2022}, is the view that Indigenous peoples should get ahead without special favours, have not received less than they deserve, and are not held back by what colonialism and discrimination created.
+It is an attitude, not knowledge, which our survey did not measure: the film only motivates the question.
+The attitude has political weight: among White Canadians, it goes with opposition to welfare spending and, outside Quebec, with voting Conservative \citep[p.~59]{BeauvaisStolle2022}.
+
+How it varies with nearness to reserves is largely unknown, for two reasons.
+First, in the journals we searched, no study relates attitudes to proximity to reserves; the closest is an ethnography of a single Ontario town beside one \citep{Denis2015}.
+Second, none of the studies we reviewed varies the condition of the nearby group; its poverty is taken as given.
+Enos, who studied white voters near public housing in Chicago, asks: ``Would the effect have been different had the residents of the housing projects (implausibly) not been poor?'' \citep[p.~139]{Enos2016}.
+For readers outside Canada, the case offers the variation that such studies lack: reserves have known boundaries, differ widely in living conditions, and are scored on one public index.
+
+Two literatures suggest opposite answers.
+In the first, people's picture of a group follows the members they happen to see: affluent Americans' perceptions of national conditions track those of their own neighbourhoods \citep[p.~401]{Thal2017}.
+On this account, which we call extrapolation, resentment should be higher near a well-off reserve, where little disadvantage is in view, and lower near a poor one.
+In the second, members who do not fit the image of their group are set apart from it \citetext{\citealp[p.~91]{RothbartJohn1985}; \citealp[p.~976]{WeberCrocker1983}}.
+On this account, subtyping, distance to a well-off reserve should have no association with resentment larger than the smallest one of interest.
+The Ontario town shows signs of both: many whites there assume that people on nearby reserves ``are as well off as whites'', and call them ``Our Indians'', apart from northern First Nations \citep[pp.~229--230]{Denis2015}.
+
+We place 12,990 non-Indigenous respondents to the 2021 Canadian Election Study in 334 federal ridings and measure the distance from each riding's centre to the nearest well-off and the nearest poor reserve, the top and bottom quarters of the Community Well-Being index.
+We relate resentment to both distances at once, within provinces, under decision rules written before these tests, though after exploratory work on the same data.
+We then run the same models on 11,661 respondents to the 2025 study, in the same ridings; our verdicts stay those of 2021.
+
+In 2021, neither account is supported.
+In ridings closer to a well-off reserve, respondents do not report detectably more resentment (β = −.011 on a 0--1 scale, per log unit of distance; 95\% CI −.026 to .005; a negative sign means more resentment closer to the reserve).
+With the riding's population density, income and Indigenous share added, the association is larger (−.019; 95\% CI −.031 to −.007) and would meet our rule for extrapolation, but not without the Montreal ridings, or if 12 communities with no well-being score count as well-off, so the verdict does not change.
+In the three western provinces where the poor side can be tested, respondents closer to a poor reserve do not report detectably less resentment (β = .007; 95\% CI −.014 to .028); that test is underpowered, not evidence of no association.
+Subtyping is inconclusive: we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.\footnote{With standard errors clustered by riding, as in our analysis plan, it would be supported; we cluster by nearest well-off reserve, a change made after the tests, because ridings that share a reserve share much of their exposure.}
+In 2025, extrapolation is again not supported (β = −.004; 95\% CI −.022 to .015 for well-off reserves; the poor-reserve test is again underpowered), and subtyping is supported, though classification-sensitive: its sign changes if those 12 count as well-off.
+But the two waves' estimates do not differ detectably.
+And with density, income and Indigenous share added, the 2025 association (−.020; 95\% CI −.034 to −.006) meets our rule for extrapolation and, unlike in 2021, passes both conditions, so we do not conclude that there is no association.
+
+One pattern stands out, found after the 2021 tests: the association with distance to a well-off reserve differs across regions.
+Predicted in writing before we estimated it in 2025, it is partly replicated: the slopes again differ, with Quebec's below British Columbia's, but Quebec's own is not distinguishable from zero.
+It is no longer only exploratory, but it is not one of our hypotheses, and it depends partly on how density is modelled.
+
+\section{Living Near a Group, and Seeing It}
+
+Four literatures speak to whether living near reserves goes with resentment towards Indigenous peoples, and they point in different directions.
+The first holds that contact with a group goes with warmer views of it \citep{Allport1954, PettigrewTropp2006}.
+The second finds that a group's nearby presence, without interaction, goes with exclusion \citep{Quillian1995, Enos2017}.
+The third holds that people's picture of a group's conditions tracks the members they happen to see \citep{TverskyKahneman1973, Gilens1996, Thal2017}.
+The fourth treats the denial of a group's disadvantage as part of the dominant group's sense of its own position, a stance that varies less with contact and information than feelings toward the group do \citep{Blumer1958, Bobo1999, Denis2015}.
+Across all four stand sceptics who read most associations between place and attitudes as a matter of who lives where \citep{Maxwell2019, CoolsFinseraasRogeberg2021}.
+Supplement S1 takes up their quarrels at more length.
+
+\subsection{Closer, warmer or colder?}
+
+Across 515 studies, more intergroup contact goes with less prejudice, and the association holds for the whole out-group, not only the members met \citep[p.~751]{PettigrewTropp2006}.
+The threat and salience literature finds the reverse when presence comes without interaction.
+From a field experiment, Enos concludes that ``the mere presence of a proximate outgroup leads to antipathy'' \citep[p.~3700]{Enos2014}, and Greek islands that received refugee arrivals show more hostility toward asylum seekers, immigrants and Muslims almost a year after the last arrivals \citep[p.~454]{Hangartner2019}.
+Beneath the quarrel lies common ground: distance is not contact.
+The meta-analysis excludes proximity by rule, as ``a necessary but not sufficient condition for social contact'' \citep[p.~755]{PettigrewTropp2006}, and Enos concludes that in segregated settings proximity may go with more conflict, not less \citep[p.~139]{Enos2016}.
+Distance from a riding to a reserve is the second literature's kind of measure, not the first's.
+Reserves are near, bounded and segregated, the setting Enos describes as ``close, yet far'' \citep[p.~xi]{Enos2017}.
+
+\subsection{Place, or the people in it?}
+
+The sceptics' objection applies to every camp at once.
+In Maxwell's words, ``it is not the places which make the people but rather the people who make the places'' \citep[p.~457]{Maxwell2019}.
+The sign itself can turn: among rich Danes, more poor neighbours go with more support for redistribution across individuals but with less within the same individuals over time, which Christensen and colleagues attribute to self-selection \citep[p.~1424]{Christensen2024}.
+The defenders answer that selection should run against them: Thal argues that the affluent with the most negative perceptions are the likeliest to isolate themselves from the poor \citep[p.~413]{Thal2017}.
+The place that matters may also be a past one: the usual county-level association is found only among respondents still living where they attended high school \citep[p.~535]{GoldmanHopkins2020}.
+Any cross-sectional association with distance to reserves carries this objection, and even its sign is open.
+
+\subsection{Not knowing, or not granting?}
+
+The third quarrel concerns what it means when people do not recognise a group's disadvantage.
+On one side, it is a gap in information.
+Advantaged Americans come to see others' disadvantage in settings where the structures that keep people disadvantaged are visible to them \citep[p.~724]{MoConn2018}, and in Canada, denial of residential-school history goes with a widespread lack of awareness, not only with animus \citep[p.~538]{BeauvaisWilliamson2026}.
+On the other side, it is a position.
+Denis, after eighteen months in an Ontario town beside a reserve, finds that contact goes with less overt hostility, while whites' sense of a superior group position persists \citep[p.~218]{Denis2015}.
+Intimacy, as Dixon and colleagues put it, ``may nurture bonds of affection yet leave intact political commitments that sustain institutional discrimination'' \citep[p.~706]{DixonDurrheimTredoux2005}.
+Our outcome, Indigenous resentment \citep[p.~69]{BeauvaisStolle2022}, is an attitude rather than knowledge, and the literature reads items like its three in several ways: as attributions \citep{KamBurge2018}, as beliefs about injustice \citep{MoConn2018}, as one Aboriginal policy agenda \citep{White2015}, as ideology \citep{Hale2023, PeytonHuber2021}, and as prejudice \citep[p.~1633]{Barlow2012}.
+No reading treats them as a measure of knowledge, so items like these cannot by themselves tell a gap from a position.
+
+\subsection{The members people see}
+
+The last quarrel is never voiced.
+One literature holds that the picture of a group follows the members people see.
+Gilens shows that the news image of the poor departs from Census figures in which poor it shows, with the least sympathetic group overrepresented \citep[p.~515]{Gilens1996}.
+Thal finds that affluent Americans' perceptions of national conditions track the conditions of their own neighbourhoods, which he reads as extrapolation \citep[p.~401]{Thal2017}.
+The subtyping literature holds the opposite: the more atypical a member, the less that member is associated with the category \citep[p.~91]{RothbartJohn1985}, and high-status members of a stigmatised group are set apart as unrepresentative \citep[p.~976]{WeberCrocker1983}.
+In the texts we read, Gilens, Thal, and Tversky and Kahneman never cite the subtyping studies, nor the reverse.
+Both describe the same moment, meeting members whose condition differs from the group's, and they disagree on whether those members inform the image of the whole group.
+
+The one study on our ground shows both processes at once.
+In Denis's town, ``Many whites recognize that remote northern reserves have limited job opportunities'', yet assume that people on nearby reserves ``are as well off as whites'' \citep[p.~229]{Denis2015}.
+Nearby people are called ``Our Indians'', set apart from northern First Nations, and Denis grants that nearby reserves may be somewhat more prosperous \citep[p.~230]{Denis2015}.
+
+\subsection{Where the question sits}
+
+These quarrels leave a gap our question can fill.
+In the eight journals we searched (Supplement S1), no study relates attitudes to proximity to reserves: Canadian work stops at region, Quebec, or a rural flag \citep[p.~70]{BeauvaisStolle2022}.
+More importantly, no study varies the condition of the nearby group, although each camp describes it in its own terms.
+For Gilens and Thal, the members people see become the picture of the group; for Mo and Conn, disadvantage must be visible to be recognised; for Enos, when a group is mostly poor, the boundaries of race and income converge and the category sharpens \citep[p.~69]{Enos2017}; for the subtyping literature, better-off members are set apart; for Denis, nearby reserves are assumed to be well off.
+Reserves offer the variation these studies lack.
+Our question sits on the last quarrel, which gives us our hypotheses, and uses the second camp's kind of exposure; it takes up Denis's call to ask ``how these processes play out in other contexts, including urban settings'' \citep[p.~237]{Denis2015}.
+Enos does not say why a sharper category should go with more resentment of the kind we measure, so we draw no hypothesis from convergence and use it only to read feelings towards Indigenous peoples, our second outcome.
+Relating resentment to distance from reserves of different conditions can show which of these descriptions the pattern resembles; it cannot show that any of them is at work.
+
+\section{Hypotheses}
+
+\textbf{Extrapolation.}
+If people's picture of a group follows the members they happen to see, what matters is not how near a reserve is but which reserve is near.
+A well-off reserve nearby should go with seeing little disadvantage, and a poor one with seeing more.
+The step to resentment follows from how our scale is defined: its items ask whether Indigenous peoples get more, or less, than they deserve, and answering that they have not received less, or are not held back, counts as more resentment (Supplement S1).
+
+\begin{quote}
+\textbf{H1a.} Non-Indigenous Canadians who live closer to a well-off reserve have higher scores on Indigenous resentment.
+\end{quote}
+
+\begin{quote}
+\textbf{H1b.} Non-Indigenous Canadians who live closer to a poor reserve have lower scores on Indigenous resentment.
+\end{quote}
+
+\textbf{Subtyping.}
+If well-off neighbours are instead treated as exceptions, the view of Indigenous peoples as a whole should not track them:
+
+\begin{quote}
+\textbf{H3.} Distance to a well-off reserve has no association with Indigenous resentment larger than the smallest one of interest.
+\end{quote}
+
+That smallest association was set before the tests (see Design).
+H3 and H1a make opposite predictions: an association too small to matter, against one large enough to matter.
+
+\textbf{Feelings.}
+Denial of a group's disadvantage and affect towards it need not move together \citep{Blumer1958, Bobo1999, Denis2015}.
+We therefore report the same comparisons on feelings towards Indigenous peoples, with no hypothesis of their own.
+
+\subsection{Disclosure}
+
+We had already examined all three relationships in exploratory analyses of the same data, including on this scale, before deriving the hypotheses from the literature, and those analyses informed the choice of the question.
+The analysis plan was written and dated on 12 December 2026, before the tests reported below were run, but it is not a pre-registration, and these tests are not confirmatory in the strict sense.
+We made four changes after the tests were run.
+We dropped H2, a rival to H1b from the threat literature (higher scores closer to a poor reserve), because that literature does not say why a sharper line around a poor group should go with more resentment; the coefficient it rested on is the one reported for H1b, and the other labels stay as in the plan.
+We renamed the outcome, ``perceived privilege'' in the plan; the items, the coding and the scores are the same.
+We reworded H3, ``not associated'' in the plan, to say what its test examines; the band is unchanged.
+And we rest the verdict on H3 on standard errors clustered by nearest well-off reserve, not by riding, because ridings that share a reserve share much of the exposure: under the plan's standard errors H3 would be supported; under ours it is inconclusive.
+We report every test in the plan, whatever its result; Supplement S2 lists every departure from it.
+
+\section{The Canadian context}
+
+\textbf{What reserves are.}
+First Nations are one of three Indigenous peoples in Canada, with the Métis and the Inuit \citep[p.~281]{White2015}.
+The Indian Act defines a reserve as ``a tract of land, the legal title to which is vested in Her Majesty, that has been set apart by Her Majesty for the use and benefit of a band'' \citep[s. 2(1)]{IndianAct1985}, that is, of a First Nations community.
+Some reserves go back to treaties: in 1873, by the government's text of Treaty 3, 55,000 square miles were surrendered in exchange for ``much smaller reserves'', annuities, and other goods and services \citep[pp.~223--224]{Denis2015}.
+Indigenous peoples are more likely than others in Canada to have low incomes and to be unemployed, and have a lower life expectancy \citep[p.~281]{White2015}.
+We study 1,021 First Nations communities in the ten provinces; 990 are reserves in the census sense, and we call them all reserves (Supplement S3).
+
+\textbf{What the index measures.}
+The Community Well-Being index, published by Indigenous Services Canada, combines census data on income, education, housing and labour-force activity into one score per community, from 0 to 100 \citep{ISC2015}.
+In 2021, the 607 First Nations communities with a score averaged 62, against 79 for 3,725 non-Indigenous communities.
+In the scores we use, First Nations communities range from 32 to 87.
+We call a reserve well-off if it is in the top quarter (65 or more) and poor if it is in the bottom quarter (50 or less).
+Well-off is relative to other reserves: only 14 of the 175 well-off ones score above the 2016 average of non-Indigenous communities.
+
+\textbf{Why the geography matters.}
+Living conditions vary with location.
+Of the 167 poor reserves, 92 are in Manitoba and Saskatchewan, and at least 159 lie outside any metropolitan area or smaller urban centre.
+Of the 175 well-off ones, 130 are in Ontario and British Columbia.
+Most are rural too, but of the 56 scored reserves that we can place inside a metropolitan area, 34 are well-off and one is poor.
+So 88\% of non-Indigenous adults live in ridings closer to a well-off reserve than to a poor one.
+Distance to the nearest reserve alone would not say which kind is near, so we measure the distance to each.
+
+\section{Data and methods}
+
+\subsection{Data}
+
+We use the 2021 Canadian Election Study (CES), an online survey of Canadian adults in two waves: a campaign-period survey and a post-election survey of the same respondents.
+It records each respondent's federal electoral district (riding), and most ridings hold dozens of respondents (median 37), so distance varies across many places.
+
+Of the 1,021 reserves, 626 have a Community Well-Being (CWB) score: the 2016 one or, where it is missing, the 2021 and then the 2011 one.
+The top quarter of these scores makes 175 reserves \emph{well-off}, and the bottom quarter makes 167 \emph{poor}.
+Of the 395 without a score, 383 have a census population below 65; the other 12 have neither a score nor a census population, among them Kahnawake and Kanesatake, next to Montreal.
+The index measures a community's material conditions; it says nothing about how it is governed or seen, or what its neighbours know of it.
+
+Distances run from the centroid of each respondent's riding to the centroid of each reserve (Figure~\ref{fig:1}), so every respondent in a riding gets the same distance.
+This is coarse, but the riding is the finest location the CES records for all respondents.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{u18_map_ridings_reserves.pdf}
+\caption{\textbf{Federal ridings and First Nations communities.}
+Grey dots: riding centroids (Elections Canada boundaries).
+Triangles: well-off reserves (CWB ≥ 65); circles: poor ones (CWB ≤ 50); small light dots: the middle half; crosses: the 12 unscored communities of scenarios A and B.
+The other 383 without a score (census population below 65) are not shown.
+Dashed boxes: panels B and C.}
+\label{fig:1}
+\end{figure}
+
+\subsection{Sample}
+
+The sample is non-Indigenous respondents in the ten provinces who answered all three resentment items and have no missing control: \textbf{12,990 respondents in 334 ridings}.
+Of these, 12,262 also answered the feelings thermometer.
+H1b is tested on the 3,255 who live in Saskatchewan, Alberta and British Columbia (90 ridings), which we call the West.
+Supplement S3 gives each step, every variable's distribution and the full item wordings.
+
+\subsection{Variables}
+
+\textbf{Indigenous resentment (main outcome).}
+We follow \citet[p.~69]{BeauvaisStolle2022} in the name and in the approach, though our scale is not a copy of theirs.
+Three post-election items ask respondents how much they agree, on five points, that:
+``Irish, Italian, Jewish and many other minorities overcame prejudice and worked their way up. Aboriginal peoples in Canada should do the same without any special favors'';
+``Over the past few years, Aboriginal peoples have gotten less than they deserve'';
+and ``Generations of colonialism and discrimination have created conditions that make it difficult for Aboriginal peoples to work their way out of the lower class'' (CES 2021 codebook, 255--257).
+We code each item from 0 to 1 so that higher values mean more resentment, and take the mean (Figure~\ref{fig:2}).
+The items form a single factor, with a Cronbach's α of .84; the scale's mean is .43 (SD .30).
+The scale records an attitude: it does not measure what respondents know about Indigenous peoples' conditions, and a high score does not show a factual error.
+The first item is worded almost like one of the American racial-resentment items, whose critics argue that the index can be conflated with attitudes towards racial policies \citep[p.~546]{Krashinsky2025}; ours is open to the same objection.
+The French questionnaire, answered by 26\% of the sample, asks a different third item: that conditions make it nearly impossible for most Indigenous peoples to escape poverty, with no cause named.
+Disagreeing with either version denies that conditions hold Indigenous peoples back and counts towards resentment, but the French one is stronger, so we also run the scale without it, and the main model separately by language.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{u19_outcomes_violin.pdf}
+\caption{\textbf{Indigenous resentment and coldness towards Indigenous peoples.}
+Violin: distribution; box: quartiles and median; diamond: mean.
+Resentment N = 12,990; coldness N = 12,262.
+Unweighted.}
+\label{fig:2}
+\end{figure}
+
+\textbf{Feelings towards Indigenous peoples (second outcome).}
+A campaign-period thermometer runs from 0 (``really dislike'') to 100 (``really like''); we reverse it and divide by 100, so that higher means colder (mean .31, SD .24).
+It correlates .57 with the resentment scale, but asks how much respondents like Indigenous peoples, not what they think Indigenous peoples deserve.
+
+\textbf{Distance to the nearest well-off and to the nearest poor reserve.}
+We use the natural log of kilometres plus one.
+The median respondent is 62 km from a well-off reserve and 218 km from a poor one; the two log distances correlate at .21, so they can enter one model.
+Few live near a poor reserve: 6.4\% of the sample is within 50 km of one, against 42.5\% for a well-off reserve (unweighted).
+And 79\% of the variance in distance to a poor reserve lies between provinces.
+Only in the West do people both live near poor reserves and differ much in how near, which is why H1b is tested there.
+
+\textbf{Unscored reserves.}
+The 12 communities with neither a score nor a census population would be the nearest reserve for much of greater Montreal.
+We build two alternative distances: all twelve count as well-off (scenario A) or as poor (scenario B).
+
+\textbf{Controls.}
+We control for traits associated both with where people live and with views of Indigenous peoples: age, education, birth in Canada, and living in a suburb or a large town or city rather than in a smaller place.
+Gender is kept for precision, and province fixed effects compare respondents within the same province.
+We leave out income, left-right self-placement and party, because where people live may shape them, and controlling for such variables can bias the estimate \citep{MontgomeryNyhanTorres2018}; the first two enter one robustness check.
+
+\subsection{Design}
+
+The main model is an ordinary least squares regression of the resentment scale on both log distances, unweighted:
+
+\begin{quote}
+resentment = β₄ · log distance to well-off reserve + β₁ · log distance to poor reserve + controls + province + error.
+\end{quote}
+
+A negative coefficient means more resentment closer to the reserve.
+H1a and H3 are tested on β₄ in the national sample, and H1b on β₁ in the same model estimated on the West (Table~\ref{tab:1}); each test uses α = .05, two-sided.
+Extrapolation as a whole requires both H1a and H1b.
+
+\begin{table}[!htbp]
+\caption{\textbf{Hypotheses, coefficients and decision rules.}}\label{tab:1}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}l}
+\toprule
+\textbf{Hypothesis} & \textbf{Coefficient, sample} & \textbf{Supported if} & \textbf{Rival} \\
+\midrule
+H1a: closer to a well-off reserve, higher Indigenous-resentment scores & β₄, national & β₄ \textless{} 0, 95\% CI excludes 0, 90\% CI not inside the band (both with SEs clustered by nearest well-off reserve) & H3 \\
+\addlinespace
+H3: no association with distance to a well-off reserve larger than the smallest one of interest & β₄, national & 90\% CI inside [−.027, +.027], SEs clustered by nearest well-off reserve & H1a \\
+\addlinespace
+H1b: closer to a poor reserve, lower Indigenous-resentment scores & β₁, West & β₁ \textgreater{} 0, 95\% CI excludes 0 & none \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\noindent Main model; α = .05, two-sided; band ±.027 per log unit.
+SEs are clustered by riding except where the table says otherwise; the analysis plan clusters by riding throughout.
+\end{table}
+
+\textbf{Standard errors.}
+Distance is a property of the riding, and when a predictor takes the same value for everyone in a group, default standard errors can be several times too small \citep{CameronMiller2015}.
+We therefore cluster by riding, the level at which distance is assigned \citep{Abadie2023}.
+But ridings are not independent exposures: the 334 ridings share 86 nearest well-off reserves, and the 90 Western ones share 30 nearest poor ones.
+H3 claims that an association is too small to matter, and standard errors that are too small would make it too easy to support.
+We therefore rest its verdict on standard errors clustered by nearest well-off reserve, a departure from the analysis plan made after the tests were run, and report both.
+H1a rests on the same coefficient, so we give its interval under both.
+For H1b we keep riding clusters, as planned, and report the reserve-level ones beside them, since 30 clusters are few.
+
+\textbf{The test of H3.}
+A coefficient that is not statistically significant does not show that there is no association; the data must also be inconsistent with associations large enough to matter \citep[p.~1085]{Rainey2014}.
+Before running the model, we set the smallest one that would matter at .027 per log unit of distance, which is .03 between the first and third quartiles of distance to a well-off reserve: a tenth of the scale's standard deviation, and a third of the gap between rural residents and city dwellers.
+H3 is supported if the 90\% confidence interval of β₄ lies entirely inside −.027 to +.027, which is equivalent to two one-sided tests at the .05 level \citep[p.~1087]{Rainey2014}.
+If β₄ is significantly negative but that interval still lies inside the band, we read the result as H1a's direction, below the smallest association of interest: H3 is supported, and H1a is not.
+If the interval leaves the band and the 95\% interval includes zero, the result is inconclusive.
+
+\textbf{Two conditions on every supported result.}
+Greater Montreal holds 14.5\% of the main sample and sits at the far or the near end of the well-off axis, depending only on how Kahnawake and Kanesatake are classified.
+A result that holds only with the 34 Montreal-area ridings is reported as ``Montreal-dependent'', not as supported; one whose sign or significance changes under scenario A or B, as ``classification-sensitive''.
+
+\textbf{Robustness.}
+The plan sets fourteen checks, among them a multilevel model, survey weights, other versions of the scale, other sets of controls, and interactions with urban residence; each is reported whatever it shows, and none overrides a verdict (Supplement S4).
+The main models are unweighted because the four margins behind the survey weights (province, gender, age and education) are all in the model.
+
+\textbf{Replication.}
+We run the dated models on the 2025 CES (11,661 respondents, same ridings; only the urban question differs), where H1a and H1b are again not supported, H3 is supported (classification-sensitive), and the 2021 regional pattern, predicted in writing beforehand, is partly replicated (Supplement S14).
+Our verdicts stay those of 2021.
+
+\textbf{What the design cannot do.}
+People choose where to live, and the CES has no residential history, so we cannot rule out that people with certain views settled nearer to or farther from a given kind of reserve.
+All results are therefore associations: they do not say what living near a reserve does to anyone.
+
+\section{Results}
+
+Table S1 (Supplement S5) reports four models: Indigenous resentment in the national sample and in the West, and coldness in each.
+Figure~\ref{fig:3} shows their distance coefficients, and Figure~\ref{fig:4} the resentment that the models predict across the observed range of each distance.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{u13_main_coefficients.pdf}
+\caption{\textbf{Distance to a well-off and to a poor reserve, resentment and coldness.}
+OLS with controls and province fixed effects.
+Thin bars: 95\% CI; thick bars: 90\% CI.
+Black: standard errors clustered by riding; grey: by nearest well-off reserve (86 clusters), on which the verdict on H3 rests.
+Shaded: the band of H3 (±.027).
+Negative: higher closer to the reserve.
+N = 12,990 (M1), 3,255 (M2), 12,262 (M3), 3,075 (M4).}
+\label{fig:3}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{u15_predicted_privilege.pdf}
+\caption{\textbf{Predicted Indigenous resentment by distance.}
+Linear predictions from the national model (left) and the Western model (right), other covariates at their means.
+Band: 95\% CI of the slope, clustered by riding.
+Ticks: ridings.}
+\label{fig:4}
+\end{figure}
+
+\textbf{H1a (closer to a well-off reserve, more resentment) is not supported.}
+Each additional log unit of distance to the nearest well-off reserve is associated with a resentment score lower by .011 (β₄ = −.011; SE .008; 95\% CI −.026 to .005; p = .169).
+The 95\% interval includes zero, and so does the one with standard errors clustered by nearest well-off reserve (−.034 to .013).
+Without the 34 Montreal ridings, β₄ is −.003 (95\% CI −.016 to .010).
+Under scenario A, where the 12 unscored communities count as well-off, its sign changes (+.006; 95\% CI −.009 to .021), so the estimate is classification-sensitive.
+
+One check, added after the tests, gives a larger association.
+With the riding's population density, median household income and Indigenous share in the model, β₄ is −.019 (95\% CI −.031 to −.007), which would meet the rule for H1a with either clustering.
+Density accounts for most of the change: dense ridings lie closer to well-off reserves and score lower on resentment.
+But the result does not pass our two conditions.
+Without the Montreal ridings, β₄ is −.015: with riding clusters its 90\% interval lies inside the band (−.024 to −.006), and with reserve clusters its 95\% interval includes zero (−.0298 to .0002); under scenario A it is −.008 and not distinguishable from zero (90\% CI −.019 to .003).
+The verdict on H1a therefore does not change (Supplement S6).
+
+\textbf{H3 (no association larger than ±.027) is inconclusive.}
+With standard errors clustered by riding, as in the analysis plan, the 90\% interval of β₄ is −.023 to .002, inside the band, and H3 would be supported.
+But the 334 ridings share only 86 nearest well-off reserves, and with standard errors clustered by those reserves the interval is −.030 to .009, which leaves the band on H1a's side.
+We detect no association, and we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest; the interval does exclude one that large in the opposite direction.
+This clustering is a departure from the plan, made after the tests were run; here it widens the interval, so it can only weaken our claim.
+With it, the smallest β₄ detectable at 80\% power is .034, above the band (.022 with riding clusters; Supplement S7).
+Two further checks point the same way: the slope is not the same in every region (below), and leaving out one province at a time changes the reading in three of ten runs (Supplement S8).
+
+\textbf{H1b (closer to a poor reserve, less resentment) is not supported.}
+In the West, each additional log unit of distance to the nearest poor reserve is associated with a score higher by .007 (β₁ = .007; SE .011; 95\% CI −.014 to .028; p = .527).
+The test is inconclusive and underpowered, not evidence of no association: the smallest β₁ it could detect at 80\% power is .030, above the .027 we set as the smallest of interest.
+The verdict is the same with standard errors clustered by nearest poor reserve (30 clusters; 95\% CI −.022 to .035) and under scenario B, where the unscored communities count as poor (95\% CI −.013 to .027).
+The national β₁, which is not the test, is .003 in the main run and would meet the rule only under scenario B (.028; 95\% CI .019 to .038; Supplement S5).
+
+\textbf{Extrapolation as a whole is not supported,} since it required both H1a and H1b.
+
+\textbf{Feelings.}
+Coldness is not detectably associated with either distance: all four intervals include zero (national: β₄ = −.002, β₁ = −.002; West: β₄ = −.001, β₁ = .002).
+When the unscored communities are reclassified, two national intervals exclude it: β₄ is .009 under scenario A (95\% CI .002 to .016) and β₁ is .016 under scenario B (95\% CI .008 to .023).
+
+\textbf{Robustness.}
+In ten of the plan's fourteen checks, every coefficient reads as it does in the main models with the plan's riding clusters: H3 for β₄ (the plan's reading, which we set aside) and inconclusive for β₁ (Supplement S9; Table S8; Figure S13).
+In the other four, β₄ reads differently.
+It meets the rule for H1a when distance to the nearest reserve of any kind is added (−.023), among respondents who answered in French (−.036) and among urban respondents (−.017), and it is inconclusive on a four-item scale answered by 3,324 respondents (−.020; 95\% CI −.041 to .001).
+No check overrides a verdict, by the plan's own rule.
+
+\textbf{Which reserve?}
+With distance to the nearest reserve of any kind in the model, the two distances point in opposite directions: resentment is higher closer to a well-off reserve (β₄ = −.023; 95\% CI −.040 to −.005), which by itself would meet the rule for H1a, and lower closer to a reserve of any kind (+.019; 95\% CI .004 to .033).
+But a placebo, distance to the nearest reserve in the middle half of the index in place of the well-off one, has the same sign and about two-thirds of the size (−.007; 95\% CI −.018 to .004), so the data do not separate well-off reserves from middling ones (Supplement S10).
+
+\textbf{A regional pattern, not a hypothesis.}
+No hypothesis named it, and we looked for it after the tests.
+Estimated by region in one model, β₄ is −.041 in Quebec, −.015 in the Atlantic provinces, −.003 in Ontario, +.014 in the Prairies and +.033 in British Columbia.
+Equal slopes are rejected in the main run (F(4, 333) = 10.98, p \textless{} .001) and under scenario A (F(4, 333) = 2.74, p = .029), with either clustering.
+They are also rejected with density in the model, with one exception: under scenario A, if density has a single slope for the whole country (F(4, 333) = 1.08, p = .366).
+
+British Columbia is an example, not proof.
+Resentment there is lower closer to a well-off reserve, the opposite of H1a, in the main run and under scenario A (+.033; 95\% CI .014 to .052 in both).
+But the ridings near a well-off reserve are also the dense ones, and the slope is +.005 (95\% CI −.014 to .023) if density has one national slope and +.048 (95\% CI .010 to .085) if each region has its own.
+Quebec's slope is classification-sensitive: resentment is higher closer to a well-off reserve in the main run (−.041; 95\% CI −.054 to −.028) and without the Montreal ridings (−.029), but the slope vanishes under scenario A (+.0005; 95\% CI −.028 to .029).
+Part of it is not specific to Indigenous peoples either: agreement that women exaggerate problems at work, a placebo outcome, has about half of it (−.019; 95\% CI −.026 to −.012).
+
+\textbf{Narrower patterns, not findings.}
+β₄ also runs in H1a's direction among French-language respondents (−.036) and urban ones (−.017), and against it in the West (+.023).
+The first two are classification-sensitive, and the urban one is also Montreal-dependent; the Western one is no longer detectable with the riding's census context in the model (+.010; 95\% CI −.020 to .041; Supplement S11).
+
+\textbf{Other checks.}
+Adding Manitoba to the West, separating respondents born in Canada from immigrants, modelling who stayed for the post-election survey, and entering age and education as categories change no verdict; they are in Supplement S12, with the placebo outcome.
+
+\textbf{The same models in the 2025 CES.}
+The 2025 wave asks the same items; we ran the same models on 11,661 respondents in the same ridings (Supplement S14).
+H1a (β₄ = −.004; 95\% CI −.022 to .015, nearest-reserve clusters) and H1b (Western β₁ = −.003; 95\% CI −.024 to .017; still underpowered) are again not supported.
+H3 is supported, though classification-sensitive, with either clustering (90\% CI −.019 to .012), but the two waves' national β₄ do not differ detectably (p = .256).
+With density, income and Indigenous share in the model, β₄ is −.020 in 2025 (95\% CI −.034 to −.006, nearest-reserve clusters) and, unlike in 2021, meets the rule for H1a without the Montreal ridings too and keeps its sign and significance under scenario A; this is again a check, so no verdict changes, but it is a reason not to read H3's support in 2025 as no association.
+By a prediction dated before any regional run on 2025, the regional pattern is partly replicated: equal slopes are again rejected (F(4, 333) = 6.92, p \textless{} .001) and Quebec's slope is again below British Columbia's (by .049; 95\% CI .014 to .085; classification-sensitive), but Quebec's own is not distinguishable from zero (−.024; 95\% CI −.050 to .002).
+British Columbia's is (+.025; 95\% CI .003 to .047), but with riding clusters only and not with density in the model, and Ontario's, near zero in 2021, is now negative (−.035; 95\% CI −.055 to −.014).
+The pattern is thus no longer only exploratory, but it is not one of our hypotheses, and the places are the same, so this checks the sample and the year only.
+
+\section{Discussion}
+
+\subsection{What we found}
+
+Extrapolation, which needed both H1a and H1b, is not supported.
+Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β₄ = −.011; 95\% CI −.026 to .005), and those closer to a poor one do not report detectably less (β₁ = .007; 95\% CI −.014 to .028).
+The second is an underpowered test, not evidence of no association.
+H3, that there is no association with distance to a well-off reserve larger than ±.027, is inconclusive.
+It would be supported with the standard errors of our plan; with those clustered by nearest well-off reserve, we cannot rule out that resentment is higher near well-off reserves by as much as the smallest association of interest.
+In the 2025 wave, with the same ridings and reserves, the same rules again support neither H1a nor H1b, but do support H3, though classification-sensitive, with either clustering (β₄ = −.004; 90\% CI −.019 to .012).
+But the estimates do not differ detectably, and the slopes again differ across regions (below), so we do not take the second wave as showing that the association is small everywhere (Supplement S14).
+
+Nor can we set aside the metropolitan setting.
+With the riding's density, income and Indigenous share in the model, β₄ is −.019 in 2021 and −.020 in 2025, which would meet the rule for H1a.
+In 2021 it does not without the Montreal ridings (−.015) or when the 12 unscored communities count as well-off (−.008); in 2025 it passes both conditions.
+This check came after the tests, so we do not read it as support, but it is the strongest reason not to conclude that there is no association.
+
+We cannot say either whether the kind of reserve matters, as against any reserve.
+For 60\% of respondents the nearest reserve of any kind is a well-off one, and the placebo does not tell well-off reserves from middling ones.
+Distance bins show no gradient near a well-off reserve, and the small national slope rests on the ridings with the most respondents (Supplement S7 and S10).
+
+\subsection{A regional split (partly replicated, not a hypothesis of the paper)}
+
+The slope of resentment on distance to a well-off reserve varies across the country.
+In 2021, equal slopes are rejected in every version we ran but one.
+British Columbia is an example: resentment is lower there closer to a well-off reserve, the opposite of what extrapolation predicts; subtyping does not predict it either.
+It is not proof: the ridings near a well-off reserve there are also the dense ones, and the slope is close to zero if density has one national slope.
+Quebec's slope runs the other way, but it is classification-sensitive: it vanishes if the 12 unscored communities, two of them next to Montreal, count as well-off.
+The French-language and Western patterns largely restate this split (Supplement S11).
+
+By a prediction dated before any regional slope was estimated on the 2025 wave, the pattern is partly replicated.
+The slopes are again unequal, and Quebec's is again below British Columbia's (by .049; 95\% CI .014 to .085).
+But Quebec's own slope, predicted to be negative, is not distinguishable from zero (−.024; 95\% CI −.050 to .002), and British Columbia's (+.025) is distinguishable with riding clusters only, and not with density in the model.
+Nor did we predict Ontario's, which goes from −.003 to −.035, a detectable change.
+The split is thus no longer only exploratory, but it is not one of our hypotheses, and both waves rest on the same places.
+In 2025, the gap between Quebec and British Columbia is not detectable if those 12 communities count as well-off, or if density has one national slope.
+Settling it takes a well-being score for those communities and a way to separate nearness from density.
+
+\subsection{What this means for each camp}
+
+\textbf{The picture in the head (H1a, H1b).}
+Extrapolation rested on Thal's finding that the affluent perceive social conditions ``by extrapolating from the conditions that exist in their own neighborhoods'' \citep[p.~401]{Thal2017}, and on Mo and Conn's that disadvantage is recognised where its structures are visible \citep[p.~724]{MoConn2018}.
+Measured by riding and well-being score, the well-off side shows no detectable extrapolation and the poor side is too imprecise to tell.
+This does not contradict Thal or Gilens, whose samples are neighbourhoods and the news.
+
+\textbf{Subtyping (H3).}
+A small association would fit the claim that atypical members are set apart \citetext{\citealp[p.~91]{RothbartJohn1985}; \citealp[p.~976]{WeberCrocker1983}}.
+But our rule supports H3 in 2025 and is inconclusive in 2021, and a small association would not separate subtyping from no association at all.
+Denis's town shows both a picture drawn from nearby members and subtyping \citep[pp.~229--230]{Denis2015}; our data cannot show either at work.
+
+\textbf{Threat, salience and contact.}
+Salience expects colder feelings nearer a reserve \citep[p.~3700]{Enos2014}, and convergence reads them as a sharper category near a poor one \citep[p.~69]{Enos2017}.
+Feelings are not detectably colder nearer either kind of reserve.
+But our measure is far coarser than this literature's strongest designs \citep{Enos2014, Enos2016}, so the results say little against it, and they say nothing about contact, which distance is not \citep[p.~755]{PettigrewTropp2006}.
+
+\textbf{Group position: not knowing, or not granting?}
+Our results cannot speak to the claim that denying disadvantage varies less with contact and information than feelings do \citep{Blumer1958, Bobo1999, Denis2015}: distance is neither.
+The resentment scale records an attitude, not knowledge, and cannot by itself tell an information gap \citep{MoConn2018, BeauvaisWilliamson2026} from a position \citetext{\citealp[p.~218]{Denis2015}; \citealp[p.~706]{DixonDurrheimTredoux2005}}.
+
+\textbf{The place sceptics.}
+Their objection, that ``it is not the places which make the people but rather the people who make the places'' \citep[p.~457]{Maxwell2019}, applies to our verdicts and patterns alike.
+Following the same people over time, Christensen and colleagues find the opposite sign to the one across people \citep[p.~1424]{Christensen2024}.
+With no residential history, we cannot ask whether the place that matters is a past one \citep[p.~535]{GoldmanHopkins2020}.
+
+Supplement S13 has the longer version.
+
+\subsection{Limitations}
+
+\textbf{A cross-section.}
+No association here has a direction, and a null cannot rule out associations that cancel out; our claim is descriptive, which a cross-section can support.
+
+\textbf{Few distinct exposures.}
+The 334 ridings share 86 nearest well-off reserves, and the 90 Western ridings 30 nearest poor ones, so the data hold less information about reserves than the number of respondents suggests.
+
+\textbf{Riding centroids, not homes.}
+Everyone in a riding gets one distance, from a point that can be tens of kilometres from home; this is measurement error, largest in large rural ridings, and its direction is not known.
+
+\textbf{Indigenous neighbours off reserve.}
+Many Indigenous people live off reserve, and respondents' contact with them is a channel we do not measure; the Indigenous share of a riding's population does not separate it from the reserves themselves.
+
+\textbf{How reserves are classified.}
+The groups are quarters of one index, and 12 communities have neither a score nor a census population; we report both bounds, hence the ``classification-sensitive'' label.
+
+\textbf{The poor side rests on the West.}
+Because 79\% of the variation in distance to a poor reserve lies between provinces, the test uses 3,255 respondents in 90 ridings, which is why it is underpowered.
+
+\textbf{An opt-in online sample.}
+The CES panel is not a probability sample; weighted models give the same readings.
+
+\textbf{The band is ours.}
+We chose ±.027 before the main estimates, and print both intervals so that anyone can apply their own.
+
+\textbf{Exploratory runs before the plan.}
+We had modelled these data before the plan fixed the hypotheses, models and rules (see the Disclosure).
+
+\textbf{Short measures.}
+The scale has three items, none of which asks directly about discrimination and one of which differs in French; without that one the readings are the same.
+The thermometer is a single item.
+
+\section{Conclusion}
+
+Forty-five percent of non-Indigenous Canadians live within 50 km of a reserve in the best-off quarter of First Nations communities, and 7\% live that near one in the worst-off quarter.
+We asked whether living near reserves, and near which, is associated with their resentment towards Indigenous peoples.
+
+Extrapolation holds that people picture a group from the members they live near: they should express more resentment near a well-off reserve (H1a), and the reverse near a poor one (H1b).
+Subtyping holds that well-off members are set apart as exceptions: distance to a well-off reserve should have no association with resentment larger than the smallest one of interest, ±.027, set beforehand (H3).
+
+Indigenous resentment is an attitude, not knowledge: a 0--1 scale, higher meaning more, of three items (Indigenous peoples should do without special favours, have not received less than they deserve, and are not held back by colonialism and discrimination).
+Among 12,990 non-Indigenous respondents to the 2021 Canadian Election Study, in 334 ridings, a regression relates it to log distance to the nearest well-off and poor reserve, with controls and province fixed effects.
+
+Respondents in ridings closer to a well-off reserve do not report detectably more resentment (β = −.011 per log unit, negative meaning more resentment closer by; 95\% CI −.026 to .005, clustered by riding): H1a is not supported.
+With the riding's density, income and Indigenous share added, a later check, the association is stronger (−.019; 95\% CI −.031 to −.007) and would meet H1a's rule, but not without the Montreal ridings (−.015), or if 12 communities with no well-being score count as well-off (−.008), so the verdict stands.
+In Saskatchewan, Alberta and British Columbia, where the poor side can be tested, those closer to a poor reserve do not report detectably less resentment (β = .007; 95\% CI −.014 to .028): H1b is not supported, but this underpowered test is not evidence of no association.
+H3 is inconclusive: we cannot rule out that resentment is higher near well-off reserves by that much.
+Clustered by riding, as planned, the 90\% interval (−.023 to .002) fits and would support H3.
+But the ridings share only 86 nearest well-off reserves, so we cluster by those, a stricter choice made after the tests: the interval (−.030 to .009) does not fit.
+In 2025 (11,661 respondents), H1a and H1b are again not supported, but H3 is supported (β = −.004; 90\% interval −.019 to .012, clustered by reserve), though the sign changes if those 12 count as well-off; the waves' estimates do not differ detectably.
+But the later check now meets H1a's rule and passes both conditions (−.020; 95\% CI −.034 to −.006), so we do not conclude that there is no association.
+
+One pattern, found after the 2021 tests, stands out: the association with distance to a well-off reserve differs across regions.
+In 2021 it is +.033 in British Columbia, but +.005 in one model with density; −.041 in Quebec, but not if those 12 count as well-off.
+Our written prediction for 2025 (unequal slopes, Quebec's negative, British Columbia's positive) is partly replicated: they differ, Quebec's below British Columbia's, but Quebec's (−.024) is not distinguishable from zero, and British Columbia's (+.025) is with riding clusters only, not with density.
+It is no longer only exploratory, but not a hypothesis.
+
+The data are cross-sections, the first explored before the plan; people may choose where to live by their views, and distance is not contact.
+
+An attitude scale cannot settle whether what Canadians know of Indigenous peoples' conditions tracks the reserves they have lived near; that takes a survey asking about both.
+
+\clearpage
+\singlespacing
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
